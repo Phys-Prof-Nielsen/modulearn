@@ -25,6 +25,6 @@ transitions, and use neutrino measurements to investigate the reactions that pow
 longside the assigned textbook.
 
 
- <img src="nuclear-D.png" width="800">
+ <img src="nuclear-Phase-D.png" width="800">
 
 
