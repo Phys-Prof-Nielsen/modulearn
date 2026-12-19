@@ -1,0 +1,894 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>D3.2 Mediators and the Residual Strong Interaction &#8212; A Competency Approach to Nuclear Physics - Phase D</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+  
+  <link href="../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.8ecb98da25f57f5357bf6f572d296f466b2cfe2517ffebfabe82451661e28f02.css?v=6644e6bb" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=4a39c7ea"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'Module-D3/mediators';</script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="prev" title="D3.1 The Interactions at Work in a Nucleus" href="interactions.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../intro.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/logo-D.png" class="logo__image only-light" alt="A Competency Approach to Nuclear Physics - Phase D - Home"/>
+    <script>document.write(`<img src="../_static/logo-D.png" class="logo__image only-dark" alt="A Competency Approach to Nuclear Physics - Phase D - Home"/>`);</script>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../intro.html">
+                    A Competency Approach to Nuclear Physics: A Compendium to the D Exam
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Course Home</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference external" href="https://phys-prof-nielsen.github.io/modulearn/spheres/physics/nuclear/nuclear.html">Nuclear Physics Main Page</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module D1 - From Radioactivity to the Discovery of the Nucleus</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../Module-D1/D1-LOC.html">D1.0 Learning Outcomes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D1/history.html">D1.1 From X-Rays to the Threshold of Nuclear Physics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D1/rutherford.html">D1.2 Rutherford Scattering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D1/neutron.html">D1.3 The Discovery of the Neutron</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D1/chart-nuclides.html">D1.4 From Protons and Neutrons to the Chart of Nuclides</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module D2 - Nuclear Masses, Binding Energies, and Decay</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../Module-D2/D2-LOC.html">D2.0 Learning Outcomes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D2/nuclear-mass.html">D2.1 Atomic and Nuclear Masses</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D2/binding-energy.html">D2.2 Mass Defect and Binding Energy</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D2/one-neutron-separation-energy.html">D2.3 Neutron and Proton Separation Energies</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D2/q-values.html">D2.4 Decay <span class="math notranslate nohighlight">\(Q\)</span> Values</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D2/two-body-decay.html">D2.5 Two-Body Decay and the Beta Spectrum</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module D3 - Fundamental Interactions</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="interactions.html">D3.1 The Interactions at Work in a Nucleus</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">D3.2 Mediators and the Residual Strong Interaction</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-launch-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Launch interactive content">
+    <i class="fas fa-rocket"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://colab.research.google.com/github/Phys-Prof-Nielsen/modulearn/blob/main/books/nuclear-D/Module-D3/mediators.ipynb" target="_blank"
+   class="btn btn-sm dropdown-item"
+   title="Launch on Colab"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  
+    <img alt="Colab logo" src="../_static/images/logo_colab.png">
+  </span>
+<span class="btn__text-container">Colab</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="initThebeSBT()"
+  class="btn btn-sm btn-launch-thebe dropdown-item"
+  title="Launch Thebe"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-play"></i>
+  </span>
+<span class="btn__text-container">Live Code</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/Module-D3/mediators.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>D3.2 Mediators and the Residual Strong Interaction</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d3-2-1-motivation">D3.2.1 Motivation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d3-2-2-what-is-a-mediator">D3.2.2 What Is a Mediator?</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#from-a-force-law-to-an-exchange-picture">From a force law to an exchange picture</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-mediators-we-will-use">The mediators we will use</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d3-2-3-the-strong-interaction-inside-and-between-nucleons">D3.2.3 The Strong Interaction Inside and Between Nucleons</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#inside-a-proton-or-neutron">Inside a proton or neutron</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#between-a-proton-and-a-neutron">Between a proton and a neutron</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d3-2-4-pion-exchange-between-nucleons">D3.2.4 Pion Exchange Between Nucleons</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#why-pions-enter-the-nuclear-description">Why pions enter the nuclear description</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#a-charged-pion-exchange">A charged-pion exchange</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#what-one-pion-exchange-captures">What one-pion exchange captures</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d3-2-5-choosing-a-description-at-the-right-scale">D3.2.5 Choosing a Description at the Right Scale</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="d3-2-mediators-and-the-residual-strong-interaction">
+<h1>D3.2 Mediators and the Residual Strong Interaction<a class="headerlink" href="#d3-2-mediators-and-the-residual-strong-interaction" title="Link to this heading">#</a></h1>
+<hr style="height:2px;border-width:0;color:gray;background-color:gray">
+<section id="d3-2-1-motivation">
+<h2>D3.2.1 Motivation<a class="headerlink" href="#d3-2-1-motivation" title="Link to this heading">#</a></h2>
+<p>In D3.1, we used the deuteron to learn something about the nuclear interaction. The deuteron contains one proton and one neutron, and it takes about <span class="math notranslate nohighlight">\(2.22\,\mathrm{MeV}\)</span> to separate them. Since the neutron has no net electric charge, the proton–proton Coulomb repulsion we studied in D3.1.2 is absent. The deuteron gives us a simple system in which to ask what binds two nucleons together.</p>
+<p>There are two scales to consider. Inside a proton or neutron, quarks interact through gluons. At the scale of the deuteron, we can describe the same system in terms of a proton and a neutron interacting with each other. Why does it make sense to use gluons in the first description and pions in the second?</p>
+<figure style="margin:1.5em auto; width:75%; max-width:1200px;">
+  <img
+    src="D3.2-fig1.png"
+    alt="The left panel shows a deuteron as a bound proton and neutron. The right panel zooms into the proton and highlights two up valence quarks labeled u and one down valence quark labeled d."
+    style="display:block; width:100%; height:auto;">
+  <figcaption style="margin-top:0.6em;">
+    <strong>Figure D3.2-1. The deuteron at two scales.</strong>
+    At the nuclear scale, we describe the deuteron as a proton and a neutron
+    bound by the residual strong interaction. At the smaller scale inside
+    the proton, we describe its structure in terms of quarks and gluons.
+    The cutaway highlights the proton’s valence quark content.
+  </figcaption>
+</figure>
+<p>By the end of this chapter, we will be able to:</p>
+<ol class="arabic simple">
+<li><p>Identify the mediators associated with the electromagnetic, strong, and weak interactions.</p></li>
+<li><p>Explain why an exchange diagram can describe an interaction without an observable particle leaving the system.</p></li>
+<li><p>Distinguish the strong interaction among quarks and gluons from the residual strong interaction between nucleons.</p></li>
+<li><p>Explain what pion exchange represents and identify the part of the nuclear interaction it helps us describe.</p></li>
+</ol>
+<hr style="height:2px;border-width:0;color:gray;background-color:gray">
+</section>
+<section id="d3-2-2-what-is-a-mediator">
+<h2>D3.2.2 What Is a Mediator?<a class="headerlink" href="#d3-2-2-what-is-a-mediator" title="Link to this heading">#</a></h2>
+<section id="from-a-force-law-to-an-exchange-picture">
+<h3>From a force law to an exchange picture<a class="headerlink" href="#from-a-force-law-to-an-exchange-picture" title="Link to this heading">#</a></h3>
+<p>In D3.1, we described the electric repulsion between two protons using a potential,</p>
+<div class="math notranslate nohighlight">
+\[
+U_{\mathrm C}(r)=\frac{1}{4\pi\varepsilon_0}\frac{e^2}{r}.
+\]</div>
+<p>This equation tells us how the electric potential energy changes as the protons move closer together or farther apart. In quantum field theory, there is another way to describe the same interaction. The protons interact through the electromagnetic field, and the simplest contribution to their interaction can be represented by the exchange of a photon.</p>
+<div style="background-color:#e6f0ff; border-left:6px solid #003366; padding:12px; border-radius:4px;">
+<strong>Mediator</strong>
+<p>A mediator is a particle associated with a field through which an interaction occurs. The photon is the mediator of the electromagnetic interaction. In an exchange diagram, an internal photon connecting two interacting particles is called a <em>virtual photon</em>. The diagram represents how the interaction transfers energy and momentum between the particles. A photon detected as radiation is an observable particle in the final state.</p>
+</div>
+<figure style="margin:1.5em auto; width:75%; max-width:1200px;">
+  <img
+    src="D3.2-fig2.png"
+    alt="Left: a wavy virtual-photon line connects two proton lines in elastic scattering. Right: a sketch shows an excited nucleus emitting a gamma photon. Below it, a Feynman diagram shows one incoming excited nucleus and two outgoing lines for the lower-energy nucleus and the photon."
+    style="display:block; width:100%; height:auto;">
+  <figcaption style="margin-top:0.6em;">
+    <strong>Figure D3.2-2. Photon exchange and gamma emission.</strong>
+    In elastic proton–proton scattering, the wavy line represents a virtual
+    photon exchanged between the protons. In gamma emission, the wavy line
+    represents an emitted photon in the final state. The lower-right diagram
+    represents the whole nucleus by a single line entering the vertex as
+    the excited state X<sup>*</sup> and leaving as the lower-energy state X.
+  </figcaption>
+</figure>
+<div style="background-color:#fff8e1; border-left:6px solid #ffcc00; padding:14px; border-radius:4px;">
+<p><strong>Curiosity — Can we detect a virtual photon?</strong></p>
+<p>In Figure D3.2-2, both wavy lines represent photons, but they play different roles. In elastic proton–proton scattering, the wavy line connects two vertices inside the diagram. It represents the transfer of energy and momentum between the protons. We can measure the outgoing protons and use their momenta to determine how much momentum was transferred.</p>
+<p>A photon that leaves a nucleus as gamma radiation can travel to a detector and deposit energy there. An emitted photon in vacuum satisfies <span class="math notranslate nohighlight">\(E=pc\)</span>. The energy and momentum carried by the internal line in the exchange diagram need not satisfy that relation. We call the exchanged photon <em>virtual</em>, or <em>off shell</em>.</p>
+<p>The virtual photon therefore has no measurable lifetime. In the center-of-mass frame of elastic scattering, for example, a proton can change the direction of its momentum without changing its energy. The exchanged photon can then carry nonzero momentum with zero energy transfer. This is possible for an internal line in the calculation.</p>
+</div>
+<hr class="docutils" />
+<div style="background-color:#ffe6e6; border-left:6px solid #cc0000; padding:14px; border-radius:4px;">
+<strong>Does a proton radiate a photon every time it repels another proton?</strong><br>
+<p>Two protons can scatter elastically. In the center-of-mass frame, their momenta change direction while the total kinetic energy is the same before and after the encounter. The final state can contain just the two protons. In the exchange description, the virtual photon represents the interaction that changed their momenta.</p>
+</div>
+</section>
+<hr class="docutils" />
+<section id="the-mediators-we-will-use">
+<h3>The mediators we will use<a class="headerlink" href="#the-mediators-we-will-use" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Interaction</p></th>
+<th class="head"><p>Mediator</p></th>
+<th class="head"><p>Role in our nuclear examples</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Electromagnetic</p></td>
+<td><p>Photon, <span class="math notranslate nohighlight">\(\gamma\)</span></p></td>
+<td><p>Accounts for the Coulomb interaction between protons. A photon can also appear as emitted radiation when an excited nucleus loses energy.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Strong</p></td>
+<td><p>Gluons, <span class="math notranslate nohighlight">\(g\)</span></p></td>
+<td><p>Interact with quarks through color charge and with other gluons. Quarks and gluons are the constituents in our description of the interior of a proton or neutron.</p></td>
+</tr>
+<tr class="row-even"><td><p>Weak</p></td>
+<td><p><span class="math notranslate nohighlight">\(W^+\)</span>, <span class="math notranslate nohighlight">\(W^-\)</span>, and <span class="math notranslate nohighlight">\(Z^0\)</span> bosons</p></td>
+<td><p>The charged <span class="math notranslate nohighlight">\(W\)</span> bosons mediate weak processes that can change quark flavor. Beta-minus decay involves a virtual <span class="math notranslate nohighlight">\(W^-\)</span>.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<figure style="margin:1.5em auto; width:75%; max-width:1200px;">
+  <img
+    src="D3.2-fig3.png"
+    alt="Three columns compare electromagnetic, strong, and weak interactions. The diagrams below the illustrations show photon exchange between two protons, gluon exchange between an up and a down quark, and beta-minus decay. In the weak diagram, the upper up and down quarks keep their flavors, while the bottom down quark becomes an up quark through a virtual W-minus boson."
+    style="display:block; width:100%; height:auto;">
+  <figcaption style="margin-top:0.6em;">
+    <strong>Figure D3.2-3. Three interactions, three examples.</strong>
+    The upper row shows the physical examples. The lower row shows a
+    Feynman diagram for each.
+    <ul>
+      <li><strong>Electromagnetic interaction.</strong> Two protons exchange
+      a virtual photon. The exchange transfers momentum, and the elastic
+      final state contains two protons.</li>
+      <li><strong>Strong interaction.</strong> The diagram shows one possible
+      gluon exchange between an up quark and a down quark inside a nucleon.
+      The exchange can transfer momentum and change the quarks’ color
+      charges. The up quark stays up, and the down quark stays down.
+      This single exchange illustrates one contribution to the strong
+      dynamics inside the nucleon.</li>
+      <li><strong>Weak interaction.</strong> In beta-minus decay, one down
+      quark in the neutron becomes an up quark. The two upper lines show
+      the spectator quarks, an up quark and a down quark whose flavors stay
+      the same. The valence content changes from <em>udd</em> to
+      <em>udu</em>, equivalent to <em>uud</em>, so the neutron becomes
+      a proton. The virtual W<sup>−</sup> connects the quark transition
+      to the production of the electron and electron antineutrino.</li>
+    </ul>
+  </figcaption>
+</figure>
+<div style="background-color:#fff8e1; border-left:6px solid #ffcc00; padding:14px; border-radius:4px;">
+<p><strong>Curiosity — How do we observe <span class="math notranslate nohighlight">\(W\)</span> bosons and gluons?</strong></p>
+<p><strong>A virtual <span class="math notranslate nohighlight">\(W^-\)</span> can transfer both energy and momentum.</strong> In nuclear beta-minus decay, the <span class="math notranslate nohighlight">\(W^-\)</span> appears on the internal line connecting two vertices. At one vertex, a down quark changes into an up quark. At the other, the electron and electron antineutrino are produced. Conservation of energy and momentum at the second vertex gives</p>
+<div class="math notranslate nohighlight">
+\[
+E_W = E_e + E_{\bar{\nu}_e},
+\qquad
+\mathbf{p}_W = \mathbf{p}_e + \mathbf{p}_{\bar{\nu}_e}.
+\]</div>
+<p>The energies here are total energies, including rest energy. The symbols <span class="math notranslate nohighlight">\(E_W\)</span> and <span class="math notranslate nohighlight">\(\mathbf{p}_W\)</span> describe the transfer along the internal line. The virtual <span class="math notranslate nohighlight">\(W^-\)</span> is <em>off shell</em> because this energy and momentum need not satisfy the free-particle relation <span class="math notranslate nohighlight">\(E_W^2-|\mathbf{p}_W|^2c^2=m_W^2c^4\)</span>.</p>
+<p>Compare this with the proton-scattering example. There, the exchanged photon transferred momentum with zero energy transfer in the center-of-mass frame. That result came from the kinematics of elastic scattering. In beta decay, the internal <span class="math notranslate nohighlight">\(W^-\)</span> line carries the nonzero energy and momentum that go into the electron and antineutrino.</p>
+<p><strong>A <span class="math notranslate nohighlight">\(W\)</span> boson produced in a collider can be identified through its decay products.</strong> A sufficiently energetic collision can produce a <span class="math notranslate nohighlight">\(W\)</span> as a short-lived particle with an invariant mass near <span class="math notranslate nohighlight">\(m_W\)</span>. It decays before reaching the detector, so experiments infer its production from the measured decay products. This is how a collider can observe evidence of a produced <span class="math notranslate nohighlight">\(W\)</span>, while ordinary nuclear beta decay probes the weak interaction through a virtual <span class="math notranslate nohighlight">\(W^-\)</span>.</p>
+<p><strong>Gluons leave a different experimental signature.</strong> Gluons carry color charge. Because of <em>color confinement</em>, a gluon cannot reach a detector as an isolated particle. In a high-energy collision, an energetic gluon can initiate a <em>jet</em>, a spray of hadrons moving roughly in the same direction. Early evidence for gluons came from three-jet events whose patterns were consistent with a quark, an antiquark, and a gluon each initiating a jet.</p>
+</div>
+<hr class="docutils" />
+<div style="background-color:#fff8e1; border-left:6px solid #ffcc00; padding:14px; border-radius:4px;">
+<p><strong>Curiosity — Bosons, fermions, leptons, and hadrons</strong></p>
+<p><strong>Boson</strong> and <strong>fermion</strong> classify particles by their spin. Bosons have integer spin, and fermions have half-integer spin, in units of <span class="math notranslate nohighlight">\(\hbar\)</span>. Photons, gluons, and <span class="math notranslate nohighlight">\(W\)</span> bosons have spin 1. Electrons, neutrinos, protons, and neutrons have spin <span class="math notranslate nohighlight">\(1/2\)</span>. In D4, we will see how this distinction affects the way identical particles occupy quantum states.</p>
+<p><strong>Leptons</strong> are elementary particles that do not participate in the strong interaction. Electrons and neutrinos are examples. <strong>Hadrons</strong> are composite particles made of quarks and gluons. The hadrons we will meet here belong to two families:</p>
+<ul class="simple">
+<li><p><strong>Baryons</strong> have three valence quarks in the simplest description. The proton has valence content <span class="math notranslate nohighlight">\(uud\)</span>, and the neutron has valence content <span class="math notranslate nohighlight">\(udd\)</span>, where <span class="math notranslate nohighlight">\(u\)</span> is an up quark and <span class="math notranslate nohighlight">\(d\)</span> is a down quark. Both are baryons. We call these two baryons <strong>nucleons</strong> because they are the constituents of ordinary nuclei.</p></li>
+<li><p><strong>Mesons</strong> have a valence quark and a valence antiquark in the simplest description. The charged pion <span class="math notranslate nohighlight">\(\pi^+\)</span>, for example, has valence content <span class="math notranslate nohighlight">\(u\bar d\)</span>, an up quark and a down antiquark.</p></li>
+</ul>
+<p>The labels answer different questions. A proton is a <strong>hadron</strong>, more specifically a <strong>baryon</strong>, and its spin <span class="math notranslate nohighlight">\(1/2\)</span> makes it a <strong>fermion</strong>. A pion is a <strong>hadron</strong>, more specifically a <strong>meson</strong>, and its spin 0 makes it a <strong>boson</strong>. In D3.2.4, we will use pion exchange to describe the longest-range part of the interaction between nucleons.</p>
+</div><hr style="height:2px;border-width:0;color:gray;background-color:gray">
+</section>
+</section>
+<section id="d3-2-3-the-strong-interaction-inside-and-between-nucleons">
+<h2>D3.2.3 The Strong Interaction Inside and Between Nucleons<a class="headerlink" href="#d3-2-3-the-strong-interaction-inside-and-between-nucleons" title="Link to this heading">#</a></h2>
+<section id="inside-a-proton-or-neutron">
+<h3>Inside a proton or neutron<a class="headerlink" href="#inside-a-proton-or-neutron" title="Link to this heading">#</a></h3>
+<p>A proton and a neutron are both composite particles. We identify their <strong>valence quark</strong> content as</p>
+<div class="math notranslate nohighlight">
+\[
+p \sim uud,
+\qquad
+n \sim udd,
+\]</div>
+<p>where <span class="math notranslate nohighlight">\(u\)</span> denotes an up quark and <span class="math notranslate nohighlight">\(d\)</span> denotes a down quark. The valence labels give the net up- and down-quark content. The full nucleon also contains gluons and fluctuating quark–antiquark pairs.</p>
+<p>Quarks carry <strong>color charge</strong>, the charge associated with the strong interaction. Gluons also carry color charge, so they interact with one another as well as with quarks. A complete proton or neutron is <strong>color neutral</strong> overall. The name <em>color</em> refers to a property in the theory, independent of the colors we assign to particles in illustrations.</p>
+<div style="background-color:#fff8e1; border-left:6px solid #ffcc00; padding:14px; border-radius:4px;">
+<p><strong>Curiosity — What are valence quarks?</strong></p>
+<p>When we write <span class="math notranslate nohighlight">\(uud\)</span> for a proton, we are stating its <em>net quark flavor content</em>. The proton has two more up quarks than up antiquarks and one more down quark than down antiquarks. For the neutron, <span class="math notranslate nohighlight">\(udd\)</span> means one more up quark than up antiquarks and two more down quarks than down antiquarks. We call these net contributions the <strong>valence quarks</strong>.</p>
+<p>The full nucleon also contains gluons and quark–antiquark contributions known as the <strong>quark sea</strong>. An up quark and an up antiquark contribute <span class="math notranslate nohighlight">\(+1\)</span> and <span class="math notranslate nohighlight">\(-1\)</span> to the net up-quark count, so the pair adds zero to that count. Their electric charges also cancel. This is why we can calculate the nucleon’s electric charge from the valence labels alone. An up quark has charge <span class="math notranslate nohighlight">\(+2e/3\)</span>, and a down quark has charge <span class="math notranslate nohighlight">\(-e/3\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[
+Q_p = 2\left(+\frac{2e}{3}\right)-\frac{e}{3}=+e,
+\qquad
+Q_n = \frac{2e}{3}+2\left(-\frac{e}{3}\right)=0.
+\]</div>
+<p>The valence labels also help us track beta-minus decay. When one down quark changes into an up quark, the net flavor content changes from <span class="math notranslate nohighlight">\(udd\)</span> to <span class="math notranslate nohighlight">\(uud\)</span>. The nucleon’s charge increases by <span class="math notranslate nohighlight">\(e\)</span>, and the emitted electron carries charge <span class="math notranslate nohighlight">\(-e\)</span>.</p>
+</div>
+<figure style="margin:1.5em auto; width:75%; max-width:1200px;">
+  <img
+    src="D3.2-fig4.png"
+    alt="Cutaways of a proton and neutron. Large markers show two up and one down valence quark in the proton, and one up and two down valence quarks in the neutron. Dashed ovals enclose examples of sea quark–antiquark pairs, and gold coils represent gluons."
+    style="display:block; width:100%; height:auto;">
+  <figcaption style="margin-top:0.6em;">
+    <strong>Figure D3.2-4. Valence quarks, sea quarks, and gluons inside nucleons.</strong>
+    The large markers show the net valence content of the proton
+    (<em>uud</em>) and neutron (<em>udd</em>). Each dashed oval shows an
+    example of a sea pair made of a quark and its corresponding antiquark.
+    Their contributions to net flavor and electric charge cancel within
+    each pair. The gold coils represent gluons, which interact with quarks
+    and with one another. The displayed pairs illustrate some of the
+    configurations that contribute to the nucleon's quantum state.
+  </figcaption>
+</figure>
+</section>
+<hr class="docutils" />
+<section id="between-a-proton-and-a-neutron">
+<h3>Between a proton and a neutron<a class="headerlink" href="#between-a-proton-and-a-neutron" title="Link to this heading">#</a></h3>
+<p>When we study the deuteron, we can treat the proton and neutron as the interacting particles. We then ask how their energy depends on their separation and on properties such as their spins. A description in terms of nucleons is called an <strong>effective description</strong> because it uses the particles and interactions relevant at the scale of the problem.</p>
+<div style="background-color:#e6f0ff; border-left:6px solid #003366; padding:12px; border-radius:4px;">
+<strong>Residual strong interaction</strong>
+<p>The residual strong interaction is the interaction between composite, color-neutral particles such as protons and neutrons that arises from the underlying strong dynamics of quarks and gluons. At the nuclear scale, we describe it using nucleons and effective interactions between them.</p>
+</div>
+<p>The deuteron gives us one measurement that such a description must explain. A proton and neutron in a particular quantum state form a bound system about <span class="math notranslate nohighlight">\(2.22\,\mathrm{MeV}\)</span> below the free proton–neutron threshold. A single binding energy does not determine the full interaction. Scattering measurements and other nuclear properties help constrain how it depends on separation and spin.</p>
+<hr style="height:2px;border-width:0;color:gray;background-color:gray">
+</section>
+</section>
+<section id="d3-2-4-pion-exchange-between-nucleons">
+<h2>D3.2.4 Pion Exchange Between Nucleons<a class="headerlink" href="#d3-2-4-pion-exchange-between-nucleons" title="Link to this heading">#</a></h2>
+<section id="why-pions-enter-the-nuclear-description">
+<h3>Why pions enter the nuclear description<a class="headerlink" href="#why-pions-enter-the-nuclear-description" title="Link to this heading">#</a></h3>
+<p>A <strong>pion</strong> is a light meson, a particle with the valence structure of a quark–antiquark pair. Pions occur in three charge states, <span class="math notranslate nohighlight">\(\pi^+\)</span>, <span class="math notranslate nohighlight">\(\pi^0\)</span>, and <span class="math notranslate nohighlight">\(\pi^-\)</span>. Like nucleons, pions are composite and color neutral.</p>
+<p>At the nuclear scale, the exchange of a pion provides a description of the <strong>longest-range part</strong> of the residual strong interaction between two nucleons. Here <em>longest-range</em> refers to the part that remains important at the largest separations for the nuclear interaction. The interaction is still short-ranged compared with the Coulomb interaction.</p>
+</section>
+<hr class="docutils" />
+<section id="a-charged-pion-exchange">
+<h3>A charged-pion exchange<a class="headerlink" href="#a-charged-pion-exchange" title="Link to this heading">#</a></h3>
+<div style="background-color:#e0f7fa; border-left:6px solid #006a80; padding:14px; border-radius:4px;">
+<h3 style="margin-top:0;">Example — Tracking charge and quark flavor in proton–neutron pion exchange</h3>
+<figure style="margin:1.5em auto; width:75%; max-width:1200px;">
+  <img
+    src="D3.2-fig5.png"
+    alt="Charged-pion exchange diagram with time running from left to right. The upper proton line becomes a neutron line at the first vertex. A dashed gold line labeled virtual pi plus connects that vertex to the lower line, where a neutron becomes a proton."
+    style="display:block; width:100%; height:auto;">
+  <figcaption style="margin-top:0.6em;">
+    <strong>Figure D3.2-5. Charged-pion exchange between a proton and a neutron.</strong>
+    Read the diagram from left to right. At the upper vertex, the proton
+    becomes a neutron and transfers a virtual π<sup>+</sup> to the lower
+    vertex, where the neutron becomes a proton. The π<sup>+</sup> has
+    valence content <em>u</em><span style="text-decoration:overline;">d</span>,
+    an up quark and a down antiquark. It carries one unit of positive
+    charge and transfers net quark flavor between the nucleons. The
+    strong interaction conserves net quark flavor at each vertex, and
+    the final state contains one proton and one neutron.
+  </figcaption>
+</figure>
+<p>Read Figure D3.2-5 from left to right. A proton enters on the upper line and a neutron enters on the lower line. The dashed line connecting the two vertices represents a virtual <span class="math notranslate nohighlight">\(\pi^+\)</span> with valence content <span class="math notranslate nohighlight">\(u\bar d\)</span>. The bar identifies <span class="math notranslate nohighlight">\(\bar d\)</span> as a down antiquark.</p>
+<p><strong>Upper vertex — The proton becomes a neutron</strong></p>
+<p>At the upper vertex, a proton becomes a neutron and transfers a virtual <span class="math notranslate nohighlight">\(\pi^+\)</span> to the lower line. In terms of the particles and their valence content, we write</p>
+<div class="math notranslate nohighlight">
+\[
+p \rightarrow n + \pi^+,
+\qquad
+uud \rightarrow udd + u\bar d.
+\]</div>
+<p>Electric charge is conserved because <span class="math notranslate nohighlight">\(+e=0+(+e)\)</span>. To check net quark flavor, count a quark as <span class="math notranslate nohighlight">\(+1\)</span> and its antiquark as <span class="math notranslate nohighlight">\(-1\)</span> for that flavor. On the right, the neutron and pion each contribute one up quark. The neutron contributes two down quarks and the pion contributes one down antiquark, giving <span class="math notranslate nohighlight">\(2-1=1\)</span> net down quark. The total is therefore two net up quarks and one net down quark on both sides.</p>
+<p><strong>Lower vertex — The neutron becomes a proton</strong></p>
+<p>At the lower vertex, the neutron absorbs the virtual <span class="math notranslate nohighlight">\(\pi^+\)</span> and becomes a proton.</p>
+<div class="math notranslate nohighlight">
+\[
+n + \pi^+ \rightarrow p,
+\qquad
+udd + u\bar d \rightarrow uud.
+\]</div>
+<p>Electric charge is again conserved because <span class="math notranslate nohighlight">\(0+(+e)=+e\)</span>. The flavor count is the same as at the upper vertex, read in reverse. The incoming neutron and pion together have two net up quarks and one net down quark, which is the valence content of the outgoing proton.</p>
+<p><strong>Overall process</strong></p>
+<div class="math notranslate nohighlight">
+\[
+p_{\mathrm{upper}} + n_{\mathrm{lower}}
+\rightarrow
+n_{\mathrm{upper}} + p_{\mathrm{lower}}.
+\]</div>
+<p>The proton and neutron identities switch between the two lines. The virtual pion carries positive charge and net quark flavor between the vertices, and the initial and final states each contain one proton and one neutron. The valence expressions track what is conserved at each vertex.</p>
+</div>
+</section>
+<hr class="docutils" />
+<section id="what-one-pion-exchange-captures">
+<h3>What one-pion exchange captures<a class="headerlink" href="#what-one-pion-exchange-captures" title="Link to this heading">#</a></h3>
+<p>At relatively large separations between two nucleons, one-pion exchange gives the leading contribution to the residual strong interaction. It falls off more slowly with distance than the other contributions, so it determines the long-distance behavior even as the interaction itself becomes weak.</p>
+<p>As the nucleons move closer together, other contributions, including two-pion exchange and shorter-range effects, become important alongside one-pion exchange. The overlapping bands in the figure show this gradual change in relative importance. The details of the interaction also depend on the nucleons’ spins and on whether the pair is proton–proton, neutron–neutron, or proton–neutron.</p>
+<p>In D3.3, we will use the Yukawa potential to isolate the distance dependence. Its exponential factor gives us a way to estimate the characteristic range associated with pion exchange</p>
+<figure style="margin:1.5em auto; width:75%; max-width:1200px;">
+  <img
+    src="D3.2-fig6.png"
+    alt="Three proton–neutron pairs are drawn at progressively larger separations from left to right. Below them, a violet band for additional contributions fades sooner than an overlapping blue band for one-pion exchange. Both bands taper as separation increases."
+    style="display:block; width:100%; height:auto;">
+  <figcaption style="margin-top:0.6em;">
+    <strong>Figure D3.2-6. How the nuclear interaction changes with separation.</strong>
+    At shorter separations, additional contributions such as two-pion
+    exchange matter alongside one-pion exchange. As the separation increases,
+    those contributions fall off more rapidly, leaving one-pion exchange
+    as the leading contribution to the residual strong interaction even as
+    the interaction itself weakens. The bands illustrate the relative
+    ranges qualitatively. In D3.3, we will use the Yukawa potential to
+    describe the distance dependence associated with pion exchange.
+  </figcaption>
+</figure><hr style="height:2px;border-width:0;color:gray;background-color:gray">
+</section>
+</section>
+<section id="d3-2-5-choosing-a-description-at-the-right-scale">
+<h2>D3.2.5 Choosing a Description at the Right Scale<a class="headerlink" href="#d3-2-5-choosing-a-description-at-the-right-scale" title="Link to this heading">#</a></h2>
+<div style="background-color:#e8f5e9; border-left:6px solid #006633; padding:14px; border-radius:4px;">
+<h3 style="margin-top:0;">Box Activity — Which particle plays which role?</h3>
+<p>For each situation, identify the particle that appears in the exchange description or in the observable final state. Give one sentence explaining its role.</p>
+<ol class="arabic simple">
+<li><p>Two protons scatter elastically through their electromagnetic interaction.</p></li>
+<li><p>Quarks interact inside a proton.</p></li>
+<li><p>A proton and neutron interact through the long-range part of the residual strong interaction.</p></li>
+<li><p>A neutron converts into a proton during beta-minus decay in carbon-14.</p></li>
+<li><p>An excited nucleus drops to a lower energy state and emits gamma radiation.</p></li>
+</ol>
+<p>Then compare cases 1 and 5.</p>
+<details>
+<summary style="background-color:#006633; color:white; padding:8px; border-radius:4px; cursor:pointer;">
+Activity solution
+</summary>
+<div style="background-color:#e8f5e9; padding:10px; border-radius:4px; margin-top:6px;">
+<ol class="arabic simple">
+<li><p><strong>Virtual photon.</strong> Photon exchange describes the electromagnetic transfer of momentum between the two protons. The elastic final state contains two protons.</p></li>
+<li><p><strong>Gluon.</strong> Gluons interact with the color charges of the quarks inside the proton. This is a description at the scale of the nucleon’s internal structure.</p></li>
+<li><p><strong>Virtual pion.</strong> Pion exchange describes the long-range part of the interaction between the composite proton and neutron.</p></li>
+<li><p><strong>Virtual <span class="math notranslate nohighlight">\(W^-\)</span>.</strong> At the quark level, a down quark changes into an up quark. The virtual <span class="math notranslate nohighlight">\(W^-\)</span> connects that change to the production of the electron and electron antineutrino.</p></li>
+<li><p><strong>Emitted photon.</strong> The gamma photon carries away energy when the nucleus drops to a lower energy state. It is present in the final state and can be detected.</p></li>
+</ol>
+<p>The photon is present in the final state in case 5. In case 1, photon exchange describes the interaction between the two protons.</p>
+<figure style="margin:1.5em auto; width:75%; max-width:1200px;">
+  <img
+    src="D3.2-fig7.png"
+    alt="Five diagrams in activity order show virtual photon exchange between protons, gluon exchange between quarks, virtual pion exchange between a proton and neutron, a virtual W-minus in beta-minus decay, and an emitted photon in gamma decay."
+    style="display:block; width:100%; height:auto;">
+  <figcaption style="margin-top:0.6em;">
+    <strong>Figure D3.2-7. Which particle plays which role?</strong>
+    In panels 1–4, the virtual photon, gluon, virtual pion, and virtual
+    W<sup>−</sup> each appear on an internal line connecting two vertices.
+    Compare the two photon diagrams. Elastic scattering in panel 1 ends with
+    two protons. Gamma emission in panel 5 ends with a lower-energy nucleus
+    and a photon, shown as an outgoing wavy line.
+  </figcaption>
+</figure>
+</div>
+</details>
+</div><hr style="height:2px;border-width:0;color:gray;background-color:gray"></section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "Phys-Prof-Nielsen/modulearn",
+            ref: "main",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./Module-D3"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="interactions.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">D3.1 The Interactions at Work in a Nucleus</p>
+      </div>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d3-2-1-motivation">D3.2.1 Motivation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d3-2-2-what-is-a-mediator">D3.2.2 What Is a Mediator?</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#from-a-force-law-to-an-exchange-picture">From a force law to an exchange picture</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-mediators-we-will-use">The mediators we will use</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d3-2-3-the-strong-interaction-inside-and-between-nucleons">D3.2.3 The Strong Interaction Inside and Between Nucleons</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#inside-a-proton-or-neutron">Inside a proton or neutron</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#between-a-proton-and-a-neutron">Between a proton and a neutron</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d3-2-4-pion-exchange-between-nucleons">D3.2.4 Pion Exchange Between Nucleons</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#why-pions-enter-the-nuclear-description">Why pions enter the nuclear description</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#a-charged-pion-exchange">A charged-pion exchange</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#what-one-pion-exchange-captures">What one-pion exchange captures</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d3-2-5-choosing-a-description-at-the-right-scale">D3.2.5 Choosing a Description at the Right Scale</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Kim Nielsen
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2023.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

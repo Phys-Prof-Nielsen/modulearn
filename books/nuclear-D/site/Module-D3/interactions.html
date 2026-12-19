@@ -1,0 +1,836 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>D3.1 The Interactions at Work in a Nucleus &#8212; A Competency Approach to Nuclear Physics - Phase D</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+  
+  <link href="../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.8ecb98da25f57f5357bf6f572d296f466b2cfe2517ffebfabe82451661e28f02.css?v=6644e6bb" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=4a39c7ea"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'Module-D3/interactions';</script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="D3.2 Mediators and the Residual Strong Interaction" href="mediators.html" />
+    <link rel="prev" title="D2.5 Two-Body Decay and the Beta Spectrum" href="../Module-D2/two-body-decay.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../intro.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/logo-D.png" class="logo__image only-light" alt="A Competency Approach to Nuclear Physics - Phase D - Home"/>
+    <script>document.write(`<img src="../_static/logo-D.png" class="logo__image only-dark" alt="A Competency Approach to Nuclear Physics - Phase D - Home"/>`);</script>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../intro.html">
+                    A Competency Approach to Nuclear Physics: A Compendium to the D Exam
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Course Home</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference external" href="https://phys-prof-nielsen.github.io/modulearn/spheres/physics/nuclear/nuclear.html">Nuclear Physics Main Page</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module D1 - From Radioactivity to the Discovery of the Nucleus</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../Module-D1/D1-LOC.html">D1.0 Learning Outcomes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D1/history.html">D1.1 From X-Rays to the Threshold of Nuclear Physics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D1/rutherford.html">D1.2 Rutherford Scattering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D1/neutron.html">D1.3 The Discovery of the Neutron</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D1/chart-nuclides.html">D1.4 From Protons and Neutrons to the Chart of Nuclides</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module D2 - Nuclear Masses, Binding Energies, and Decay</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../Module-D2/D2-LOC.html">D2.0 Learning Outcomes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D2/nuclear-mass.html">D2.1 Atomic and Nuclear Masses</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D2/binding-energy.html">D2.2 Mass Defect and Binding Energy</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D2/one-neutron-separation-energy.html">D2.3 Neutron and Proton Separation Energies</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D2/q-values.html">D2.4 Decay <span class="math notranslate nohighlight">\(Q\)</span> Values</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D2/two-body-decay.html">D2.5 Two-Body Decay and the Beta Spectrum</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module D3 - Fundamental Interactions</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">D3.1 The Interactions at Work in a Nucleus</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mediators.html">D3.2 Mediators and the Residual Strong Interaction</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-launch-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Launch interactive content">
+    <i class="fas fa-rocket"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://colab.research.google.com/github/Phys-Prof-Nielsen/modulearn/blob/main/books/nuclear-D/Module-D3/interactions.ipynb" target="_blank"
+   class="btn btn-sm dropdown-item"
+   title="Launch on Colab"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  
+    <img alt="Colab logo" src="../_static/images/logo_colab.png">
+  </span>
+<span class="btn__text-container">Colab</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="initThebeSBT()"
+  class="btn btn-sm btn-launch-thebe dropdown-item"
+  title="Launch Thebe"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-play"></i>
+  </span>
+<span class="btn__text-container">Live Code</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/Module-D3/interactions.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>D3.1 The Interactions at Work in a Nucleus</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d3-1-1-motivation">D3.1.1 Motivation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d3-1-2-the-electromagnetic-interaction">D3.1.2 The Electromagnetic Interaction</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#protonproton-repulsion">Proton–proton repulsion</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#from-one-pair-to-a-nucleus">From one pair to a nucleus</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d3-1-3-the-strong-interaction-and-nuclear-binding">D3.1.3 The Strong Interaction and Nuclear Binding</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#what-the-binding-energy-tells-us">What the binding energy tells us</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#a-nucleus-with-no-protonproton-pair">A nucleus with no proton–proton pair</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d3-1-4-the-weak-interaction-and-beta-decay">D3.1.4 The Weak Interaction and Beta Decay</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#what-changes-in-carbon-14">What changes in carbon-14?</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#what-the-q-value-tells-us">What the <span class="math notranslate nohighlight">\(Q\)</span> value tells us</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#where-gravity-fits">Where gravity fits</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d3-1-5-identifying-the-interaction-from-the-evidence">D3.1.5 Identifying the Interaction from the Evidence</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="d3-1-the-interactions-at-work-in-a-nucleus">
+<h1>D3.1 The Interactions at Work in a Nucleus<a class="headerlink" href="#d3-1-the-interactions-at-work-in-a-nucleus" title="Link to this heading">#</a></h1>
+<hr style="height:2px;border-width:0;color:gray;background-color:gray">
+<section id="d3-1-1-motivation">
+<h2>D3.1.1 Motivation<a class="headerlink" href="#d3-1-1-motivation" title="Link to this heading">#</a></h2>
+<p>In D2, we used measured masses to answer two questions. How much energy does it take to pull a nucleus apart? How much energy is available when one nucleus decays into another?</p>
+<p>Now we ask what produces those effects. Consider carbon-14, which contains six protons and eight neutrons. The protons repel each other electrically, yet carbon-14 has a positive binding energy. It takes energy to separate the nucleus into free protons and neutrons. Carbon-14 also undergoes beta-minus decay to nitrogen-14. The daughter nucleus contains seven protons and seven neutrons.</p>
+<p>These observations raise two questions. What holds the nucleons together despite proton–proton repulsion? What allows the number of protons to change?</p>
+<p>By the end of this chapter, we will be able to:</p>
+<ol class="arabic simple">
+<li><p>Calculate the Coulomb potential energy of two protons at a specified separation.</p></li>
+<li><p>Explain what a positive nuclear binding energy tells us about the need for an attractive interaction.</p></li>
+<li><p>Identify the electromagnetic, strong, and weak interactions in a nuclear example.</p></li>
+<li><p>Distinguish the information provided by a decay <span class="math notranslate nohighlight">\(Q\)</span> value from the information provided by the interaction responsible for the decay.</p></li>
+</ol>
+<figure style="margin:1.5em auto; width:95%; max-width:1200px;">
+  <img
+    src="D3.1-fig1.png"
+    alt="Two panels show carbon-14. On the left, arrows point away from two protons to show electric repulsion. On the right, carbon-14 decays into nitrogen-14, an electron, and an electron antineutrino."
+    style="display:block; width:100%; height:auto;">
+  <figcaption style="margin-top:0.6em;">
+    <strong>Figure D3.1-1. Two interactions at work in carbon-14.</strong>
+    The protons repel electrically, yet the residual strong interaction binds
+    the nucleus. In beta-minus decay, the weak interaction converts a neutron
+    into a proton and produces an electron and an electron antineutrino.
+  </figcaption>
+</figure><hr style="height:2px;border-width:0;color:gray;background-color:gray">
+</section>
+<section id="d3-1-2-the-electromagnetic-interaction">
+<h2>D3.1.2 The Electromagnetic Interaction<a class="headerlink" href="#d3-1-2-the-electromagnetic-interaction" title="Link to this heading">#</a></h2>
+<section id="protonproton-repulsion">
+<h3>Proton–proton repulsion<a class="headerlink" href="#protonproton-repulsion" title="Link to this heading">#</a></h3>
+<p>A proton has electric charge <span class="math notranslate nohighlight">\(+e\)</span>. Two protons separated by a distance <span class="math notranslate nohighlight">\(r\)</span> therefore repel each other. If we set the electric potential energy to zero at infinite separation, the Coulomb potential energy of the pair is</p>
+<div class="math notranslate nohighlight">
+\[
+U_{\mathrm C}(r)
+= \frac{1}{4\pi\varepsilon_0}\frac{e^2}{r}.
+\]</div>
+<p>Here <span class="math notranslate nohighlight">\(r\)</span> is the distance between the two protons. As they move closer together, <span class="math notranslate nohighlight">\(U_{\mathrm C}\)</span> increases. Bringing them together requires work against the electric repulsion.</p>
+<p>For nuclear distances, it is convenient to express <span class="math notranslate nohighlight">\(r\)</span> in femtometers, where <span class="math notranslate nohighlight">\(1\,\mathrm{fm}=10^{-15}\,\mathrm{m}\)</span>. In these units,</p>
+<div class="math notranslate nohighlight">
+\[
+\frac{e^2}{4\pi\varepsilon_0}
+\approx 1.44\,\mathrm{MeV\,fm}.
+\]</div>
+<div style="background-color:#e0f7fa; border-left:6px solid #006a80; padding:14px; border-radius:4px;">
+<h3 style="margin-top:0;">Example — The Coulomb energy of a proton pair</h3>
+<p>Model two protons as point charges separated by <span class="math notranslate nohighlight">\(2.0\,\mathrm{fm}\)</span>. How much work must an external agent do against their electric repulsion to bring them slowly from a very large separation to this distance?</p>
+<p>At very large separation, the Coulomb energy is approximately zero. At <span class="math notranslate nohighlight">\(2.0\,\mathrm{fm}\)</span>, it is</p>
+<div class="math notranslate nohighlight">
+\[
+U_{\mathrm C}(2.0\,\mathrm{fm})
+=
+\frac{1.44\,\mathrm{MeV\,fm}}{2.0\,\mathrm{fm}}
+=
+0.72\,\mathrm{MeV}.
+\]</div>
+<p>Because the protons are moved slowly, their kinetic energy changes negligibly. The work done against the electric repulsion equals the increase in Coulomb potential energy,</p>
+<div class="math notranslate nohighlight">
+\[
+W_{\mathrm{ext}}=\Delta U_{\mathrm C}=0.72\,\mathrm{MeV}.
+\]</div>
+<p>If the separation decreases to <span class="math notranslate nohighlight">\(1.0\,\mathrm{fm}\)</span>, the Coulomb energy doubles to <span class="math notranslate nohighlight">\(1.44\,\mathrm{MeV}\)</span>. This calculation gives the electric contribution for one proton pair at a specified separation.</p>
+</div>
+</section>
+<hr class="docutils" />
+<section id="from-one-pair-to-a-nucleus">
+<h3>From one pair to a nucleus<a class="headerlink" href="#from-one-pair-to-a-nucleus" title="Link to this heading">#</a></h3>
+<p>Each proton repels every other proton in the nucleus. With <span class="math notranslate nohighlight">\(Z\)</span> protons, each proton has <span class="math notranslate nohighlight">\(Z-1\)</span> possible partners. Multiplying gives <span class="math notranslate nohighlight">\(Z(Z-1)\)</span>, but this counts every pair twice. For example, we count the pair made of protons 1 and 2 once when we start with proton 1 and again when we start with proton 2. The number of distinct proton pairs is therefore</p>
+<div class="math notranslate nohighlight">
+\[
+N_{\mathrm{pairs}}=\frac{Z(Z-1)}{2}.
+\]</div>
+<p>Carbon-14 has six protons, so it contains <span class="math notranslate nohighlight">\(6(5)/2=15\)</span> distinct proton pairs. If we add a seventh proton, it forms one new pair with each of the six protons already present. The pair count increases from 15 to 21. Each additional proton forms more new pairs than the preceding one.</p>
+<figure style="margin:1.5em auto; width:95%; max-width:1200px;">
+  <img
+    src="D3.1-fig2.png"
+    alt="The left panel shows six protons connected by 15 gray lines, one per distinct pair. The right panel adds a seventh proton at the far right. Six gold lines connect it to the six original protons, including the leftmost one, bringing the total to 21 pairs."
+    style="display:block; width:100%; height:auto;">
+  <figcaption style="margin-top:0.6em;">
+    <strong>Figure D3.1-2. Counting distinct proton pairs.</strong>
+    Six protons form 15 distinct pairs. Adding a seventh proton creates one
+    new pair with each of the six original protons, bringing the total to 21.
+    Each line marks one pair whose Coulomb potential energy contributes to
+    the sum.
+  </figcaption>
+</figure>
+<p>If we picture the protons at a particular set of positions, the total Coulomb potential energy is the sum of the contributions from all distinct pairs,</p>
+<div class="math notranslate nohighlight">
+\[
+U_{\mathrm C}
+=
+\sum_{i&lt;j}
+\frac{1}{4\pi\varepsilon_0}\frac{e^2}{r_{ij}},
+\]</div>
+<p>where <span class="math notranslate nohighlight">\(r_{ij}\)</span> is the separation between protons <span class="math notranslate nohighlight">\(i\)</span> and <span class="math notranslate nohighlight">\(j\)</span>. The condition <span class="math notranslate nohighlight">\(i&lt;j\)</span> counts each pair once. Closer pairs contribute more energy than widely separated pairs because each term is proportional to <span class="math notranslate nohighlight">\(1/r_{ij}\)</span>.</p>
+<p>In a real nucleus, the protons occupy quantum states, so each pair has a distribution of possible separations. The Coulomb energy depends on both <strong>how many proton pairs there are</strong> and <strong>how far apart the protons tend to be</strong>. The rapidly increasing pair count helps explain why Coulomb repulsion becomes more important in nuclei with many protons.</p>
+<hr style="height:2px;border-width:0;color:gray;background-color:gray">
+</section>
+</section>
+<section id="d3-1-3-the-strong-interaction-and-nuclear-binding">
+<h2>D3.1.3 The Strong Interaction and Nuclear Binding<a class="headerlink" href="#d3-1-3-the-strong-interaction-and-nuclear-binding" title="Link to this heading">#</a></h2>
+<section id="what-the-binding-energy-tells-us">
+<h3>What the binding energy tells us<a class="headerlink" href="#what-the-binding-energy-tells-us" title="Link to this heading">#</a></h3>
+<p>As we saw in D2, the binding energy <span class="math notranslate nohighlight">\(B\)</span> compares the rest energy of a nucleus with the total rest energy of its constituent nucleons when they are free and widely separated. For a nucleus with <span class="math notranslate nohighlight">\(Z\)</span> protons and <span class="math notranslate nohighlight">\(N\)</span> neutrons,</p>
+<div class="math notranslate nohighlight">
+\[
+B = \left[Zm_p + Nm_n - M_{\mathrm{nuc}}\right]c^2,
+\]</div>
+<p>where <span class="math notranslate nohighlight">\(m_p\)</span> and <span class="math notranslate nohighlight">\(m_n\)</span> are the proton and neutron masses, and <span class="math notranslate nohighlight">\(M_{\mathrm{nuc}}\)</span> is the mass of the nucleus.</p>
+<p>When <span class="math notranslate nohighlight">\(B&gt;0\)</span>, the bound nucleus has lower rest energy than the same collection of free nucleons. In a nucleus with multiple protons, the Coulomb repulsion raises the energy. An attractive contribution is needed to account for the observed binding.</p>
+<div style="background-color:#e6f0ff; border-left:6px solid #003366; padding:12px; border-radius:4px;">
+<strong>The nuclear interaction between nucleons</strong>
+<p>Protons and neutrons are made of quarks. The strong interaction acts at the quark level and gives rise to an interaction between nucleons called the <em>residual strong interaction</em>. This interaction provides the attraction responsible for binding nuclei. It is effective over distances of a few femtometers and acts between nucleons, including pairs that contain neutrons.</p>
+</div>
+</section>
+<hr class="docutils" />
+<section id="a-nucleus-with-no-protonproton-pair">
+<h3>A nucleus with no proton–proton pair<a class="headerlink" href="#a-nucleus-with-no-protonproton-pair" title="Link to this heading">#</a></h3>
+<p>The deuteron, the nucleus of deuterium, consists of one proton and one neutron. It has no proton–proton pair, so there is no proton–proton Coulomb repulsion. It is nevertheless bound, with <span class="math notranslate nohighlight">\(B\approx 2.22\,\mathrm{MeV}\)</span>. The deuteron illustrates that the nuclear attraction also acts between a proton and a neutron.</p>
+<figure style="margin:1.5em auto; width:75%; max-width:1200px;">
+  <img
+    src="D3.1-fig3.png"
+    alt="Energy diagram showing the bound deuteron on a lower level and a free proton and neutron on an upper level. An upward arrow spans the 2.22 MeV gap."
+    style="display:block; width:100%; height:auto;">
+  <figcaption style="margin-top:0.6em;">
+    <strong>Figure D3.1-3. Binding energy of the deuteron.</strong>
+    The bound proton–neutron system lies 2.22 MeV below the breakup threshold.
+    This energy difference is the minimum energy needed to separate the deuteron
+    into a free proton and neutron in their center-of-mass frame.
+  </figcaption>
+</figure>
+<div style="background-color:#ffe6e6; border-left:6px solid #cc0000; padding:14px; border-radius:4px;">
+<strong>Can we read the strength of the nuclear attraction directly from the binding energy?</strong><br>
+<p>The measured binding energy gives a net energy difference. The internal motion of the nucleons, the nuclear interaction, and the electric repulsion between protons all contribute to the energy of the bound nucleus. A model is needed to estimate those contributions individually.</p>
+</div><hr style="height:2px;border-width:0;color:gray;background-color:gray">
+</section>
+</section>
+<section id="d3-1-4-the-weak-interaction-and-beta-decay">
+<h2>D3.1.4 The Weak Interaction and Beta Decay<a class="headerlink" href="#d3-1-4-the-weak-interaction-and-beta-decay" title="Link to this heading">#</a></h2>
+<section id="what-changes-in-carbon-14">
+<h3>What changes in carbon-14?<a class="headerlink" href="#what-changes-in-carbon-14" title="Link to this heading">#</a></h3>
+<p>In D2.5, we used carbon-14 to study the continuous beta spectrum. Now we use the same decay to identify the interaction responsible for the transition.</p>
+<div class="math notranslate nohighlight">
+\[
+{}^{14}_{6}\mathrm{C}
+\rightarrow
+{}^{14}_{7}\mathrm{N} + e^- + \bar{\nu}_e.
+\]</div>
+<p>The mass number stays at <span class="math notranslate nohighlight">\(A=14\)</span>. The proton number increases from <span class="math notranslate nohighlight">\(Z=6\)</span> to <span class="math notranslate nohighlight">\(Z=7\)</span>, and the neutron number decreases from <span class="math notranslate nohighlight">\(N=8\)</span> to <span class="math notranslate nohighlight">\(N=7\)</span>. At the nucleon level, the weak interaction converts a neutron into a proton and produces an electron and an electron antineutrino.</p>
+<div class="math notranslate nohighlight">
+\[
+n \rightarrow p + e^- + \bar{\nu}_e.
+\]</div>
+<p>Electric charge is conserved. The daughter nucleus has one more unit of positive charge than the parent, and the emitted electron carries one unit of negative charge. The antineutrino is electrically neutral.</p>
+<figure style="margin:1.5em auto; width:75%; max-width:1200px;">
+  <img
+    src="D3.1-fig4.png"
+    alt="Two rows show carbon-14 beta-minus decay. The top row compares carbon-14, with six protons and eight neutrons, to nitrogen-14, with seven protons and seven neutrons. The bottom row shows a neutron converting into a proton and producing an electron and an electron antineutrino."
+    style="display:block; width:100%; height:auto;">
+  <figcaption style="margin-top:0.6em;">
+    <strong>Figure D3.1-4. Carbon-14 beta-minus decay at two scales.</strong>
+    The weak interaction converts a neutron in the carbon-14 nucleus into
+    a proton and produces an electron and an electron antineutrino. The
+    daughter nucleus is nitrogen-14. Its proton number increases from six
+    to seven, while its total number of nucleons stays at fourteen.
+  </figcaption>
+</figure>
+</section>
+<hr class="docutils" />
+<section id="what-the-q-value-tells-us">
+<h3>What the <span class="math notranslate nohighlight">\(Q\)</span> value tells us<a class="headerlink" href="#what-the-q-value-tells-us" title="Link to this heading">#</a></h3>
+<p>The carbon-14 decay has <span class="math notranslate nohighlight">\(Q\approx 156.5\,\mathrm{keV}\)</span>. That energy is available to the outgoing particles and the recoiling daughter nucleus. The electron receives a different share in different events, which gives rise to the continuous spectrum we studied in D2.5.</p>
+<div style="background-color:#e6f0ff; border-left:6px solid #003366; padding:12px; border-radius:4px;">
+<strong>Energetics and decay mechanism</strong>
+<p>The <span class="math notranslate nohighlight">\(Q\)</span> value gives the energy budget for a specified decay. It is the difference between the rest energy of the parent and the combined rest energy of the decay products. If <span class="math notranslate nohighlight">\(Q&gt;0\)</span>, the parent has enough rest energy to produce those particles, with energy left over for their motion.</p>
+<p>In carbon-14 beta decay, <span class="math notranslate nohighlight">\(Q\approx 156.5\,\mathrm{keV}\)</span> is shared as kinetic energy among the electron, the antineutrino, and the recoiling nitrogen-14 nucleus. The <strong>weak interaction</strong> provides the mechanism for the decay. It changes a neutron into a proton within the nucleus and produces the electron and antineutrino.</p>
+<p>How often the decay occurs depends on two things. One is the range of ways the outgoing particles can share energy and momentum. The other is how strongly the weak interaction connects the particular initial and final nuclear states. That connection depends on the quantum structure of both nuclei. A transition can therefore be energetically possible and still occur very slowly, as it does in carbon-14.</p>
+</div>
+<hr class="docutils" />
+<div style="background-color:#fff8e1; border-left:6px solid #ffcc00; padding:14px; border-radius:4px;">
+<strong>Curiosity — How far will we go into the strong and weak interactions?</strong>
+<p>The <strong>strong interaction</strong> binds quarks inside protons and neutrons. A residual effect of that interaction acts between nucleons and helps bind the nucleus. The <strong>weak interaction</strong> can change one type of quark into another. In beta-minus decay, a down quark changes into an up quark, converting a neutron into a proton and producing an electron and an electron antineutrino.</p>
+<p>In <strong>Phase D</strong>, we will use pion exchange and the Yukawa potential to estimate the range of the attraction between nucleons and connect that short range to nuclear binding. We will also introduce the <span class="math notranslate nohighlight">\(W\)</span> boson as the mediator of beta decay and use carbon-14 to distinguish the mechanism of a decay from its energy budget.</p>
+<p>In <strong>later phases</strong>, we will use nuclear models to explain patterns in nuclear structure and use the properties of the initial and final nuclear states to understand which beta transitions are favored and why their rates differ.</p>
+<p>We will use these interactions to explain nuclear observations and make quantitative predictions. The full derivation of the strong and weak interactions from their underlying quantum field theories is beyond the scope of this course.</p>
+</div>
+</section>
+<hr class="docutils" />
+<section id="where-gravity-fits">
+<h3>Where gravity fits<a class="headerlink" href="#where-gravity-fits" title="Link to this heading">#</a></h3>
+<p>Two protons also attract each other gravitationally. For the same separation <span class="math notranslate nohighlight">\(r\)</span>, both the Newtonian gravitational force and the Coulomb force scale as <span class="math notranslate nohighlight">\(1/r^2\)</span>. Their magnitude ratio in this two-proton model is therefore independent of <span class="math notranslate nohighlight">\(r\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[
+\frac{F_{\mathrm G}}{F_{\mathrm C}}
+=
+\frac{Gm_p^2}{e^2/(4\pi\varepsilon_0)}
+\approx 8\times 10^{-37}.
+\]</div>
+<p>Gravity is negligible for the internal dynamics of a nucleus. It matters on stellar scales, where it helps set the conditions under which nuclear processes occur.</p>
+<hr style="height:2px;border-width:0;color:gray;background-color:gray">
+</section>
+</section>
+<section id="d3-1-5-identifying-the-interaction-from-the-evidence">
+<h2>D3.1.5 Identifying the Interaction from the Evidence<a class="headerlink" href="#d3-1-5-identifying-the-interaction-from-the-evidence" title="Link to this heading">#</a></h2>
+<div style="background-color:#e8f5e9; border-left:6px solid #006633; padding:14px; border-radius:4px;">
+<h3 style="margin-top:0;">Box Activity — Three observations about carbon-14</h3>
+<p>Carbon-14 contains six protons and eight neutrons. Suppose we model two of its protons as point charges separated by <span class="math notranslate nohighlight">\(3.0\,\mathrm{fm}\)</span>. We also know that carbon-14 has a positive binding energy and undergoes beta-minus decay to nitrogen-14.</p>
+<ol class="arabic simple">
+<li><p>Calculate the Coulomb potential energy of the proton pair. Explain the meaning of its sign.</p></li>
+<li><p>Identify the interaction that provides the attraction responsible for binding carbon-14. Does a positive binding energy prevent carbon-14 from decaying to nitrogen-14? Explain using the final states involved in each energy comparison.</p></li>
+<li><p>Identify the interaction responsible for the decay. Track the changes in <span class="math notranslate nohighlight">\(Z\)</span> and <span class="math notranslate nohighlight">\(N\)</span> and show that the total electric charge is conserved.</p></li>
+</ol>
+<details>
+<summary style="background-color:#006633; color:white; padding:8px; border-radius:4px; cursor:pointer;">
+Activity solution
+</summary>
+<div style="background-color:#e8f5e9; padding:10px; border-radius:4px; margin-top:6px;">
+<p><strong>1. Coulomb potential energy</strong></p>
+<div class="math notranslate nohighlight">
+\[
+U_{\mathrm C}
+=
+\frac{1.44\,\mathrm{MeV\,fm}}{3.0\,\mathrm{fm}}
+=
+0.48\,\mathrm{MeV}.
+\]</div>
+<p>The positive sign means that the electric potential energy at <span class="math notranslate nohighlight">\(3.0\,\mathrm{fm}\)</span> is higher than it is at infinite separation. Bringing the two protons together slowly requires positive work against their electric repulsion.</p>
+<p><strong>2. Nuclear binding</strong></p>
+<p>The residual strong interaction provides the attraction responsible for binding carbon-14. A positive binding energy means that a carbon-14 nucleus has lower rest energy than six free protons and eight free neutrons. Beta decay compares carbon-14 with a different final state consisting of a nitrogen-14 nucleus, an electron, and an electron antineutrino. That final state has a lower total rest energy than the parent. Carbon-14 can therefore be bound against breakup into free nucleons and still be unstable to beta decay.</p>
+<p><strong>3. Beta-minus decay</strong></p>
+<p>The weak interaction converts a neutron into a proton. The daughter nucleus has <span class="math notranslate nohighlight">\(Z=7\)</span> and <span class="math notranslate nohighlight">\(N=7\)</span>, so <span class="math notranslate nohighlight">\(A=14\)</span> throughout the transition. In units of <span class="math notranslate nohighlight">\(e\)</span>, the total charge is</p>
+<div class="math notranslate nohighlight">
+\[
+\underbrace{+6}_{\text{carbon nucleus}}
+=
+\underbrace{+7}_{\text{nitrogen nucleus}}
++
+\underbrace{(-1)}_{\text{electron}}
++
+\underbrace{0}_{\text{antineutrino}}.
+\]</div>
+<figure style="margin:1.5em auto; width:75%; max-width:1200px;">
+  <img
+    src="D3.1-fig5.png"
+    alt="Two panels share a dashed line marking the carbon-14 ground-state energy. An upward arrow points to six free protons and eight free neutrons. A downward arrow points to nitrogen-14, an electron, and an electron antineutrino."
+    style="display:block; width:100%; height:auto;">
+  <figcaption style="margin-top:0.6em;">
+    <strong>Figure D3.1-5. Two energy comparisons for carbon-14.</strong>
+    Complete breakup requires energy because six free protons and eight free
+    neutrons have a higher combined rest energy than the carbon-14 nucleus.
+    Beta-minus decay releases energy because the nitrogen-14 nucleus, electron,
+    and electron antineutrino have a lower combined rest energy. Both comparisons
+    start from the carbon-14 ground state. The vertical gaps are schematic.
+  </figcaption>
+</figure>
+</div>
+</details>
+</div>
+<hr class="docutils" />
+<p>The Coulomb potential varies as <span class="math notranslate nohighlight">\(1/r\)</span>, while the attraction between nucleons is effective over only a few femtometers. In D3.2, we will introduce mediators and distinguish the interaction that binds quarks inside a nucleon from the interaction that binds nucleons inside a nucleus.</p>
+<hr style="height:2px;border-width:0;color:gray;background-color:gray"></section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "Phys-Prof-Nielsen/modulearn",
+            ref: "main",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./Module-D3"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="../Module-D2/two-body-decay.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">D2.5 Two-Body Decay and the Beta Spectrum</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="mediators.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">D3.2 Mediators and the Residual Strong Interaction</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d3-1-1-motivation">D3.1.1 Motivation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d3-1-2-the-electromagnetic-interaction">D3.1.2 The Electromagnetic Interaction</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#protonproton-repulsion">Proton–proton repulsion</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#from-one-pair-to-a-nucleus">From one pair to a nucleus</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d3-1-3-the-strong-interaction-and-nuclear-binding">D3.1.3 The Strong Interaction and Nuclear Binding</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#what-the-binding-energy-tells-us">What the binding energy tells us</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#a-nucleus-with-no-protonproton-pair">A nucleus with no proton–proton pair</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d3-1-4-the-weak-interaction-and-beta-decay">D3.1.4 The Weak Interaction and Beta Decay</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#what-changes-in-carbon-14">What changes in carbon-14?</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#what-the-q-value-tells-us">What the <span class="math notranslate nohighlight">\(Q\)</span> value tells us</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#where-gravity-fits">Where gravity fits</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d3-1-5-identifying-the-interaction-from-the-evidence">D3.1.5 Identifying the Interaction from the Evidence</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Kim Nielsen
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2023.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>
