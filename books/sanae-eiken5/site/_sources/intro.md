@@ -6,4 +6,4 @@ Build your English confidence with Sanae! We’ll explore useful words and expre
 
 さなえ先生といっしょに、英語の自信を育てましょう！身近な単語や表現を学び、語順や文のしくみを理解しながら、読む・聞く・話す練習に取り組みます。学校・家族・趣味・毎日の生活をテーマに、わかりやすい説明と楽しいアクティビティを通して英語の基礎を身につけ、一歩ずつ英検５級を目指します。
 
-<img src="cover.png" width="800">
+<img src="sanae-eiken5.png" width="800">
