@@ -1,5 +1,5 @@
 # 🌱 Sanae’s English Garden — Let’s Grow Together!
-# さなえ先生のえいごガーデン ～いっしょに育とう！～
+# さなえ先生のえいごガーデン ～いっしょに育とう！
 # Eiken Grade 5 · 英検５級
 
 Build your English confidence with Sanae! We’ll explore useful words and expressions, discover how sentences fit together, and practise understanding everyday English through reading, listening, and conversation. With clear explanations and engaging activities about school, family, hobbies, and daily life, we’ll develop a strong foundation and prepare for Eiken Grade 5—one step at a time.
