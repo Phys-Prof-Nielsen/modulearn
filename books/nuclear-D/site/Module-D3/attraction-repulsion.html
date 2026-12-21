@@ -1,0 +1,887 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>D3.4 Competition Between Nuclear Attraction and Coulomb Repulsion &#8212; A Competency Approach to Nuclear Physics - Phase D</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+  
+  <link href="../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.8ecb98da25f57f5357bf6f572d296f466b2cfe2517ffebfabe82451661e28f02.css?v=6644e6bb" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=4a39c7ea"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'Module-D3/attraction-repulsion';</script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../intro.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/logo-D.png" class="logo__image only-light" alt="A Competency Approach to Nuclear Physics - Phase D - Home"/>
+    <script>document.write(`<img src="../_static/logo-D.png" class="logo__image only-dark" alt="A Competency Approach to Nuclear Physics - Phase D - Home"/>`);</script>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../intro.html">
+                    A Competency Approach to Nuclear Physics: A Compendium to the D Exam
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Course Home</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference external" href="https://phys-prof-nielsen.github.io/modulearn/spheres/physics/nuclear/nuclear.html">Nuclear Physics Main Page</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module D1 - From Radioactivity to the Discovery of the Nucleus</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../Module-D1/D1-LOC.html">D1.0 Learning Outcomes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D1/history.html">D1.1 From X-Rays to the Threshold of Nuclear Physics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D1/rutherford.html">D1.2 Rutherford Scattering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D1/neutron.html">D1.3 The Discovery of the Neutron</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D1/chart-nuclides.html">D1.4 From Protons and Neutrons to the Chart of Nuclides</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module D2 - Nuclear Masses, Binding Energies, and Decay</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../Module-D2/D2-LOC.html">D2.0 Learning Outcomes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D2/nuclear-mass.html">D2.1 Atomic and Nuclear Masses</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D2/binding-energy.html">D2.2 Mass Defect and Binding Energy</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D2/one-neutron-separation-energy.html">D2.3 Neutron and Proton Separation Energies</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D2/q-values.html">D2.4 Decay <span class="math notranslate nohighlight">\(Q\)</span> Values</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D2/two-body-decay.html">D2.5 Two-Body Decay and the Beta Spectrum</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module D3 - Fundamental Interactions</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="interactions.html">D3.1 The Interactions at Work in a Nucleus</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mediators.html">D3.2 Mediators and the Residual Strong Interaction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="yukawa.html">D3.3 The Yukawa Potential and Force Range</a></li>
+<li class="toctree-l1"><a class="reference internal" href="weak-beta.html">D3.5 The Weak Interaction in Beta Decay</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-launch-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Launch interactive content">
+    <i class="fas fa-rocket"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://colab.research.google.com/github/Phys-Prof-Nielsen/modulearn/blob/main/books/nuclear-D/Module-D3/attraction-repulsion.ipynb" target="_blank"
+   class="btn btn-sm dropdown-item"
+   title="Launch on Colab"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  
+    <img alt="Colab logo" src="../_static/images/logo_colab.png">
+  </span>
+<span class="btn__text-container">Colab</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="initThebeSBT()"
+  class="btn btn-sm btn-launch-thebe dropdown-item"
+  title="Launch Thebe"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-play"></i>
+  </span>
+<span class="btn__text-container">Live Code</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/Module-D3/attraction-repulsion.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>D3.4 Competition Between Nuclear Attraction and Coulomb Repulsion</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d3-4-1-motivation">D3.4.1 Motivation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d3-4-2-short-range-attraction-and-nuclear-saturation">D3.4.2 Short-Range Attraction and Nuclear Saturation</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#what-changes-as-we-add-nucleons">What changes as we add nucleons?</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#counting-nearby-partners">Counting nearby partners</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d3-4-3-why-the-surface-reduces-binding">D3.4.3 Why the Surface Reduces Binding</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#an-interior-nucleon-and-a-surface-nucleon">An interior nucleon and a surface nucleon</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-surface-correction-per-nucleon">The surface correction per nucleon</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d3-4-4-why-coulomb-repulsion-grows-in-importance">D3.4.4 Why Coulomb Repulsion Grows in Importance</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#counting-proton-pairs-and-accounting-for-their-separations">Counting proton pairs and accounting for their separations</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#putting-the-three-contributions-together">Putting the three contributions together</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#why-the-surface-and-coulomb-terms-change-in-opposite-directions">Why the surface and Coulomb terms change in opposite directions</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d3-4-5-comparing-two-model-nuclei">D3.4.5 Comparing Two Model Nuclei</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="d3-4-competition-between-nuclear-attraction-and-coulomb-repulsion">
+<h1>D3.4 Competition Between Nuclear Attraction and Coulomb Repulsion<a class="headerlink" href="#d3-4-competition-between-nuclear-attraction-and-coulomb-repulsion" title="Link to this heading">#</a></h1>
+<hr style="height:2px;border-width:0;color:gray;background-color:gray">
+<section id="d3-4-1-motivation">
+<h2>D3.4.1 Motivation<a class="headerlink" href="#d3-4-1-motivation" title="Link to this heading">#</a></h2>
+<p>In D3.3, we compared two potential energies. The attractive Yukawa model falls off rapidly with separation, while the repulsive Coulomb potential falls off more gradually. Now we ask what happens when those interactions act across an entire nucleus.</p>
+<figure style="margin:1.5em auto; width:75%; max-width:1200px;">
+  <img
+    src="D3.4-fig1.png"
+    alt="Two views of the same nucleus mark the same proton with a white ring. Teal shading fades within its immediate neighborhood, while purple shading extends across the nucleus and fades gradually beyond it."
+    style="display:block; width:100%; height:auto;">
+  <figcaption style="margin-top:0.6em;">
+    <strong>Figure D3.4-1. One proton, two interaction ranges.</strong>
+    The teal shading shows the rapid falloff of the nuclear attraction,
+    which acts mainly between the ringed proton and nearby protons and
+    neutrons. The purple shading shows the slower falloff of the electric
+    potential produced by the ringed proton. Other protons, including those
+    on the far side of the nucleus, contribute to Coulomb repulsion.
+    The shading illustrates the falloff qualitatively.
+  </figcaption>
+</figure>
+<p>In D3.1, we found that six protons form <span class="math notranslate nohighlight">\(15\)</span> distinct pairs. Adding a seventh proton creates six new pairs because it interacts electrically with every proton already present. Should we count nuclear attraction in the same way? Every nucleon has many possible partners, but the short range of the nuclear interaction means that nearby partners contribute most. A nucleon at the surface also has fewer nearby partners than one in the interior.</p>
+<p>These observations help us explain why the binding energy per nucleon varies across the chart of nuclides. They also give us a physical basis for three terms we will encounter in the liquid-drop model.</p>
+<p>By the end of this chapter, we will be able to:</p>
+<ol class="arabic simple">
+<li><p>Explain how short-range attraction and approximate constant density lead to nuclear saturation.</p></li>
+<li><p>Use the nuclear radius relation <span class="math notranslate nohighlight">\(R\propto A^{1/3}\)</span> to explain the surface correction to binding energy.</p></li>
+<li><p>Explain why the Coulomb energy depends on both the number of proton pairs and the nuclear radius.</p></li>
+<li><p>Predict how the volume, surface, and Coulomb contributions change as a model nucleus grows.</p></li>
+</ol>
+<hr style="height:2px;border-width:0;color:gray;background-color:gray">
+</section>
+<section id="d3-4-2-short-range-attraction-and-nuclear-saturation">
+<h2>D3.4.2 Short-Range Attraction and Nuclear Saturation<a class="headerlink" href="#d3-4-2-short-range-attraction-and-nuclear-saturation" title="Link to this heading">#</a></h2>
+<section id="what-changes-as-we-add-nucleons">
+<h3>What changes as we add nucleons?<a class="headerlink" href="#what-changes-as-we-add-nucleons" title="Link to this heading">#</a></h3>
+<p>Consider a sequence of roughly spherical nuclei with comparable interior nucleon densities. Let <span class="math notranslate nohighlight">\(A=Z+N\)</span> be the number of nucleons and <span class="math notranslate nohighlight">\(R\)</span> be the nuclear radius. If the interior density stays approximately constant, the volume grows in proportion to <span class="math notranslate nohighlight">\(A\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[
+A \propto \frac{4}{3}\pi R^3
+\qquad\Longrightarrow\qquad
+R=r_0 A^{1/3}.
+\]</div>
+<p>The parameter <span class="math notranslate nohighlight">\(r_0\)</span> sets the radius scale. As a nucleus grows, it occupies more volume, while the typical spacing between nearby nucleons in its interior stays roughly the same.</p>
+</section>
+<hr class="docutils" />
+<section id="counting-nearby-partners">
+<h3>Counting nearby partners<a class="headerlink" href="#counting-nearby-partners" title="Link to this heading">#</a></h3>
+<p>Choose a nucleon far enough inside the nucleus that its immediate neighborhood lies within the nuclear surface. Because the nuclear interaction falls off rapidly with distance, nearby nucleons contribute most to its interaction energy. If two nuclei have approximately the same interior density, their interior nucleons have roughly the same number of effective nearby partners, even if one nucleus is much larger.</p>
+<figure style="margin:1.5em auto; width:75%; max-width:1200px;">
+  <img
+    src="D3.4-fig2.png"
+    alt="A smaller nucleus and a larger nucleus each contain one interior nucleon outlined in yellow. Equal-size teal circles mark the area around each selected nucleon. Both circles connect to one magnified inset showing the selected nucleon and its nearby partners."
+    style="display:block; width:100%; height:auto;">
+  <figcaption style="margin-top:0.6em;">
+    <strong>Figure D3.4-2. Similar surroundings for one interior nucleon.</strong>
+    The yellow ring identifies the selected nucleon in each nucleus and in
+    the magnified inset. The larger circles mark the same distance around
+    each selected nucleon and lie entirely inside both nuclei. At comparable
+    interior densities, each selected nucleon has roughly the same number
+    of nearby partners, even though the two nuclei differ in overall size.
+    This helps explain why the bulk contribution to binding is approximately
+    constant per nucleon.
+  </figcaption>
+</figure>
+<p>This is a bulk approximation. Near the surface, part of a nucleon’s neighborhood lies outside the nucleus, so fewer partners contribute. In very light nuclei, the surface is close to every nucleon and the distinction between an interior and a surface becomes less useful.</p>
+<p>We can turn this picture into a simple counting estimate. If each interior nucleon has about <span class="math notranslate nohighlight">\(z_{\mathrm{near}}\)</span> effective neighbors, then a drop of <span class="math notranslate nohighlight">\(A\)</span> nucleons would have about <span class="math notranslate nohighlight">\(Az_{\mathrm{near}}/2\)</span> nearby pairs if every nucleon were in an interior-like environment. The factor of <span class="math notranslate nohighlight">\(1/2\)</span> counts each pair once. Because <span class="math notranslate nohighlight">\(z_{\mathrm{near}}\)</span> is roughly constant, this estimate scales with <span class="math notranslate nohighlight">\(A\)</span>.</p>
+<div style="background-color:#e6f0ff; border-left:6px solid #003366; padding:12px; border-radius:4px;">
+<strong>Nuclear saturation and the volume term</strong>
+<p>Nuclear matter has an approximately constant interior density over a broad range of nuclei. At that density, short-range interactions give each interior nucleon a roughly similar contribution to the bulk binding. In the liquid-drop model, we represent the resulting bulk contribution to the positive binding energy <span class="math notranslate nohighlight">\(B\)</span> by</p>
+<div class="math notranslate nohighlight">
+\[
+B_{\mathrm{volume}}=a_v A,
+\]</div>
+<p>where <span class="math notranslate nohighlight">\(a_v&gt;0\)</span> is an effective binding-energy coefficient. Dividing by <span class="math notranslate nohighlight">\(A\)</span> gives the same bulk contribution <span class="math notranslate nohighlight">\(a_v\)</span> per nucleon. This behavior is called <em>saturation of the bulk binding</em>.</p>
+</div>
+<p>The neighbor argument explains the scaling once we assume comparable interior densities. The equilibrium density itself comes from the balance of attraction, short-distance repulsion, and the energy associated with nucleon motion and quantum state occupancy. The volume coefficient represents a net bulk contribution.</p>
+<hr style="height:2px;border-width:0;color:gray;background-color:gray">
+</section>
+</section>
+<section id="d3-4-3-why-the-surface-reduces-binding">
+<h2>D3.4.3 Why the Surface Reduces Binding<a class="headerlink" href="#d3-4-3-why-the-surface-reduces-binding" title="Link to this heading">#</a></h2>
+<section id="an-interior-nucleon-and-a-surface-nucleon">
+<h3>An interior nucleon and a surface nucleon<a class="headerlink" href="#an-interior-nucleon-and-a-surface-nucleon" title="Link to this heading">#</a></h3>
+<p>A nucleon deep inside the nucleus has nearby partners in every direction. For a nucleon near the surface, part of that same neighborhood lies outside the nucleus. The volume term counts every nucleon as though it had an interior environment, so we subtract a correction for nucleons near the boundary.</p>
+<figure style="margin:1.5em auto; width:75%; max-width:1200px;">
+  <img
+    src="D3.4-fig3.png"
+    alt="A nucleus with two selected nucleons marked by yellow rings. The left inset shows an interior nucleon surrounded by neighbors. The right inset shows a surface nucleon with fewer neighbors because part of its teal neighborhood circle extends outside the nucleus."
+    style="display:block; width:100%; height:auto;">
+  <figcaption style="margin-top:0.6em;">
+    <strong>Figure D3.4-3. Why the nuclear surface reduces binding.</strong>
+    The yellow rings identify the selected nucleons. The teal circles
+    compare their surroundings over the same distance. The interior
+    nucleon has nearby partners in every direction. Part of the surface
+    nucleon’s neighborhood lies outside the nucleus, so it has fewer
+    nearby partners contributing to the short-range attraction. The
+    surface term accounts for this reduction in binding.
+  </figcaption>
+</figure>
+<p>Suppose the region in which nucleons lose some of their neighbors has an approximately fixed thickness <span class="math notranslate nohighlight">\(t\)</span>. For a spherical nucleus with <span class="math notranslate nohighlight">\(t\ll R\)</span>, the volume of this surface layer is approximately</p>
+<div class="math notranslate nohighlight">
+\[
+V_{\mathrm{layer}}\approx 4\pi R^2t.
+\]</div>
+<p>At roughly constant density, the number of nucleons in this layer scales with its volume. Since <span class="math notranslate nohighlight">\(t\)</span> is approximately constant and <span class="math notranslate nohighlight">\(R\propto A^{1/3}\)</span>, the number of surface nucleons scales as</p>
+<div class="math notranslate nohighlight">
+\[
+A_{\mathrm{surface}}\propto R^2\propto A^{2/3}.
+\]</div>
+<p>The surface correction to the binding energy therefore has the form</p>
+<div class="math notranslate nohighlight">
+\[
+\Delta B_{\mathrm{surface}}=-a_s A^{2/3},
+\]</div>
+<p>where <span class="math notranslate nohighlight">\(a_s&gt;0\)</span>. The minus sign shows that the missing neighbors reduce the binding relative to the bulk estimate.</p>
+</section>
+<hr class="docutils" />
+<section id="the-surface-correction-per-nucleon">
+<h3>The surface correction per nucleon<a class="headerlink" href="#the-surface-correction-per-nucleon" title="Link to this heading">#</a></h3>
+<p>Dividing the surface correction by <span class="math notranslate nohighlight">\(A\)</span> gives</p>
+<div class="math notranslate nohighlight">
+\[
+\frac{\Delta B_{\mathrm{surface}}}{A}=-a_s A^{-1/3}.
+\]</div>
+<p>A larger nucleus has more surface nucleons in total, but a smaller fraction of its nucleons lie near the surface. The surface penalty per nucleon is therefore larger for small nuclei. <strong>This helps explain why <span class="math notranslate nohighlight">\(B/A\)</span> tends to rise as we move from very light nuclei toward larger ones</strong>.</p>
+<hr style="height:2px;border-width:0;color:gray;background-color:gray">
+</section>
+</section>
+<section id="d3-4-4-why-coulomb-repulsion-grows-in-importance">
+<h2>D3.4.4 Why Coulomb Repulsion Grows in Importance<a class="headerlink" href="#d3-4-4-why-coulomb-repulsion-grows-in-importance" title="Link to this heading">#</a></h2>
+<section id="counting-proton-pairs-and-accounting-for-their-separations">
+<h3>Counting proton pairs and accounting for their separations<a class="headerlink" href="#counting-proton-pairs-and-accounting-for-their-separations" title="Link to this heading">#</a></h3>
+<p>The Coulomb energy of a nucleus is the sum of the repulsive potential energies of all distinct proton pairs. If protons <span class="math notranslate nohighlight">\(i\)</span> and <span class="math notranslate nohighlight">\(j\)</span> are separated by <span class="math notranslate nohighlight">\(r_{ij}\)</span>, we can write</p>
+<div class="math notranslate nohighlight">
+\[
+U_{\mathrm C}
+=
+\frac{e^2}{4\pi\varepsilon_0}
+\sum_{i&lt;j}\frac{1}{r_{ij}}.
+\]</div>
+<p>The condition <span class="math notranslate nohighlight">\(i&lt;j\)</span> counts each pair once. With <span class="math notranslate nohighlight">\(Z\)</span> protons, there are <span class="math notranslate nohighlight">\(Z(Z-1)/2\)</span> terms in the sum. Nearby pairs contribute more energy than distant pairs because each contribution is proportional to <span class="math notranslate nohighlight">\(1/r_{ij}\)</span>.</p>
+<p>To see how the nuclear radius <span class="math notranslate nohighlight">\(R\)</span> enters, imagine two protons separated by half the nuclear radius. This pair has <span class="math notranslate nohighlight">\(r_{ij}=R/2\)</span>, so its contribution contains the factor</p>
+<div class="math notranslate nohighlight">
+\[
+\frac{1}{r_{ij}}=\frac{2}{R}.
+\]</div>
+<p>Now consider a pair with the same <strong>relative placement</strong> in a nucleus with twice the radius. The pair is still separated by half the radius of its own nucleus, so its actual separation doubles and its Coulomb energy is cut in half. The same reasoning applies to any pair whose separation is a fixed fraction of <span class="math notranslate nohighlight">\(R\)</span>. For geometrically similar proton distributions, the average value of <span class="math notranslate nohighlight">\(1/r_{ij}\)</span> therefore scales as <span class="math notranslate nohighlight">\(1/R\)</span>.</p>
+<figure style="margin:1.5em auto; width:75%; max-width:1200px;">
+  <img
+    src="D3.4-fig4.png"
+    alt="Two stacked nuclear cross-sections have radii R and 2R. In each, two red protons occupy the same fractional positions. Their separation is R over 2 in the smaller nucleus and R in the larger nucleus, so their Coulomb energy is halved."
+    style="display:block; width:100%; height:auto;">
+  <figcaption style="margin-top:0.6em;">
+    <strong>Figure D3.4-4. How nuclear radius affects the Coulomb energy of a proton pair.</strong>
+    The blue dashed line marks the radius from the center to the edge.
+    The red bracket marks the proton–proton separation. In both
+    cross-sections, the protons are separated by half of their own
+    nucleus’s radius. Doubling the radius from <em>R</em> to <em>2R</em>
+    therefore doubles the pair separation from <em>R</em>/2 to <em>R</em>.
+    Since the pair’s Coulomb energy varies inversely with separation,
+    it falls by a factor of two. The same scaling applies to the
+    average contribution per pair in geometrically similar proton
+    distributions.
+  </figcaption>
+</figure>
+<p>Combining the number of pairs with the average contribution per pair gives</p>
+<div class="math notranslate nohighlight">
+\[
+U_{\mathrm C}\propto \frac{Z(Z-1)}{R}.
+\]</div>
+<p>A larger radius reduces the average contribution per pair, while adding protons increases the number of pairs. Using <span class="math notranslate nohighlight">\(R=r_0A^{1/3}\)</span>, we obtain</p>
+<div class="math notranslate nohighlight">
+\[
+U_{\mathrm C}\propto \frac{Z(Z-1)}{A^{1/3}}.
+\]</div>
+<p>The Coulomb potential energy is positive. It raises the energy of the nucleus relative to its separated nucleons, reducing the energy needed to pull the nucleus apart. So its contribution to the positive binding energy <span class="math notranslate nohighlight">\(B\)</span> is negative,</p>
+<div class="math notranslate nohighlight">
+\[
+\Delta B_{\mathrm C}=-a_c\frac{Z(Z-1)}{A^{1/3}},
+\qquad a_c&gt;0.
+\]</div>
+<p>The coefficient <span class="math notranslate nohighlight">\(a_c\)</span> incorporates the electric coupling, the nuclear radius scale, and the assumed spatial distribution of the protons.</p>
+</section>
+<hr class="docutils" />
+<section id="putting-the-three-contributions-together">
+<h3>Putting the three contributions together<a class="headerlink" href="#putting-the-three-contributions-together" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Contribution</p></th>
+<th class="head"><p>Term in the binding energy</p></th>
+<th class="head"><p>Physical origin</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Volume</p></td>
+<td><p><span class="math notranslate nohighlight">\(+a_v A\)</span></p></td>
+<td><p>The bulk binding contribution is roughly constant per interior nucleon.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Surface</p></td>
+<td><p><span class="math notranslate nohighlight">\(-a_s A^{2/3}\)</span></p></td>
+<td><p>Nucleons near the surface have fewer nearby partners.</p></td>
+</tr>
+<tr class="row-even"><td><p>Coulomb</p></td>
+<td><p><span class="math notranslate nohighlight">\(-a_c Z(Z-1)/A^{1/3}\)</span></p></td>
+<td><p>Every proton pair contributes a repulsion that weakens with separation.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<figure style="margin:1.5em auto; width:75%; max-width:1200px;">
+  <img
+    src="D3.4-fig5.png"
+    alt="Three plots share the same axes and zero line. As mass number increases at a fixed proton fraction, the volume contribution stays positive and constant, the negative surface contribution rises toward zero, and the negative Coulomb contribution falls farther below zero."
+    style="display:block; width:100%; height:auto;">
+  <figcaption style="margin-top:0.6em;">
+    <strong>Figure D3.4-5. Three contributions to binding per nucleon.</strong>
+    The volume contribution stays constant. The surface penalty per nucleon
+    shrinks because a smaller fraction of nucleons lie near the surface.
+    The Coulomb penalty per nucleon grows because the increasing number of
+    proton pairs outweighs the reduction in average repulsion per pair.
+    The curves illustrate the model at fixed proton fraction
+    <em>Z</em>/<em>A</em> = 0.40, using illustrative volume, surface, and
+    Coulomb coefficients of 16, 18, and 0.70 MeV, respectively.
+  </figcaption>
+</figure>
+</section>
+<section id="why-the-surface-and-coulomb-terms-change-in-opposite-directions">
+<h3>Why the surface and Coulomb terms change in opposite directions<a class="headerlink" href="#why-the-surface-and-coulomb-terms-change-in-opposite-directions" title="Link to this heading">#</a></h3>
+<p>Both terms reduce the binding energy per nucleon, <span class="math notranslate nohighlight">\(B/A\)</span>. To see why one penalty gets smaller and the other gets larger, we need to count what contributes to each term as the nucleus grows.</p>
+<p><strong>The surface penalty per nucleon gets smaller.</strong> At roughly constant interior density, the number of nucleons in a surface layer of fixed thickness grows with the surface area, <span class="math notranslate nohighlight">\(4\pi R^2\propto A^{2/3}\)</span>. The total number of nucleons grows faster, as <span class="math notranslate nohighlight">\(A\)</span>. A larger nucleus therefore has more surface nucleons in total, but a smaller <em>fraction</em> of its nucleons lie near the surface and have fewer nearby partners. The signed surface contribution per nucleon is</p>
+<div class="math notranslate nohighlight">
+\[
+\frac{\Delta B_{\mathrm{surface}}}{A}
+=
+-a_s\frac{A^{2/3}}{A}
+=
+-a_s A^{-1/3}.
+\]</div>
+<p>As <span class="math notranslate nohighlight">\(A\)</span> increases, this contribution moves toward zero. For example, doubling <span class="math notranslate nohighlight">\(A\)</span> increases the total surface penalty by a factor of <span class="math notranslate nohighlight">\(2^{2/3}\approx 1.59\)</span>, while doubling the number of nucleons over which that penalty is averaged. The penalty per nucleon falls to about <span class="math notranslate nohighlight">\(79\%\)</span> of its original value.</p>
+<p><strong>The Coulomb penalty per nucleon gets larger at fixed proton fraction.</strong> Let <span class="math notranslate nohighlight">\(y=Z/A\)</span> be the proton fraction. Holding <span class="math notranslate nohighlight">\(y\)</span> fixed means that adding nucleons also adds protons in the same proportion. Since every proton pairs with every other proton, the number of pairs grows approximately as <span class="math notranslate nohighlight">\(Z^2/2\)</span>, or <span class="math notranslate nohighlight">\(y^2A^2/2\)</span>, for large <span class="math notranslate nohighlight">\(Z\)</span>.</p>
+<p>The larger radius does weaken the average repulsion per pair. As we saw in Figure D3.4-4, increasing the scale of a geometrically similar proton distribution increases the pair separations. The average Coulomb energy per pair therefore falls as <span class="math notranslate nohighlight">\(1/R\propto A^{-1/3}\)</span>. But the pair count grows faster than the average contribution per pair falls. Combining these factors and dividing by <span class="math notranslate nohighlight">\(A\)</span> gives</p>
+<div class="math notranslate nohighlight">
+\[
+\frac{\Delta B_{\mathrm C}}{A}
+=
+-a_c\frac{Z(Z-1)}{A^{4/3}}
+\approx
+-a_c y^2 A^{2/3}.
+\]</div>
+<p>As <span class="math notranslate nohighlight">\(A\)</span> increases at fixed <span class="math notranslate nohighlight">\(y\)</span>, this contribution moves farther below zero. Each pair contributes less on average, but there are more repelling pairs per nucleon.</p>
+<p><strong>What this means for <span class="math notranslate nohighlight">\(B/A\)</span>.</strong> The volume term contributes the same amount per nucleon in this model. Among lighter nuclei, the rapid reduction of the surface penalty helps <span class="math notranslate nohighlight">\(B/A\)</span> rise. As nuclei grow, the surface penalty continues to shrink, but the improvement becomes smaller. The growing Coulomb penalty helps explain the eventual decline in <span class="math notranslate nohighlight">\(B/A\)</span> for heavy nuclei.</p>
+<p>Holding <span class="math notranslate nohighlight">\(Z/A\)</span> fixed lets us isolate the effect of size. Actual nuclei vary in both <span class="math notranslate nohighlight">\(A\)</span> and <span class="math notranslate nohighlight">\(Z/A\)</span>. In D5, we will see how the liquid-drop model accounts for changes in proton–neutron balance and includes additional contributions to binding.</p>
+<hr style="height:2px;border-width:0;color:gray;background-color:gray">
+</section>
+</section>
+<section id="d3-4-5-comparing-two-model-nuclei">
+<h2>D3.4.5 Comparing Two Model Nuclei<a class="headerlink" href="#d3-4-5-comparing-two-model-nuclei" title="Link to this heading">#</a></h2>
+<div style="background-color:#e8f5e9; border-left:6px solid #006633; padding:14px; border-radius:4px;">
+<h3 style="margin-top:0;">Box Activity — Which contribution grows fastest?</h3>
+<p>Compare two spherical model nuclei with the same interior density and proton fraction. The first has <span class="math notranslate nohighlight">\(A_1=40\)</span> and <span class="math notranslate nohighlight">\(Z_1=20\)</span>. The second has <span class="math notranslate nohighlight">\(A_2=80\)</span> and <span class="math notranslate nohighlight">\(Z_2=40\)</span>. Use the scaling relations from this chapter. Compare the magnitudes of the surface and Coulomb penalties.</p>
+<ol class="arabic simple">
+<li><p>Calculate <span class="math notranslate nohighlight">\(R_2/R_1\)</span>. Does doubling the number of nucleons double the radius?</p></li>
+<li><p>By what factor does the total volume contribution to binding increase? By what factor does the total surface penalty increase? Compare the surface penalty <em>per nucleon</em> in the two nuclei.</p></li>
+<li><p>Use <span class="math notranslate nohighlight">\(Z(Z-1)/A^{1/3}\)</span> to compare the total Coulomb penalties. Then compare the Coulomb penalties <em>per nucleon</em>.</p></li>
+<li><p>Explain why the surface and Coulomb penalties per nucleon change in opposite directions. Can the scaling factors alone tell us which model nucleus has the larger <span class="math notranslate nohighlight">\(B/A\)</span>?</p></li>
+</ol>
+<details>
+<summary style="background-color:#006633; color:white; padding:8px; border-radius:4px; cursor:pointer;">
+Activity solution
+</summary>
+<div style="background-color:#e8f5e9; padding:10px; border-radius:4px; margin-top:6px;">
+<p><strong>1. Radius</strong></p>
+<div class="math notranslate nohighlight">
+\[
+\frac{R_2}{R_1}
+=
+\left(\frac{80}{40}\right)^{1/3}
+=
+2^{1/3}
+\approx 1.26.
+\]</div>
+<p>Doubling <span class="math notranslate nohighlight">\(A\)</span> doubles the volume at fixed density. The radius increases by about <span class="math notranslate nohighlight">\(26\%\)</span>.</p>
+<p><strong>2. Volume contribution and surface penalty</strong></p>
+<p>The volume contribution scales as <span class="math notranslate nohighlight">\(A\)</span>, so it doubles. The total surface penalty scales as <span class="math notranslate nohighlight">\(A^{2/3}\)</span>, so it grows by a factor of <span class="math notranslate nohighlight">\(2^{2/3}\approx 1.59\)</span>. When we divide by the number of nucleons, the ratio of the surface penalties per nucleon is</p>
+<div class="math notranslate nohighlight">
+\[
+\frac{|\Delta B_{\mathrm{surface},2}|/A_2}
+     {|\Delta B_{\mathrm{surface},1}|/A_1}
+=
+\frac{2^{2/3}}{2}
+=
+2^{-1/3}
+\approx 0.79.
+\]</div>
+<p>The second nucleus has a larger total surface penalty but a smaller surface penalty per nucleon.</p>
+<p><strong>3. Coulomb penalty</strong></p>
+<div class="math notranslate nohighlight">
+\[
+\frac{|\Delta B_{\mathrm C,2}|}{|\Delta B_{\mathrm C,1}|}
+=
+\frac{40(39)}{20(19)}
+\left(\frac{40}{80}\right)^{1/3}
+\approx 3.26.
+\]</div>
+<p>There are about <span class="math notranslate nohighlight">\(4.11\)</span> times as many proton pairs, while the radius is only about <span class="math notranslate nohighlight">\(1.26\)</span> times as large. The larger radius reduces the typical contribution per pair, but the increase in pair count more than compensates. Dividing the total penalty ratio by <span class="math notranslate nohighlight">\(A_2/A_1=2\)</span> gives a Coulomb penalty per nucleon about <span class="math notranslate nohighlight">\(1.63\)</span> times as large in the second nucleus.</p>
+<figure style="margin:1.5em auto; width:75%; max-width:1200px;">
+  <img
+    src="D3.4-fig6.png"
+    alt="Two schematic nuclei labeled A equals 40 and A equals 80. Relative to the smaller nucleus, the larger nucleus has 1.26 times the radius, 0.79 times the surface penalty per nucleon, and 1.63 times the Coulomb penalty per nucleon."
+    style="display:block; width:100%; height:auto;">
+  <figcaption style="margin-top:0.6em;">
+    <strong>Figure D3.4-6. What changes when <em>A</em> doubles?</strong>
+    The model nuclei have the same interior density and proton fraction.
+    Going from <em>A</em> = 40 to <em>A</em> = 80 increases the radius by
+    about 26%. The surface penalty per nucleon decreases by about 21%
+    because a smaller fraction of nucleons lie near the surface. The
+    Coulomb penalty per nucleon increases by about 63% because the
+    growth in the number of proton pairs outweighs the weaker average
+    repulsion per pair. The arrows show changes in the magnitudes of
+    the penalties.
+  </figcaption>
+</figure>
+<p><strong>4. Interpreting the competition</strong></p>
+<p>As the nucleus grows, a smaller fraction of its nucleons occupy the surface layer. That reduces the surface penalty per nucleon. At the same time, the number of proton pairs grows rapidly, increasing the Coulomb penalty per nucleon even after we account for the larger radius.</p>
+<p>The bulk contribution per nucleon is the same in this model. Whether <span class="math notranslate nohighlight">\(B/A\)</span> increases or decreases depends on the sizes of the two penalties and their coefficients. The scaling factors tell us how each contribution changes.</p>
+</div>
+</details>
+</div><hr style="height:2px;border-width:0;color:gray;background-color:gray"></section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "Phys-Prof-Nielsen/modulearn",
+            ref: "main",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./Module-D3"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d3-4-1-motivation">D3.4.1 Motivation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d3-4-2-short-range-attraction-and-nuclear-saturation">D3.4.2 Short-Range Attraction and Nuclear Saturation</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#what-changes-as-we-add-nucleons">What changes as we add nucleons?</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#counting-nearby-partners">Counting nearby partners</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d3-4-3-why-the-surface-reduces-binding">D3.4.3 Why the Surface Reduces Binding</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#an-interior-nucleon-and-a-surface-nucleon">An interior nucleon and a surface nucleon</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-surface-correction-per-nucleon">The surface correction per nucleon</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d3-4-4-why-coulomb-repulsion-grows-in-importance">D3.4.4 Why Coulomb Repulsion Grows in Importance</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#counting-proton-pairs-and-accounting-for-their-separations">Counting proton pairs and accounting for their separations</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#putting-the-three-contributions-together">Putting the three contributions together</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#why-the-surface-and-coulomb-terms-change-in-opposite-directions">Why the surface and Coulomb terms change in opposite directions</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d3-4-5-comparing-two-model-nuclei">D3.4.5 Comparing Two Model Nuclei</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Kim Nielsen
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2023.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>
