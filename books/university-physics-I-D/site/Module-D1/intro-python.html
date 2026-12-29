@@ -34,6 +34,8 @@
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/mystnb.8ecb98da25f57f5357bf6f572d296f466b2cfe2517ffebfabe82451661e28f02.css?v=6644e6bb" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Vibur" />
+    <link rel="stylesheet" type="text/css" href="../_static/jupyterlite_sphinx.css?v=f676e775" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
     <link rel="stylesheet" type="text/css" href="../_static/save_cell.css?v=43dd4451" />
   
@@ -48,6 +50,7 @@
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../_static/copybutton.js?v=f281be69"></script>
     <script src="../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script src="../_static/jupyterlite_sphinx.js?v=96e329c5"></script>
     <script>let toggleHintShow = 'Click to show';</script>
     <script>let toggleHintHide = 'Click to hide';</script>
     <script>let toggleOpenOnPrint = 'true';</script>
@@ -59,7 +62,6 @@
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
     <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'Module-D1/intro-python';</script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
     <script src="../_static/save_cell.js?v=d135a7b8"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
@@ -191,15 +193,17 @@
 <li class="toctree-l1"><a class="reference internal" href="LOC-D1.html">D1.0 Learning Outcomes – Introduction to Python for Physics</a></li>
 <li class="toctree-l1 current active"><a class="current reference internal" href="#">D1.1 Introduction to Python in Physics</a></li>
 <li class="toctree-l1"><a class="reference internal" href="why-python.html">D1.2 Why We Use Python in Physics</a></li>
-<li class="toctree-l1"><a class="reference internal" href="code-cells.html">D1.3 Using Code Cells in This E-Book (Thebe)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="options.html">D1.4 Additional / Optional Online Tools for Students</a></li>
+<li class="toctree-l1"><a class="reference internal" href="colab.html">D1.3 Getting Started with Google Colab</a></li>
+<li class="toctree-l1"><a class="reference internal" href="options.html">D1.4 Alternative Computational and Scientific Tools</a></li>
 <li class="toctree-l1"><a class="reference internal" href="pseudo-code.html">D1.5 Pseudocode: Planning Before Coding</a></li>
 <li class="toctree-l1"><a class="reference internal" href="python-calculator.html">D1.6 Using Python as a Scientific Calculator</a></li>
-<li class="toctree-l1"><a class="reference internal" href="importing.html">D1.7 Importing Functions in Python</a></li>
-<li class="toctree-l1"><a class="reference internal" href="equations.html">D1.8 Solving Simple Equations with Symbolic Python and Improve Outputs</a></li>
-<li class="toctree-l1"><a class="reference internal" href="problemsD1.html">D1.9 Problems</a></li>
-<li class="toctree-l1"><a class="reference internal" href="quiz-D1.html">D1.10 Interactive Self-Assessment Quiz</a></li>
-<li class="toctree-l1"><a class="reference internal" href="loc-assessment-D1.html">D1.11 Assessment – Introduction to Python in Physics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="importing.html">D1.7 Importing Libraries and Functions in Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="symbolic-math.html">D1.8 Symbolic Mathematics with SymPy and Mathematical Output</a></li>
+<li class="toctree-l1"><a class="reference internal" href="calculus.html">D1.9 Computational Calculus with Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="numpy-arrays.html">D1.10 Working with NumPy Arrays</a></li>
+<li class="toctree-l1"><a class="reference internal" href="problemsD1.html">D1.12 Problems</a></li>
+<li class="toctree-l1"><a class="reference internal" href="quiz-D1.html">D1.13 Interactive Self-Assessment Quiz</a></li>
+<li class="toctree-l1"><a class="reference internal" href="loc-assessment-D1.html">D1.14 Assessment – Introduction to Python for Physics</a></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Module D2 - Foundation of Scientific Quantification</span></p>
 <ul class="nav bd-sidenav">
@@ -484,14 +488,23 @@ document.write(`
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d1-1-1-motivation">D1.1.1 Motivation</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d1-1-2-what-you-will-do-in-this-module">D1.1.2 What You Will Do in This Module</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d1-1-3-why-python-matters-in-physics">D1.1.3 Why Python Matters in Physics</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#it-helps-visualize-and-explore-physics">1. It helps visualize and explore physics</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#it-reinforces-conceptual-understanding">2. It reinforces conceptual understanding</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#it-prepares-you-for-upper-division-physics">3. It prepares you for upper-division physics</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#it-is-a-highly-employable-skill">4. It is a highly employable skill</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#numerical-calculations">1. Numerical Calculations</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#symbolic-mathematics">2. Symbolic Mathematics</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#scientific-visualization">3. Scientific Visualization</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#computational-modeling">4. Computational Modeling</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#reinforcing-physical-reasoning">5. Reinforcing Physical Reasoning</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#developing-professional-skills">6. Developing Professional Skills</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d1-1-4-how-this-book-uses-python">D1.1.4 How This Book Uses Python</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d1-1-5-final-thoughts">D1.1.5 Final Thoughts</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d1-1-5-computational-development-throughout-the-course">D1.1.5 Computational Development Throughout the Course</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d1-1-6-using-ai-as-a-computational-partner">D1.1.6 Using AI as a Computational Partner</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#how-ai-can-assist-you">How AI Can Assist You</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#working-effectively-with-ai">Working Effectively with AI</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#verifying-ai-generated-code">Verifying AI-Generated Code</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d1-1-7-final-thoughts">D1.1.7 Final Thoughts</a></li>
 </ul>
             </nav>
         </div>
@@ -508,85 +521,203 @@ document.write(`
 <hr style="height:2px;border-width:0;color:gray;background-color:gray">
 <section id="d1-1-1-motivation">
 <h2>D1.1.1 Motivation<a class="headerlink" href="#d1-1-1-motivation" title="Link to this heading">#</a></h2>
-<p>Physics is a science built on <strong>models</strong>, <strong>mathematics</strong>, and <strong>measurement</strong>. As systems become more complex—nonlinear forces, large datasets, realistic motion with drag, multidimensional fields—the mathematics can quickly exceed what we can do by hand. This is where computation becomes essential.</p>
-<p><strong>Python has become the standard language of scientific computing</strong> because it is:</p>
+<p>Physics is a science built on <strong>models</strong>, <strong>mathematics</strong>, and <strong>measurement</strong>. While many fundamental physics problems can be solved analytically, more realistic systems often involve complicated mathematical relationships, large datasets, or equations that cannot easily be solved by hand. Computational methods allow us to investigate these systems and extend our understanding beyond traditional analytical approaches.</p>
+<p><strong>Python is one of the most widely used programming languages in scientific computing</strong> because it is:</p>
 <ul class="simple">
-<li><p>Free and open-source</p></li>
-<li><p>Easy to read and write</p></li>
-<li><p>Supported by powerful scientific libraries (NumPy, SciPy, SymPy, Matplotlib)</p></li>
-<li><p>Used across research, engineering, data science, and industry</p></li>
+<li><p>Free and open-source.</p></li>
+<li><p>Relatively easy to read, write, and learn.</p></li>
+<li><p>Supported by powerful scientific libraries such as NumPy, SciPy, SymPy, and Matplotlib.</p></li>
+<li><p>Capable of performing numerical calculations, symbolic mathematics, data analysis, and scientific visualization.</p></li>
+<li><p>Widely used in research, engineering, data science, and industry.</p></li>
 </ul>
-<p>Learning Python early gives you a major advantage. It strengthens conceptual understanding, allows you to test ideas quickly, and prepares you for later phases where computation becomes a natural extension of your physics reasoning.</p>
+<p>With calculus as part of your mathematical foundation, we can begin integrating computational and analytical approaches early in the course. Python will become a natural extension of the mathematical and physical reasoning you use to solve problems.</p>
+<div style="background-color:#e6f0ff; border-left:6px solid #003366; padding:12px; border-radius:4px;">
+<h3 style="margin-top:0;">Our Computational Philosophy</h3>
+<p>We are not learning Python for the sake of learning programming. We are learning Python because it allows us to explore, understand, visualize, and solve physics problems.</p>
+<p>Python does not replace mathematical reasoning or physical understanding. Instead, it extends what we can accomplish with them.</p>
+</div>
 <hr style="height:2px;border-width:0;color:gray;background-color:gray">
 </section>
 <section id="d1-1-2-what-you-will-do-in-this-module">
 <h2>D1.1.2 What You Will Do in This Module<a class="headerlink" href="#d1-1-2-what-you-will-do-in-this-module" title="Link to this heading">#</a></h2>
-<p>In this introductory section, you will:</p>
+<p>In this introductory module, you will:</p>
 <ul class="simple">
-<li><p>Learn how to activate and use the <strong>interactive Python code cells</strong> built directly into this e-book</p></li>
-<li><p>Use Python as a calculator to support your understanding of basic physics</p></li>
-<li><p>Write simple pseudocode to plan your calculations</p></li>
-<li><p>Learn how to solve simple equations numerically and symbolically</p></li>
-<li><p>Be exposed to additional computational tools available online</p></li>
+<li><p>Become familiar with browser-based Python environments, primarily <strong>Google Colab</strong>.</p></li>
+<li><p>Learn how to create, execute, modify, and save computational notebooks.</p></li>
+<li><p>Use pseudocode to organize your computational approach before writing Python code.</p></li>
+<li><p>Use Python as a scientific calculator.</p></li>
+<li><p>Import and use functions from scientific Python libraries.</p></li>
+<li><p>Solve simple mathematical equations symbolically using SymPy.</p></li>
+<li><p>Create and manipulate numerical arrays using NumPy.</p></li>
+<li><p>Generate simple scientific plots using Matplotlib.</p></li>
+<li><p>Develop good computational habits, including meaningful variable names, documentation, and clear presentation of results.</p></li>
 </ul>
-<p>This module focuses on <strong>comfort and familiarity</strong>, not advanced programming. The goal is to help you start using Python as naturally as you would use a calculator or free-body diagram.</p>
+<p>This module focuses on <strong>comfort, familiarity, and computational reasoning</strong>, rather than advanced programming. The goal is to help you begin using Python as naturally as you would use a scientific calculator, a mathematical equation, or a free-body diagram.</p>
 <hr style="height:2px;border-width:0;color:gray;background-color:gray">
 </section>
 <section id="d1-1-3-why-python-matters-in-physics">
 <h2>D1.1.3 Why Python Matters in Physics<a class="headerlink" href="#d1-1-3-why-python-matters-in-physics" title="Link to this heading">#</a></h2>
-<section id="it-helps-visualize-and-explore-physics">
-<h3>1. It helps visualize and explore physics<a class="headerlink" href="#it-helps-visualize-and-explore-physics" title="Link to this heading">#</a></h3>
-<p>You can instantly calculate trajectories, plot motion, explore “what-if” scenarios, and see how physical systems behave under changing conditions.</p>
+<section id="numerical-calculations">
+<h3>1. Numerical Calculations<a class="headerlink" href="#numerical-calculations" title="Link to this heading">#</a></h3>
+<p>Python allows us to perform mathematical calculations efficiently, from simple arithmetic to evaluating complicated mathematical expressions. It also allows us to repeat calculations for different physical parameters without starting over each time.</p>
 </section>
-<section id="it-reinforces-conceptual-understanding">
-<h3>2. It reinforces conceptual understanding<a class="headerlink" href="#it-reinforces-conceptual-understanding" title="Link to this heading">#</a></h3>
-<p>Writing calculations step-by-step in code mirrors the same structure as solving problems by hand:<br />
-define variables → apply physics → compute → interpret.</p>
+<section id="symbolic-mathematics">
+<h3>2. Symbolic Mathematics<a class="headerlink" href="#symbolic-mathematics" title="Link to this heading">#</a></h3>
+<p>Using libraries such as SymPy, Python can manipulate mathematical expressions, solve equations, evaluate derivatives and integrals, and assist with analytical calculations. This allows us to combine traditional mathematical approaches with computational tools.</p>
 </section>
-<section id="it-prepares-you-for-upper-division-physics">
-<h3>3. It prepares you for upper-division physics<a class="headerlink" href="#it-prepares-you-for-upper-division-physics" title="Link to this heading">#</a></h3>
-<p>Mechanics, electrodynamics, quantum physics, thermodynamics, and data analysis all rely heavily on computation.<br />
-Even “analytical” courses now assume numerical literacy.</p>
+<section id="scientific-visualization">
+<h3>3. Scientific Visualization<a class="headerlink" href="#scientific-visualization" title="Link to this heading">#</a></h3>
+<p>Graphs are fundamental tools for understanding physics. Python allows us to visualize mathematical relationships, display experimental measurements, compare theoretical predictions with observations, and investigate how physical systems respond to changing parameters.</p>
+<p>A graph is not simply a way to present a result. It is also a tool for discovering patterns, identifying relationships, and developing physical intuition.</p>
 </section>
-<section id="it-is-a-highly-employable-skill">
-<h3>4. It is a highly employable skill<a class="headerlink" href="#it-is-a-highly-employable-skill" title="Link to this heading">#</a></h3>
-<p>Fields using Python include:</p>
+<section id="computational-modeling">
+<h3>4. Computational Modeling<a class="headerlink" href="#computational-modeling" title="Link to this heading">#</a></h3>
+<p>Many physical systems are difficult or impossible to describe using simple analytical solutions. Computational methods allow us to construct numerical models, simulate physical behavior, and investigate systems under a variety of conditions.</p>
+<p>As we progress through the course, we will increasingly use Python to explore systems involving motion, forces, energy, oscillations, and other physical phenomena.</p>
+</section>
+<section id="reinforcing-physical-reasoning">
+<h3>5. Reinforcing Physical Reasoning<a class="headerlink" href="#reinforcing-physical-reasoning" title="Link to this heading">#</a></h3>
+<p>Developing a computational solution follows much of the same reasoning as solving a physics problem analytically:</p>
+<ol class="arabic simple">
+<li><p>Identify the physical system.</p></li>
+<li><p>Define the relevant physical quantities.</p></li>
+<li><p>Identify the governing physical principles.</p></li>
+<li><p>Establish the mathematical relationships.</p></li>
+<li><p>Implement the mathematical model.</p></li>
+<li><p>Evaluate and visualize the results.</p></li>
+<li><p>Interpret the results in their physical context.</p></li>
+</ol>
+<p>Writing a computational solution encourages us to make our assumptions, mathematical relationships, and problem-solving steps explicit.</p>
+</section>
+<section id="developing-professional-skills">
+<h3>6. Developing Professional Skills<a class="headerlink" href="#developing-professional-skills" title="Link to this heading">#</a></h3>
+<p>Computational literacy is an essential skill across many scientific and technical disciplines, including:</p>
 <ul class="simple">
-<li><p>Physics and astronomy</p></li>
-<li><p>Engineering</p></li>
-<li><p>Data science and machine learning</p></li>
-<li><p>Computational biology and chemistry</p></li>
-<li><p>Finance and economics</p></li>
-<li><p>Environmental and climate modeling</p></li>
+<li><p>Physics and astronomy.</p></li>
+<li><p>Engineering.</p></li>
+<li><p>Medical physics.</p></li>
+<li><p>Data science and machine learning.</p></li>
+<li><p>Computational biology and chemistry.</p></li>
+<li><p>Finance and economics.</p></li>
+<li><p>Environmental science and climate modeling.</p></li>
 </ul>
-<p>You are not just learning a tool for this course—you are learning a tool used by professionals worldwide.</p>
+<p>You are not simply learning a tool for this course. You are developing a transferable skill that will support your future academic studies and professional activities.</p>
 <hr style="height:2px;border-width:0;color:gray;background-color:gray">
 </section>
 </section>
 <section id="d1-1-4-how-this-book-uses-python">
 <h2>D1.1.4 How This Book Uses Python<a class="headerlink" href="#d1-1-4-how-this-book-uses-python" title="Link to this heading">#</a></h2>
-<p>Throughout this course, you will find:</p>
+<p>Throughout this course, Python will be integrated into the learning material as a tool for exploration, problem-solving, visualization, and scientific investigation.</p>
+<p>You will encounter:</p>
 <ul class="simple">
-<li><p><strong>Code cells</strong> you can edit and run</p></li>
-<li><p><strong>Examples</strong> that demonstrate physics concepts numerically</p></li>
-<li><p><strong>Exercises</strong> that let you explore ideas through computation</p></li>
-<li><p><strong>Download buttons</strong> to save your code for later use</p></li>
+<li><p><strong>Code examples</strong> that demonstrate mathematical and computational techniques.</p></li>
+<li><p><strong>Box Examples</strong> that illustrate computational approaches to physics problems.</p></li>
+<li><p><strong>Box Activities</strong> that encourage you to experiment with physical models and computational methods.</p></li>
+<li><p><strong>Computational problems</strong> that require you to apply Python to specific physics scenarios.</p></li>
+<li><p><strong>Scientific visualizations</strong> that help you develop physical intuition.</p></li>
+<li><p><strong>Numerical simulations</strong> that allow you to investigate the behavior of physical systems.</p></li>
 </ul>
-<p>You will never be required to write long programs in Phase D—only to experiment, explore, and build confidence.</p>
-<p>As you move into Phases C, B, and A, you will gradually learn how to:</p>
-<ul class="simple">
-<li><p>Create plots</p></li>
-<li><p>Write small scripts</p></li>
-<li><p>Model systems numerically</p></li>
-<li><p>Analyze real or simulated data</p></li>
-</ul>
+<p>Our primary computational environment will be <strong>Google Colab</strong>, which allows you to create and execute Python notebooks directly through a web browser without installing Python on your computer.</p>
+<p>We will also introduce alternative computational environments, such as <strong>JupyterLite</strong> and locally installed Jupyter environments. The Python concepts and scientific libraries introduced in this course are largely independent of which environment you choose to use.</p>
+<div style="background-color:#e6f0ff; border-left:6px solid #003366; padding:12px; border-radius:4px;">
+<h3 style="margin-top:0;">Your Personal Computational Workspace</h3>
+<p>You are encouraged to maintain your own collection of Python notebooks throughout the semester.</p>
+<p>These notebooks can contain your calculations, notes, worked examples, graphs, and computational investigations. As you progress through the course, they will become a personal library of computational tools and techniques that you can reuse, modify, and extend when solving new physics problems.</p>
+</div>
 <hr style="height:2px;border-width:0;color:gray;background-color:gray">
 </section>
-<section id="d1-1-5-final-thoughts">
-<h2>D1.1.5 Final Thoughts<a class="headerlink" href="#d1-1-5-final-thoughts" title="Link to this heading">#</a></h2>
-<p>You do not need prior programming experience to succeed.<br />
-Python is approachable, forgiving, and designed to help beginners learn quickly.</p>
-<p>This module will give you the foundation you need to start thinking computationally—an essential skill in modern physics.</p>
+<section id="d1-1-5-computational-development-throughout-the-course">
+<h2>D1.1.5 Computational Development Throughout the Course<a class="headerlink" href="#d1-1-5-computational-development-throughout-the-course" title="Link to this heading">#</a></h2>
+<p>Computational skills will develop progressively alongside your understanding of physics. Rather than learning every programming technique in advance, we will introduce additional computational tools when they become relevant to the physical problems we are investigating.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Phase</p></th>
+<th class="head"><p>Computational Focus</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Phase D — Foundations</strong></p></td>
+<td><p>Scientific calculations, symbolic mathematics, numerical arrays, basic plotting, and introductory numerical methods applied to one-dimensional systems.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Phase C — Multidimensional Physics</strong></p></td>
+<td><p>Vector operations, multidimensional motion, numerical modeling, and scientific visualization.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Phase B — Advanced Physical Systems</strong></p></td>
+<td><p>Modeling more complex physical systems, solving differential equations numerically, and investigating system behavior through simulations.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Phase A — Project-Based Learning</strong></p></td>
+<td><p>Independent computational investigations involving physical models, experimental or publicly available data, uncertainty analysis, and comparison between theoretical predictions and observations.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The computational techniques introduced in each phase build upon those developed in previous phases. By Phase A, you will have developed a collection of mathematical, physical, and computational tools that can support your own scientific investigation.</p>
+<hr style="height:2px;border-width:0;color:gray;background-color:gray">
+</section>
+<section id="d1-1-6-using-ai-as-a-computational-partner">
+<h2>D1.1.6 Using AI as a Computational Partner<a class="headerlink" href="#d1-1-6-using-ai-as-a-computational-partner" title="Link to this heading">#</a></h2>
+<p>Artificial intelligence (AI) has significantly changed how scientists, engineers, and researchers approach computational problem-solving. Tasks that once required extensive programming experience can now be accomplished with the assistance of AI, allowing us to devote more attention to the underlying science, mathematical models, and interpretation of results.</p>
+<p>In this course, you are <strong>encouraged to use the course-provided AI Architect to assist you with Python programming and computational problem-solving</strong>. You are not expected to memorize Python syntax or independently develop every line of code. Instead, you should develop the ability to communicate what you want to accomplish, evaluate the generated code, and understand the results it produces.</p>
+<section id="how-ai-can-assist-you">
+<h3>How AI Can Assist You<a class="headerlink" href="#how-ai-can-assist-you" title="Link to this heading">#</a></h3>
+<p>The AI Architect can help you:</p>
+<ul class="simple">
+<li><p>Translate mathematical expressions into Python code.</p></li>
+<li><p>Convert pseudocode into executable Python scripts.</p></li>
+<li><p>Explain unfamiliar Python commands and functions.</p></li>
+<li><p>Identify and correct programming errors.</p></li>
+<li><p>Generate and customize scientific plots.</p></li>
+<li><p>Implement numerical methods and computational models.</p></li>
+<li><p>Improve the readability and organization of your code.</p></li>
+<li><p>Explore alternative computational approaches.</p></li>
+</ul>
+</section>
+<section id="working-effectively-with-ai">
+<h3>Working Effectively with AI<a class="headerlink" href="#working-effectively-with-ai" title="Link to this heading">#</a></h3>
+<p>Rather than simply asking AI to solve a physics problem, begin by developing your own understanding of the physical system and identifying the relevant mathematical relationships.</p>
+<p>A productive computational workflow is:</p>
+<ol class="arabic simple">
+<li><p>Identify the physical problem.</p></li>
+<li><p>Determine the relevant physical principles and mathematical equations.</p></li>
+<li><p>Develop a computational strategy or pseudocode.</p></li>
+<li><p>Use AI to assist with the Python implementation.</p></li>
+<li><p>Execute, test, and refine the generated code.</p></li>
+<li><p>Verify and interpret the results in their physical context.</p></li>
+</ol>
+<p>As you become more experienced, this process will become increasingly collaborative and iterative. You may discover that modifying your computational model leads to new questions, which in turn motivate further calculations and investigations.</p>
+<div style="background-color:#e6f0ff; border-left:6px solid #003366; padding:12px; border-radius:4px;">
+<h3 style="margin-top:0;">You Are the Physicist — AI Is Your Computational Assistant</h3>
+<p>You do not need to write every line of Python code yourself to be an effective computational physicist.</p>
+<p>However, you are responsible for the physical principles, mathematical relationships, assumptions, and interpretation underlying your computational work.</p>
+<p>AI can assist you in implementing your ideas, but it cannot replace your responsibility to understand and validate them.</p>
+</div>
+</section>
+<section id="verifying-ai-generated-code">
+<h3>Verifying AI-Generated Code<a class="headerlink" href="#verifying-ai-generated-code" title="Link to this heading">#</a></h3>
+<p>AI-generated code is not necessarily correct. A program may execute successfully and produce a visually impressive graph while still being based on incorrect equations, assumptions, units, or numerical procedures.</p>
+<p>Before accepting a computational result, consider:</p>
+<ul class="simple">
+<li><p>Does the code implement the intended mathematical relationships?</p></li>
+<li><p>Are the physical quantities and units consistent?</p></li>
+<li><p>Are the numerical results physically reasonable?</p></li>
+<li><p>Can the results be verified using a simple analytical calculation or a known limiting case?</p></li>
+<li><p>Can you explain what the code accomplishes and what its output represents?</p></li>
+</ul>
+<p>Learning to critically evaluate computational results is just as important as learning to generate them.</p>
+<div style="background-color:#fde8e7; border-left:6px solid #b71c1c; padding:12px; border-radius:4px;">
+<h3 style="margin-top:0;">AI and Academic Integrity</h3>
+<p>The use of AI for programming assistance is not merely permitted in this course — it is encouraged as part of developing modern computational skills.</p>
+<p>However, permission to use AI for programming does not automatically extend to every aspect of coursework or assessment. During assessments, you must follow the specific AI-use policies and instructions provided for that assessment.</p>
+<p>You remain responsible for demonstrating your own understanding of the physics.</p>
+</div>
+<hr style="height:2px;border-width:0;color:gray;background-color:gray">
+</section>
+</section>
+<section id="d1-1-7-final-thoughts">
+<h2>D1.1.7 Final Thoughts<a class="headerlink" href="#d1-1-7-final-thoughts" title="Link to this heading">#</a></h2>
+<p>You do not need prior programming experience to succeed in this course. We will begin with simple calculations and gradually develop more sophisticated computational approaches as our physics knowledge expands.</p>
+<p>Making mistakes, encountering error messages, and revising your code are natural parts of computational problem-solving. These experiences provide opportunities to examine your reasoning, identify assumptions, and improve your understanding.</p>
+<p>The objective is not to become a professional software developer. It is to become a physicist who is comfortable using computation as a scientific tool.</p>
 <hr style="height:2px;border-width:0;color:gray;background-color:gray"></section>
 </section>
 
@@ -657,14 +788,23 @@ Python is approachable, forgiving, and designed to help beginners learn quickly.
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d1-1-1-motivation">D1.1.1 Motivation</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d1-1-2-what-you-will-do-in-this-module">D1.1.2 What You Will Do in This Module</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d1-1-3-why-python-matters-in-physics">D1.1.3 Why Python Matters in Physics</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#it-helps-visualize-and-explore-physics">1. It helps visualize and explore physics</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#it-reinforces-conceptual-understanding">2. It reinforces conceptual understanding</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#it-prepares-you-for-upper-division-physics">3. It prepares you for upper-division physics</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#it-is-a-highly-employable-skill">4. It is a highly employable skill</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#numerical-calculations">1. Numerical Calculations</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#symbolic-mathematics">2. Symbolic Mathematics</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#scientific-visualization">3. Scientific Visualization</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#computational-modeling">4. Computational Modeling</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#reinforcing-physical-reasoning">5. Reinforcing Physical Reasoning</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#developing-professional-skills">6. Developing Professional Skills</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d1-1-4-how-this-book-uses-python">D1.1.4 How This Book Uses Python</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d1-1-5-final-thoughts">D1.1.5 Final Thoughts</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d1-1-5-computational-development-throughout-the-course">D1.1.5 Computational Development Throughout the Course</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d1-1-6-using-ai-as-a-computational-partner">D1.1.6 Using AI as a Computational Partner</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#how-ai-can-assist-you">How AI Can Assist You</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#working-effectively-with-ai">Working Effectively with AI</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#verifying-ai-generated-code">Verifying AI-Generated Code</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d1-1-7-final-thoughts">D1.1.7 Final Thoughts</a></li>
 </ul>
   </nav></div>
 

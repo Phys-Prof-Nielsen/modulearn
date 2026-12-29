@@ -1,0 +1,1201 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>D1.3 Getting Started with Google Colab &#8212; A Competency Approach to Introductory Physics</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+  
+  <link href="../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.8ecb98da25f57f5357bf6f572d296f466b2cfe2517ffebfabe82451661e28f02.css?v=6644e6bb" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Vibur" />
+    <link rel="stylesheet" type="text/css" href="../_static/jupyterlite_sphinx.css?v=f676e775" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../_static/save_cell.css?v=43dd4451" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script src="../_static/jupyterlite_sphinx.js?v=96e329c5"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=4a39c7ea"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'Module-D1/colab';</script>
+    <script src="../_static/save_cell.js?v=d135a7b8"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="D1.4 Alternative Computational and Scientific Tools" href="options.html" />
+    <link rel="prev" title="D1.2 Why We Use Python in Physics" href="why-python.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../intro.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/logo-D.png" class="logo__image only-light" alt="A Competency Approach to Introductory Physics - Home"/>
+    <script>document.write(`<img src="../_static/logo-D.png" class="logo__image only-dark" alt="A Competency Approach to Introductory Physics - Home"/>`);</script>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../intro.html">
+                    A Competency Approach to University Physics I: A Compendium to the D Exam
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Course Home</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference external" href="https://phys-prof-nielsen.github.io/modulearn/spheres/physics/university-physics-I/university-physics-I.html">University Physics I Main Page</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module D1 - Introduction to Python for Physics</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="LOC-D1.html">D1.0 Learning Outcomes – Introduction to Python for Physics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="intro-python.html">D1.1 Introduction to Python in Physics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="why-python.html">D1.2 Why We Use Python in Physics</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">D1.3 Getting Started with Google Colab</a></li>
+<li class="toctree-l1"><a class="reference internal" href="options.html">D1.4 Alternative Computational and Scientific Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pseudo-code.html">D1.5 Pseudocode: Planning Before Coding</a></li>
+<li class="toctree-l1"><a class="reference internal" href="python-calculator.html">D1.6 Using Python as a Scientific Calculator</a></li>
+<li class="toctree-l1"><a class="reference internal" href="importing.html">D1.7 Importing Libraries and Functions in Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="symbolic-math.html">D1.8 Symbolic Mathematics with SymPy and Mathematical Output</a></li>
+<li class="toctree-l1"><a class="reference internal" href="calculus.html">D1.9 Computational Calculus with Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="numpy-arrays.html">D1.10 Working with NumPy Arrays</a></li>
+<li class="toctree-l1"><a class="reference internal" href="problemsD1.html">D1.12 Problems</a></li>
+<li class="toctree-l1"><a class="reference internal" href="quiz-D1.html">D1.13 Interactive Self-Assessment Quiz</a></li>
+<li class="toctree-l1"><a class="reference internal" href="loc-assessment-D1.html">D1.14 Assessment – Introduction to Python for Physics</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module D2 - Foundation of Scientific Quantification</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../Module-D2/LOC-D2.html">D2.0 Learning Outcomes - Foundations of Scientific Quantification</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D2/Scientific_Method.html">D2.1 The Scientific Method</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D2/Unit_Conversion.html">D2.2 Units and Conversion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D2/Scientific_Notation.html">D2.3 Scientific Notation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D2/orders-magnitude-calculations.html">D2.4 Orders of Magnitude Calculations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D2/Significant_Figures.html">D2.5 Significant Figures</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D2/statistics.html">D2.6 Basic Statistics for Scientific Measurements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D2/basic-plots.html">D2.7 Basic Scientific Graphing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D2/problemsD2.html">D2.8 Problems</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D2/quiz-D2.html">D2.9 Interactive Self-Assessment Quiz</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D2/loc-assessment-D2.html">D2.10 Assessment - Foundation of Scientific Quantification</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module D3 - Impulse-Momentum Framework</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../Module-D3/LOC-D3.html">D3.0 Learning Outcomes - Impulse-Momentum Framework</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D3/point-particle.html">D3.1 Point Particle</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D3/momentum.html">D3.2 Linear Momentum</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D3/impulse.html">D3.3 Impulse — Momentum Change as the Fundamental Quantity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D3/impulse-momentum.html">D3.4 Impulse from Force Acting Through Time</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D3/conservation-momentum.html">D3.5 Conservation of Momentum</a></li>
+
+
+
+
+
+
+
+<li class="toctree-l1"><a class="reference internal" href="../Module-D3/problemsD3.html">D3.6 Problems</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D3/quiz-D3.html">D3.7 Interactive Self-Assessment Quiz</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D3/loc-assessment-D3.html">D3.8 Assessment - Impulse-Momentum</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module D4 - Work-Energy Framework</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../Module-D4/LOC-D4.html">D4.0 Learning Outcomes — Work–Energy Framework</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D4/kinetic-energy.html">D4.1 Kinetic Energy</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D4/work.html">D4.2 Work</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D4/work-energy.html">D4.3 Work–Energy: Force Acting Through Displacement</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D4/work-energy-graph.html">D4.4 Force–Displacement Graphs and Work</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D4/conservation-kinetic-energy.html">D4.5 Conservation of Kinetic Energy (Two-Particle Systems)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D4/grav-potential-energy.html">D4.6 Gravitational Potential Energy</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D4/mechanical-energy.html">D4.7 Mechanical Energy and the Work–Energy Theorem</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D4/power.html">D4.8 Power: Rate of Energy Transfer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D4/problemsD4.html">D4.9 Problems</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D4/quiz-D4.html">D4.10 Interactive Self-Assessment Quiz</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D4/loc-assessment-D4.html">D4.11 Assessment - Work-Energy</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module D5 - Kinematics and Emergence of Newtons Second Law</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../Module-D5/LOC-D5.html">D5.0 Learning Outcomes — Kinematics and the Emergence of Newton’s Second Law</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D5/basics-kinematics.html">D5.1 Kinematics in One Dimension</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D5/derived-equations.html">D5.2 Derived Kinematic Equations (Constant Acceleration)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D5/newtons-second-law.html">D5.3 Newton’s Second Law as a Special Case of the Impulse–Momentum Theorem</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D5/problemsD5.html">D5.4 Problems</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D5/quiz-D5.html">D5.5 Interactive Self-Assessment Quiz</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D5/loc-assessment-D5.html">D5.6 Assessment - Kinematics and Newton’s 2nd Law</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module D6 - Basic Oscillations and Waves</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../Module-D6/LOC-D6.html"><strong>D6.0 Learning Outcomes — Oscillations and Traveling Waves</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D6/basic-oscillations.html">D6.1 Basic Oscillations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D6/basic-waves.html">D6.2 Basic Waves</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D6/problemsD6.html">D6.3 Problems</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D6/quiz-D6.html">D6.4 Interactive Self-Assessment Quiz</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D6/loc-assessment-D6.html">D6.5 Assessment - Oscillations and Traveling Waves</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module D7 - Foundations of Thermodynamics</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../Module-D7/LOC-D7.html">D7.0 Learning Outcomes — Foundations of Thermodynamics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D7/temperature.html">D7.1 Temperature</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D7/thermal-expansion.html">D7.2 Thermal Expansion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D7/heat.html">D7.3 Heat</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D7/heat-transfer.html">D7.4 Methods of Heat Transfer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D7/first-law-thermo.html">D7.5 The First Law of Thermodynamics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D7/problemsD7.html">D7.6 Problems</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D7/quiz-D7.html">D7.7 Interactive Self-Assessment Quiz</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D7/loc-assessment-D7.html">D7.8 Assessment - Foundations of Thermodynamics</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module D8 - Advanced Topics (Optional)</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../Module-D8/taylor-series.html">D8.1 Advanced Topic A — Taylor Expansions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D8/complex.html">D8.2 Advanced Topic A — Complex Numbers as a Physics Tool</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-launch-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Launch interactive content">
+    <i class="fas fa-rocket"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://colab.research.google.com/github/Phys-Prof-Nielsen/modulearn/blob/main/books/university-physics-I-D/Module-D1/colab.ipynb" target="_blank"
+   class="btn btn-sm dropdown-item"
+   title="Launch on Colab"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  
+    <img alt="Colab logo" src="../_static/images/logo_colab.png">
+  </span>
+<span class="btn__text-container">Colab</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="initThebeSBT()"
+  class="btn btn-sm btn-launch-thebe dropdown-item"
+  title="Launch Thebe"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-play"></i>
+  </span>
+<span class="btn__text-container">Live Code</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/Module-D1/colab.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>D1.3 Getting Started with Google Colab</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d1-3-1-motivation">D1.3.1 Motivation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d1-3-2-getting-started">D1.3.2 Getting Started</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#option-1-launch-google-colab-from-this-e-book">Option 1 — Launch Google Colab from This E-Book</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#option-2-create-your-own-computational-notebook">Option 2 — Create Your Own Computational Notebook</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#connecting-to-a-python-runtime">Connecting to a Python Runtime</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d1-3-3-understanding-computational-notebooks">D1.3.3 Understanding Computational Notebooks</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#code-cells">Code Cells</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#text-cells">Text Cells</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d1-3-4-running-and-modifying-code-cells">D1.3.4 Running and Modifying Code Cells</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#executing-code">Executing Code</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#adding-new-cells">Adding New Cells</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#modifying-code">Modifying Code</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d1-3-5-understanding-the-runtime-and-execution-order">D1.3.5 Understanding the Runtime and Execution Order</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#execution-order-matters">Execution Order Matters</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#restarting-the-runtime">Restarting the Runtime</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d1-3-6-saving-and-organizing-your-notebooks">D1.3.6 Saving and Organizing Your Notebooks</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d1-3-7-your-first-computational-exploration">D1.3.7 Your First Computational Exploration</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d1-3-8-learning-through-experimentation">D1.3.8 Learning Through Experimentation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d1-3-9-saving-and-downloading-computational-work">D1.3.9 Saving and Downloading Computational Work</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#jupyter-notebook-files-ipynb">Jupyter Notebook Files (.ipynb)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#python-script-files-py">Python Script Files (.py)</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d1-3-10-guidelines-for-using-code-cells-effectively">D1.3.10 Guidelines for Using Code Cells Effectively</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d1-3-11-a-first-look-at-computational-physics">D1.3.11 A First Look at Computational Physics</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#do-it-yourself-diy-computational-activities">Do-It-Yourself (DIY) Computational Activities</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d1-3-12-summary">D1.3.12 Summary</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="d1-3-getting-started-with-google-colab">
+<h1>D1.3 Getting Started with Google Colab<a class="headerlink" href="#d1-3-getting-started-with-google-colab" title="Link to this heading">#</a></h1>
+<hr style="height:2px;border-width:0;color:gray;background-color:gray">
+<section id="d1-3-1-motivation">
+<h2>D1.3.1 Motivation<a class="headerlink" href="#d1-3-1-motivation" title="Link to this heading">#</a></h2>
+<p>Throughout this course, Python will be used as a computational tool to perform calculations, explore mathematical relationships, visualize physical phenomena, and investigate physical systems.</p>
+<p>Our primary computational environment will be <strong>Google Colaboratory</strong>, commonly referred to as <strong>Google Colab</strong>. Google Colab provides a browser-based Jupyter Notebook environment that allows you to write and execute Python code without installing Python or scientific libraries on your computer.</p>
+<p>Some advantages of Google Colab include:</p>
+<ul class="simple">
+<li><p>No local software installation.</p></li>
+<li><p>Access through a standard web browser.</p></li>
+<li><p>Free access to a Python computing environment.</p></li>
+<li><p>Access to commonly used scientific Python libraries.</p></li>
+<li><p>Integration of mathematical explanations, Python code, and computational results.</p></li>
+<li><p>The ability to save, organize, and share computational notebooks.</p></li>
+</ul>
+<p>Computational reasoning develops in much the same way as physical intuition: by trying things, changing parameters, observing outcomes, and interpreting results.</p>
+<p>Google Colab provides an environment in which you can freely experiment with computational approaches while maintaining a personal record of your work.</p>
+<hr style="height:2px;border-width:0;color:gray;background-color:gray">
+</section>
+<section id="d1-3-2-getting-started">
+<h2>D1.3.2 Getting Started<a class="headerlink" href="#d1-3-2-getting-started" title="Link to this heading">#</a></h2>
+<p>There are two ways to access Google Colab throughout this course.</p>
+<section id="option-1-launch-google-colab-from-this-e-book">
+<h3>Option 1 — Launch Google Colab from This E-Book<a class="headerlink" href="#option-1-launch-google-colab-from-this-e-book" title="Link to this heading">#</a></h3>
+<p>You can open the current notebook directly in Google Colab by clicking the <strong>Launch</strong> button, represented by the rocket ship icon, in the toolbar at the top of the page.</p>
+<div style="text-align:center; margin:20px 0;">
+  <span style="display:inline-block; border:1px solid #cccccc; border-radius:6px; padding:12px 18px;">
+    <i class="fas fa-rocket" style="font-size:26px;" role="img" aria-label="Rocket ship launch icon"></i>
+  </span>
+  <p style="font-size:0.9em; margin-top:6px;">
+    Jupyter Book Launch button
+  </p>
+</div>
+<ol class="arabic simple">
+<li><p>Locate the rocket ship icon at the top of the page.</p></li>
+<li><p>Click the icon and select <strong>Colab</strong>.</p></li>
+<li><p>Sign in using your Google account, if prompted.</p></li>
+<li><p>The corresponding notebook will open in Google Colab.</p></li>
+<li><p>Execute or modify the Python code cells within the notebook.</p></li>
+</ol>
+<p>If you wish to retain your modifications, save a personal copy of the notebook to your Google Drive using <strong>File → Save a copy in Drive</strong>.</p>
+<p>This option is particularly useful when working with computational examples and activities already provided in this e-book.</p>
+</section>
+<section id="option-2-create-your-own-computational-notebook">
+<h3>Option 2 — Create Your Own Computational Notebook<a class="headerlink" href="#option-2-create-your-own-computational-notebook" title="Link to this heading">#</a></h3>
+<p>You can also access Google Colab directly through the following link:</p>
+<p style="text-align:center; margin:20px 0;">
+<a href="https://colab.research.google.com/" target="_blank" rel="noopener noreferrer">
+<img src="https://colab.research.google.com/assets/colab-badge.svg"
+     alt="Open Google Colab in a new browser tab"
+     style="height:30px;">
+</a>
+</p>
+<p>To create your first personal computational notebook:</p>
+<ol class="arabic simple">
+<li><p>Open Google Colab using the link above.</p></li>
+<li><p>Sign in using your Google account.</p></li>
+<li><p>Create a new notebook.</p></li>
+<li><p>Rename your notebook to something meaningful, such as <code class="docutils literal notranslate"><span class="pre">PHYS2210-D1-Python</span></code>.</p></li>
+<li><p>Locate the first code cell and begin entering Python code.</p></li>
+</ol>
+<p>This option is particularly useful when developing your own calculations, solving physics problems, or maintaining a personal collection of computational examples.</p>
+</section>
+<section id="connecting-to-a-python-runtime">
+<h3>Connecting to a Python Runtime<a class="headerlink" href="#connecting-to-a-python-runtime" title="Link to this heading">#</a></h3>
+<p>Regardless of which option you choose, Google Colab connects to a remote Python computing environment, referred to as a <strong>runtime</strong>. Your code is executed within this environment, and the computational results are displayed directly in your browser.</p>
+<p>Throughout this e-book, you may also encounter links to prepared computational notebooks or Python examples that you can copy directly into your own notebook.</p>
+<hr style="height:2px;border-width:0;color:gray;background-color:gray">
+</section>
+</section>
+<section id="d1-3-3-understanding-computational-notebooks">
+<h2>D1.3.3 Understanding Computational Notebooks<a class="headerlink" href="#d1-3-3-understanding-computational-notebooks" title="Link to this heading">#</a></h2>
+<p>A computational notebook is an interactive document that combines written explanations, mathematical equations, executable code, and computational results. Unlike a traditional Python script, a notebook divides its content into individual blocks called <strong>cells</strong>. There are two primary types of cells that we will use throughout this course.</p>
+<section id="code-cells">
+<h3>Code Cells<a class="headerlink" href="#code-cells" title="Link to this heading">#</a></h3>
+<p>Code cells contain executable Python instructions. These can be used to perform calculations, define variables, generate graphs, and implement computational models. For example, a code cell may contain:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">x</span> <span class="o">=</span> <span class="mi">3</span>
+<span class="n">y</span> <span class="o">=</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">x</span> <span class="o">+</span> <span class="mi">1</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;x =&quot;</span><span class="p">,</span> <span class="n">x</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;y =&quot;</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>When the code cell is executed, the output appears immediately below it.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>x = 3
+y = 7
+</pre></div>
+</div>
+</section>
+<section id="text-cells">
+<h3>Text Cells<a class="headerlink" href="#text-cells" title="Link to this heading">#</a></h3>
+<p>Text cells contain written explanations, mathematical equations, headings, and other documentation. These cells use a formatting language called <strong>Markdown</strong>. For example, a text cell may contain:</p>
+<ul class="simple">
+<li><p>A description of the physical problem.</p></li>
+<li><p>The assumptions used in the physical model.</p></li>
+<li><p>Relevant mathematical equations.</p></li>
+<li><p>An explanation of the computational approach.</p></li>
+<li><p>An interpretation of the numerical results.</p></li>
+</ul>
+<p>The ability to combine these two types of cells makes computational notebooks particularly useful in science.</p>
+<div style="background-color:#e6f0ff; border-left:6px solid #003366; padding:12px; border-radius:4px;">
+<h3 style="margin-top:0;">A Computational Notebook Is More Than a Program</h3>
+<p>A well-organized computational notebook tells the story of a scientific investigation. It documents the problem, the underlying physics, the mathematical relationships, the computational implementation, and the interpretation of the results.</p>
+<p>Throughout this course, you are encouraged to use both text and code cells to document your computational work.</p>
+</div>
+<hr style="height:2px;border-width:0;color:gray;background-color:gray">
+</section>
+</section>
+<section id="d1-3-4-running-and-modifying-code-cells">
+<h2>D1.3.4 Running and Modifying Code Cells<a class="headerlink" href="#d1-3-4-running-and-modifying-code-cells" title="Link to this heading">#</a></h2>
+<section id="executing-code">
+<h3>Executing Code<a class="headerlink" href="#executing-code" title="Link to this heading">#</a></h3>
+<p>To execute a code cell in Google Colab:</p>
+<ul class="simple">
+<li><p>Click inside the code cell.</p></li>
+<li><p>Press <strong>Shift + Enter</strong>, or</p></li>
+<li><p>Click the triangular <strong>Run</strong> button next to the cell.</p></li>
+</ul>
+<p>The first execution may require Google Colab to connect to a Python runtime. Once connected, you can continue executing and modifying your code. Depending on the instructions in the code cell, the output may contain:</p>
+<ul class="simple">
+<li><p>Numerical results.</p></li>
+<li><p>Text messages.</p></li>
+<li><p>Mathematical expressions.</p></li>
+<li><p>Tables of numerical values.</p></li>
+<li><p>Scientific plots.</p></li>
+<li><p>Error messages.</p></li>
+</ul>
+</section>
+<section id="adding-new-cells">
+<h3>Adding New Cells<a class="headerlink" href="#adding-new-cells" title="Link to this heading">#</a></h3>
+<p>You can add additional cells to your notebook using the buttons near the top of the notebook:</p>
+<ul class="simple">
+<li><p><strong>+ Code</strong> — Adds a new executable Python code cell.</p></li>
+<li><p><strong>+ Text</strong> — Adds a new Markdown text cell.</p></li>
+</ul>
+<p>There is no need to create a separate notebook for every calculation. You can organize related examples, calculations, and investigations within the same notebook.</p>
+</section>
+<section id="modifying-code">
+<h3>Modifying Code<a class="headerlink" href="#modifying-code" title="Link to this heading">#</a></h3>
+<p>One of the most valuable aspects of computational notebooks is the ability to modify existing calculations.</p>
+<p>For example, you can change the value of a variable, modify a mathematical expression, or introduce additional calculations without having to rewrite the entire program.</p>
+<p>This makes computational notebooks particularly useful for investigating questions such as:</p>
+<ul class="simple">
+<li><p>What happens if the mass of an object doubles?</p></li>
+<li><p>How does changing the initial velocity affect its motion?</p></li>
+<li><p>How sensitive is a physical prediction to a particular parameter?</p></li>
+<li><p>What happens when the assumptions of a model are changed?</p></li>
+</ul>
+<p>These types of questions will become increasingly important throughout the course.</p>
+<hr style="height:2px;border-width:0;color:gray;background-color:gray">
+</section>
+</section>
+<section id="d1-3-5-understanding-the-runtime-and-execution-order">
+<h2>D1.3.5 Understanding the Runtime and Execution Order<a class="headerlink" href="#d1-3-5-understanding-the-runtime-and-execution-order" title="Link to this heading">#</a></h2>
+<p>When you execute a Python code cell, the variables and functions created by that cell are stored in the memory of the active Python runtime. This means that information defined in one code cell can be accessed in another code cell. For example, consider the following two code cells.</p>
+<p><strong>Code Cell 1:</strong></p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">mass</span> <span class="o">=</span> <span class="mf">2.5</span>
+<span class="n">velocity</span> <span class="o">=</span> <span class="mf">4.0</span>
+</pre></div>
+</div>
+<p><strong>Code Cell 2:</strong></p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">momentum</span> <span class="o">=</span> <span class="n">mass</span> <span class="o">*</span> <span class="n">velocity</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Momentum =&quot;</span><span class="p">,</span> <span class="n">momentum</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>If Code Cell 1 is executed before Code Cell 2, Python already knows the values of <code class="docutils literal notranslate"><span class="pre">mass</span></code> and <code class="docutils literal notranslate"><span class="pre">velocity</span></code>, and the second cell produces:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Momentum = 10.0
+</pre></div>
+</div>
+<p>However, if you attempt to execute Code Cell 2 before the variables have been defined, Python will produce an error message.</p>
+<section id="execution-order-matters">
+<h3>Execution Order Matters<a class="headerlink" href="#execution-order-matters" title="Link to this heading">#</a></h3>
+<p>Code cells do not necessarily execute in the order in which they appear in the notebook. They execute in the order in which you choose to run them. For example, changing a variable in one cell does not automatically update the result displayed in another cell. You must execute the relevant cells again.</p>
+<div style="background-color:#fde8e7; border-left:6px solid #b71c1c; padding:12px; border-radius:4px;">
+<h3 style="margin-top:0;">Danger — Displayed Results May Be Outdated</h3>
+<p>A notebook may display results from a previous execution, even if the code or numerical values have subsequently been changed. The displayed result is not necessarily the result of the code currently visible in the notebook. Always execute the relevant code cells again after making changes. When verifying a completed computational notebook, it is good practice to restart the runtime and run all cells from beginning to end.</p>
+</div>
+</section>
+<section id="restarting-the-runtime">
+<h3>Restarting the Runtime<a class="headerlink" href="#restarting-the-runtime" title="Link to this heading">#</a></h3>
+<p>Restarting the Python runtime clears its memory, including previously defined variables, imported libraries, and functions. However, restarting the runtime does not normally remove the written code and text cells in your notebook. After restarting, you will need to execute the relevant code cells again to recreate the computational environment. This is particularly useful when you want to verify that your notebook produces consistent and reproducible results.</p>
+<hr style="height:2px;border-width:0;color:gray;background-color:gray">
+</section>
+</section>
+<section id="d1-3-6-saving-and-organizing-your-notebooks">
+<h2>D1.3.6 Saving and Organizing Your Notebooks<a class="headerlink" href="#d1-3-6-saving-and-organizing-your-notebooks" title="Link to this heading">#</a></h2>
+<p>Google Colab allows you to save your computational notebooks in Google Drive. You can also download notebooks in the standard Jupyter Notebook format, identified by the file extension <code class="docutils literal notranslate"><span class="pre">.ipynb</span></code>. You are encouraged to organize your computational notebooks throughout the semester so that you can easily return to previous examples and calculations.</p>
+<p>For example, you might organize your notebooks as follows:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>PHYS2210/
+    Phase D/
+        D1 - Introduction to Python.ipynb
+        D2 - Scientific Quantification.ipynb
+        ...
+    Phase C/
+    Phase B/
+    Phase A/
+</pre></div>
+</div>
+<p>These notebooks will gradually become a personal collection of computational methods that you can reuse and adapt when encountering new physics problems.</p>
+<div style="background-color:#e6f0ff; border-left:6px solid #003366; padding:12px; border-radius:4px;">
+<h3 style="margin-top:0;">Your Computational Toolbox</h3>
+<p>A useful computational technique is rarely limited to a single physics problem.</p>
+<p>For example, a script developed to generate a graph in Phase D may later be adapted to visualize experimental measurements, compare theoretical predictions, or investigate the behavior of a more complicated physical system.</p>
+<p>By maintaining an organized collection of computational notebooks, you are gradually developing your own computational toolbox.</p>
+</div>
+<hr style="height:2px;border-width:0;color:gray;background-color:gray">
+</section>
+<section id="d1-3-7-your-first-computational-exploration">
+<h2>D1.3.7 Your First Computational Exploration<a class="headerlink" href="#d1-3-7-your-first-computational-exploration" title="Link to this heading">#</a></h2>
+<div style="background-color:#e8f5e9; border-left:5px solid #006633; padding:12px; border-radius:4px;">
+<h3 style="margin-top:0;">Box Activity 1 — Predict, Run, Modify, and Explore</h3>
+<p>Open Google Colab and create a new code cell. Enter or copy the following Python code into the cell:</p>
+<pre style="background-color:#f5f5f5; padding:12px; border-radius:4px;"><code># Predict the output before executing the code
+
+x = 3
+y = 2 * x + 1
+
+print("x =", x)
+print("y =", y)</code></pre>
+<p><strong>Step 1 — Predict</strong></p>
+<p>Before executing the code, determine what you expect Python to display. Notice how the mathematical relationship for <code>y</code> depends on the value assigned to <code>x</code>.</p>
+<p><strong>Step 2 — Execute</strong></p>
+<p>Run the code cell using <strong>Shift + Enter</strong>. Compare the computational result with your prediction.</p>
+<p><strong>Step 3 — Modify and Explore</strong></p>
+<p>Change the mathematical expression for <code>y</code> to:</p>
+<pre style="background-color:#f5f5f5; padding:10px; border-radius:4px;"><code>y = x**2 + 4</code></pre>
+<p>Predict the new result before executing the modified code cell.</p>
+<p><strong>Step 4 — Change the Input</strong></p>
+<p>Change the value of <code>x</code> from 3 to 5. Execute the code cell again and examine how the result changes.</p>
+<p><strong>Step 5 — Explore Execution Order</strong></p>
+<p>Create a second code cell containing:</p>
+<pre style="background-color:#f5f5f5; padding:10px; border-radius:4px;"><code>print("The current value of y is", y)</code></pre>
+<p>Execute the second cell. Now change the value of <code>x</code> to 10 in the first cell without executing it.</p>
+<p>What happens if you execute only the second cell? Why?</p>
+<details>
+<summary style="background-color:#006633; color:white; padding:8px; border-radius:4px; cursor:pointer;">
+Solution — Predict, Run, Modify, and Explore
+</summary>
+<div style="background-color:#e8f5e9; padding:12px; border-radius:4px; margin-top:6px;">
+<p><strong>Steps 1 and 2 — Initial Calculation</strong></p>
+<p>The original code assigns a value of 3 to <span class="math notranslate nohighlight">\(x\)</span> and evaluates the mathematical expression</p>
+<div class="math notranslate nohighlight">
+\[
+y = 2x + 1.
+\]</div>
+<p>Substituting the value of <span class="math notranslate nohighlight">\(x\)</span> gives</p>
+<div class="math notranslate nohighlight">
+\[
+y = 2(3) + 1 = 7.
+\]</div>
+<p>The output is:</p>
+<pre><code>x = 3
+y = 7</code></pre>
+<p><strong>Step 3 — Modified Mathematical Expression</strong></p>
+<p>The modified expression is</p>
+<div class="math notranslate nohighlight">
+\[
+y = x^2 + 4.
+\]</div>
+<p>In Python, the operator <code>**</code> represents exponentiation. Substituting <span class="math notranslate nohighlight">\(x=3\)</span> gives</p>
+<div class="math notranslate nohighlight">
+\[
+y = 3^2 + 4 = 13.
+\]</div>
+<p>The output becomes:</p>
+<pre><code>x = 3
+y = 13</code></pre>
+<p><strong>Step 4 — Changing the Input</strong></p>
+<p>Changing the value of <span class="math notranslate nohighlight">\(x\)</span> to 5 gives</p>
+<div class="math notranslate nohighlight">
+\[
+y = 5^2 + 4 = 29.
+\]</div>
+<p>The output is:</p>
+<pre><code>x = 5
+y = 29</code></pre>
+<p><strong>Step 5 — Understanding Execution Order</strong></p>
+<p>After executing the first cell with <span class="math notranslate nohighlight">\(x=5\)</span>, the Python runtime stores the values</p>
+<div class="math notranslate nohighlight">
+\[
+x = 5, \qquad y = 29.
+\]</div>
+<p>Simply editing the first cell to contain <code>x = 10</code> does not change these stored values.</p>
+<p>If you execute only the second cell, the output remains:</p>
+<pre><code>The current value of y is 29</code></pre>
+<p>To update the stored values, execute the first cell again, followed by the second cell.</p>
+<p>The new result is</p>
+<div class="math notranslate nohighlight">
+\[
+y = 10^2 + 4 = 104.
+\]</div>
+<p>The second cell now displays:</p>
+<pre><code>The current value of y is 104</code></pre>
+<p>This illustrates an important feature of computational notebooks: editing code and executing code are two different actions.</p>
+</div>
+</details>
+</div>
+<hr style="height:2px;border-width:0;color:gray;background-color:gray">
+</section>
+<section id="d1-3-8-learning-through-experimentation">
+<h2>D1.3.8 Learning Through Experimentation<a class="headerlink" href="#d1-3-8-learning-through-experimentation" title="Link to this heading">#</a></h2>
+<p>Do not hesitate to modify Python examples, change numerical values, or experiment with mathematical expressions. Computational exploration is an important part of developing physical intuition. You will occasionally encounter Python error messages. Rather than viewing these as failures, treat them as feedback that can help you identify and correct problems. You are also encouraged to use the <a class="reference external" href="https://phys-prof-nielsen.github.io/modulearn/biography/john-carter.html">course-provided AI Architect</a> to help explain unfamiliar code, interpret error messages, and suggest improvements to your computational approach.</p>
+<p>The objective at this stage is not to write sophisticated programs. It is to become comfortable using a computational environment, experimenting with mathematical relationships, and interpreting the results.</p>
+<hr style="height:2px;border-width:0;color:gray;background-color:gray"></section>
+<section id="d1-3-9-saving-and-downloading-computational-work">
+<h2>D1.3.9 Saving and Downloading Computational Work<a class="headerlink" href="#d1-3-9-saving-and-downloading-computational-work" title="Link to this heading">#</a></h2>
+<p>Google Colab allows you to save your computational work directly to Google Drive or download it to your computer. There are two primary file formats that you will encounter throughout this course.</p>
+<section id="jupyter-notebook-files-ipynb">
+<h3>Jupyter Notebook Files (.ipynb)<a class="headerlink" href="#jupyter-notebook-files-ipynb" title="Link to this heading">#</a></h3>
+<p>A Jupyter Notebook file contains the complete computational document, including:</p>
+<ul class="simple">
+<li><p>Python code cells.</p></li>
+<li><p>Markdown text cells.</p></li>
+<li><p>Mathematical explanations and equations.</p></li>
+<li><p>Saved computational results.</p></li>
+<li><p>Scientific plots and visualizations.</p></li>
+</ul>
+<p>This is the recommended file format for maintaining your computational work throughout the course because it preserves both the computational implementation and its scientific context.</p>
+<p>To download a notebook, select:</p>
+<p><strong>File → Download → Download .ipynb</strong></p>
+</section>
+<section id="python-script-files-py">
+<h3>Python Script Files (.py)<a class="headerlink" href="#python-script-files-py" title="Link to this heading">#</a></h3>
+<p>A Python script is a text file containing Python instructions. Unlike a Jupyter Notebook, it does not retain the interactive notebook structure or saved computational outputs.</p>
+<p>Python scripts are useful when:</p>
+<ul class="simple">
+<li><p>Reusing computational methods in other projects.</p></li>
+<li><p>Sharing individual computational programs.</p></li>
+<li><p>Working in alternative Python environments such as VS Code.</p></li>
+<li><p>Developing standalone computational tools.</p></li>
+</ul>
+<p>To export the notebook as a Python script, select:</p>
+<p><strong>File → Download → Download .py</strong></p>
+<p>Note that this exports the notebook’s code rather than an individual code cell. You can also copy the contents of an individual code cell into a separate Python file or notebook.</p>
+<hr style="height:2px;border-width:0;color:gray;background-color:gray">
+</section>
+</section>
+<section id="d1-3-10-guidelines-for-using-code-cells-effectively">
+<h2>D1.3.10 Guidelines for Using Code Cells Effectively<a class="headerlink" href="#d1-3-10-guidelines-for-using-code-cells-effectively" title="Link to this heading">#</a></h2>
+<div style="background-color:#e6f0ff; border-left:6px solid #003366; padding:14px; border-radius:4px;">
+<h3 style="margin-top:0;">Guidelines for Effective Computational Work</h3>
+<p><strong>1. Treat Code Cells as Scientific Scratch Paper</strong></p>
+<p>Just as you might sketch a free-body diagram, explore an algebraic relationship, or perform a quick calculation on a whiteboard, you can use code cells to test ideas and investigate mathematical relationships.</p>
+<p>Not every code cell needs to contain a polished computational solution. Some may simply contain exploratory calculations that help you develop your understanding.</p>
+<p><strong>2. Predict, Modify, and Observe</strong></p>
+<p>Before executing a calculation, consider what you expect the result to be. Then modify the physical parameters and observe how the output changes.</p>
+<p>For example:</p>
+<ul class="simple">
+<li><p>What happens if the mass doubles?</p></li>
+<li><p>What happens if the applied force is reduced by half?</p></li>
+<li><p>How does changing an angle affect a physical quantity?</p></li>
+<li><p>How does a system respond to different initial conditions?</p></li>
+</ul>
+<p>These computational experiments help you develop physical intuition and recognize mathematical relationships.</p>
+<p><strong>3. Make Your Results Readable</strong></p>
+<p>Use meaningful variable names and print statements to communicate your computational results clearly.</p>
+<p>For example:</p>
+<pre style="background-color:#f5f5f5; padding:10px; border-radius:4px;"><code>print("Acceleration =", a, "m/s²")</code></pre>
+<p>A numerical result is much more useful when it is accompanied by an identification of the physical quantity and its associated units.</p>
+<p><strong>4. Document Your Reasoning</strong></p>
+<p>Use comments within code cells and Markdown text cells to explain what you are doing and why.</p>
+<p>A useful computational notebook should allow you, or someone else, to understand the physical problem, the mathematical relationships, and the computational approach without having to reconstruct your reasoning.</p>
+<p><strong>5. Learn from Error Messages</strong></p>
+<p>Errors are a natural part of computational problem-solving. An error message provides information that may help you identify a mistake in your code.</p>
+<p>Learning to identify, understand, and correct errors is an important computational skill. You are also encouraged to use the course-provided AI Architect to help interpret error messages and suggest corrections.</p>
+<p><strong>6. Use AI as a Computational Assistant</strong></p>
+<p>You do not need to remember every Python command or independently write every line of code.</p>
+<p>The AI Architect can assist you in translating mathematical expressions into Python, explaining unfamiliar functions, debugging scripts, and improving the presentation of computational results.</p>
+<p>However, you remain responsible for understanding the underlying physics and verifying that the computational results are reasonable.</p>
+<p><strong>7. Keep Your Computational Work Organized</strong></p>
+<p>Save your notebooks using meaningful names and organize them according to modules, topics, or computational techniques.</p>
+<p>Developing these habits early will make it much easier to retrieve and reuse your computational work when investigating more advanced physical systems later in the course.</p>
+</div>
+<hr style="height:2px;border-width:0;color:gray;background-color:gray">
+</section>
+<section id="d1-3-11-a-first-look-at-computational-physics">
+<h2>D1.3.11 A First Look at Computational Physics<a class="headerlink" href="#d1-3-11-a-first-look-at-computational-physics" title="Link to this heading">#</a></h2>
+<p>Consider the relationship between the net force acting on an object, its mass, and its acceleration, as described by Newton’s second law:</p>
+<div class="math notranslate nohighlight">
+\[
+F_{\text{net}} = ma.
+\]</div>
+<p>For motion along a single coordinate axis, we can rearrange this equation to determine the acceleration:</p>
+<div class="math notranslate nohighlight">
+\[
+a = \frac{F_{\text{net}}}{m}.
+\]</div>
+<p>The corresponding Python implementation is remarkably simple:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># A simple physics calculation</span>
+
+<span class="n">m</span> <span class="o">=</span> <span class="mf">2.0</span>       <span class="c1"># Mass in kg</span>
+<span class="n">F_net</span> <span class="o">=</span> <span class="mf">7.5</span>   <span class="c1"># Net force in N</span>
+
+<span class="n">a</span> <span class="o">=</span> <span class="n">F_net</span> <span class="o">/</span> <span class="n">m</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Acceleration =&quot;</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="s2">&quot;m/s²&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Executing this code produces:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Acceleration = 3.75 m/s²
+</pre></div>
+</div>
+<p>Notice how closely the Python implementation resembles the mathematical relationship itself.</p>
+<p>Once the mathematical relationship has been implemented, we can easily investigate the effect of changing the physical parameters without having to rewrite the entire calculation.</p>
+<p>Simple computational experiments like this help us develop physical intuition — we begin to understand how a physical system responds to changes in its parameters.</p>
+<section id="do-it-yourself-diy-computational-activities">
+<h3>Do-It-Yourself (DIY) Computational Activities<a class="headerlink" href="#do-it-yourself-diy-computational-activities" title="Link to this heading">#</a></h3>
+<p>Throughout this e-book, you will encounter computational activities that encourage you to experiment with Python.</p>
+<p>In a <strong>Do-It-Yourself (DIY)</strong> activity, you may be asked to:</p>
+<ul class="simple">
+<li><p>Copy an existing Python example into a code cell.</p></li>
+<li><p>Modify or extend a provided script.</p></li>
+<li><p>Translate a mathematical expression into Python.</p></li>
+<li><p>Generate a computational solution to a physics problem.</p></li>
+<li><p>Use the AI Architect to assist with the computational implementation.</p></li>
+<li><p>Explore how changing physical parameters affects the results.</p></li>
+</ul>
+<p>Unless otherwise instructed, you should perform these activities in your own Google Colab notebook.</p>
+<p>Simply reading Python code is fundamentally different from executing, modifying, and investigating it. Even small computational experiments help develop familiarity with computational reasoning and scientific problem-solving.</p>
+<div style="background-color:#e8f5e9; border-left:5px solid #006633; padding:12px; border-radius:4px;">
+<h3 style="margin-top:0;">Box Activity 2 — Your First DIY Computational Investigation</h3>
+<p>Open your Google Colab notebook and create a new code cell.</p>
+<p>Copy the Python example above into the code cell and execute it.</p>
+<p><strong>Step 1 — Verify the Initial Result</strong></p>
+<p>Confirm that the acceleration of the object is</p>
+<div class="math notranslate nohighlight">
+\[
+a = 3.75 \;\text{m/s}^2.
+\]</div>
+<p><strong>Step 2 — Investigate the Effect of Mass</strong></p>
+<p>Double the mass of the object from 2.0 kg to 4.0 kg while keeping the net force unchanged.</p>
+<ul class="simple">
+<li><p>Predict how the acceleration will change.</p></li>
+<li><p>Modify the code and execute it again.</p></li>
+<li><p>Compare the computational result with your prediction.</p></li>
+</ul>
+<p><strong>Step 3 — Investigate the Effect of Force</strong></p>
+<p>Return the mass to its original value of 2.0 kg and double the net force from 7.5 N to 15.0 N.</p>
+<ul class="simple">
+<li><p>Predict how the acceleration will change.</p></li>
+<li><p>Modify and execute the code.</p></li>
+<li><p>Compare the computational result with your prediction.</p></li>
+</ul>
+<p><strong>Step 4 — Interpret Your Results</strong></p>
+<p>Based on your computational experiments, describe how acceleration depends on the net force and mass of an object.</p>
+<details>
+<summary style="background-color:#006633; color:white; padding:8px; border-radius:4px; cursor:pointer;">
+Solution — Your First DIY Computational Investigation
+</summary>
+<div style="background-color:#e8f5e9; padding:12px; border-radius:4px; margin-top:6px;">
+<p><strong>Step 1 — Initial Calculation</strong></p>
+<p>Using Newton’s second law,</p>
+<div class="math notranslate nohighlight">
+\[
+a = \frac{F_{\text{net}}}{m},
+\]</div>
+<p>we obtain</p>
+<div class="math notranslate nohighlight">
+\[
+a = \frac{7.5}{2.0} = 3.75 \;\text{m/s}^2.
+\]</div>
+<p><strong>Step 2 — Doubling the Mass</strong></p>
+<p>The new acceleration is</p>
+<div class="math notranslate nohighlight">
+\[
+a = \frac{7.5}{4.0} = 1.875 \;\text{m/s}^2.
+\]</div>
+<p>Doubling the mass while keeping the net force constant reduces the acceleration by a factor of two.</p>
+<p><strong>Step 3 — Doubling the Force</strong></p>
+<p>With the original mass and twice the net force,</p>
+<div class="math notranslate nohighlight">
+\[
+a = \frac{15.0}{2.0} = 7.50 \;\text{m/s}^2.
+\]</div>
+<p>Doubling the net force while keeping the mass constant doubles the acceleration.</p>
+<p><strong>Step 4 — Physical Interpretation</strong></p>
+<p>Our computational experiments demonstrate that acceleration is directly proportional to the net force when mass is held constant:</p>
+<div class="math notranslate nohighlight">
+\[
+a \propto F_{\text{net}}.
+\]</div>
+<p>Acceleration is inversely proportional to the mass when the net force is held constant:</p>
+<div class="math notranslate nohighlight">
+\[
+a \propto \frac{1}{m}.
+\]</div>
+<p>These relationships follow directly from Newton’s second law.</p>
+<p>Although we could easily obtain these results using analytical reasoning, the computational approach allows us to investigate mathematical relationships systematically. This becomes particularly valuable when investigating more complex physical systems.</p>
+</div>
+</details>
+</div>
+<hr style="height:2px;border-width:0;color:gray;background-color:gray"></section>
+</section>
+<section id="d1-3-12-summary">
+<h2>D1.3.12 Summary<a class="headerlink" href="#d1-3-12-summary" title="Link to this heading">#</a></h2>
+<p>In this section you learned how to:</p>
+<ul class="simple">
+<li><p>activate live code</p></li>
+<li><p>run, reset, and edit code</p></li>
+<li><p>download code for later use</p></li>
+<li><p>treat code cells as interactive tools for exploring physics</p></li>
+</ul>
+<p>This skill will support you throughout the entire course and prepare you for more sophisticated computational work in later phases.</p>
+<hr style="height:2px;border-width:0;color:gray;background-color:gray"></section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "Phys-Prof-Nielsen/modulearn",
+            ref: "main",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./Module-D1"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="why-python.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">D1.2 Why We Use Python in Physics</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="options.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">D1.4 Alternative Computational and Scientific Tools</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d1-3-1-motivation">D1.3.1 Motivation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d1-3-2-getting-started">D1.3.2 Getting Started</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#option-1-launch-google-colab-from-this-e-book">Option 1 — Launch Google Colab from This E-Book</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#option-2-create-your-own-computational-notebook">Option 2 — Create Your Own Computational Notebook</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#connecting-to-a-python-runtime">Connecting to a Python Runtime</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d1-3-3-understanding-computational-notebooks">D1.3.3 Understanding Computational Notebooks</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#code-cells">Code Cells</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#text-cells">Text Cells</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d1-3-4-running-and-modifying-code-cells">D1.3.4 Running and Modifying Code Cells</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#executing-code">Executing Code</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#adding-new-cells">Adding New Cells</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#modifying-code">Modifying Code</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d1-3-5-understanding-the-runtime-and-execution-order">D1.3.5 Understanding the Runtime and Execution Order</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#execution-order-matters">Execution Order Matters</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#restarting-the-runtime">Restarting the Runtime</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d1-3-6-saving-and-organizing-your-notebooks">D1.3.6 Saving and Organizing Your Notebooks</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d1-3-7-your-first-computational-exploration">D1.3.7 Your First Computational Exploration</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d1-3-8-learning-through-experimentation">D1.3.8 Learning Through Experimentation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d1-3-9-saving-and-downloading-computational-work">D1.3.9 Saving and Downloading Computational Work</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#jupyter-notebook-files-ipynb">Jupyter Notebook Files (.ipynb)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#python-script-files-py">Python Script Files (.py)</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d1-3-10-guidelines-for-using-code-cells-effectively">D1.3.10 Guidelines for Using Code Cells Effectively</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d1-3-11-a-first-look-at-computational-physics">D1.3.11 A First Look at Computational Physics</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#do-it-yourself-diy-computational-activities">Do-It-Yourself (DIY) Computational Activities</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d1-3-12-summary">D1.3.12 Summary</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Kim Nielsen
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2023.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

@@ -1,0 +1,1902 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>D1.9 Computational Calculus with Python &#8212; A Competency Approach to Introductory Physics</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+  
+  <link href="../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.8ecb98da25f57f5357bf6f572d296f466b2cfe2517ffebfabe82451661e28f02.css?v=6644e6bb" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Vibur" />
+    <link rel="stylesheet" type="text/css" href="../_static/jupyterlite_sphinx.css?v=f676e775" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../_static/save_cell.css?v=43dd4451" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script src="../_static/jupyterlite_sphinx.js?v=96e329c5"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=4a39c7ea"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'Module-D1/calculus';</script>
+    <script src="../_static/save_cell.js?v=d135a7b8"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="D1.10 Working with NumPy Arrays" href="numpy-arrays.html" />
+    <link rel="prev" title="D1.8 Symbolic Mathematics with SymPy and Mathematical Output" href="symbolic-math.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../intro.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/logo-D.png" class="logo__image only-light" alt="A Competency Approach to Introductory Physics - Home"/>
+    <script>document.write(`<img src="../_static/logo-D.png" class="logo__image only-dark" alt="A Competency Approach to Introductory Physics - Home"/>`);</script>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../intro.html">
+                    A Competency Approach to University Physics I: A Compendium to the D Exam
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Course Home</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference external" href="https://phys-prof-nielsen.github.io/modulearn/spheres/physics/university-physics-I/university-physics-I.html">University Physics I Main Page</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module D1 - Introduction to Python for Physics</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="LOC-D1.html">D1.0 Learning Outcomes – Introduction to Python for Physics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="intro-python.html">D1.1 Introduction to Python in Physics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="why-python.html">D1.2 Why We Use Python in Physics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="colab.html">D1.3 Getting Started with Google Colab</a></li>
+<li class="toctree-l1"><a class="reference internal" href="options.html">D1.4 Alternative Computational and Scientific Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pseudo-code.html">D1.5 Pseudocode: Planning Before Coding</a></li>
+<li class="toctree-l1"><a class="reference internal" href="python-calculator.html">D1.6 Using Python as a Scientific Calculator</a></li>
+<li class="toctree-l1"><a class="reference internal" href="importing.html">D1.7 Importing Libraries and Functions in Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="symbolic-math.html">D1.8 Symbolic Mathematics with SymPy and Mathematical Output</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">D1.9 Computational Calculus with Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="numpy-arrays.html">D1.10 Working with NumPy Arrays</a></li>
+<li class="toctree-l1"><a class="reference internal" href="problemsD1.html">D1.12 Problems</a></li>
+<li class="toctree-l1"><a class="reference internal" href="quiz-D1.html">D1.13 Interactive Self-Assessment Quiz</a></li>
+<li class="toctree-l1"><a class="reference internal" href="loc-assessment-D1.html">D1.14 Assessment – Introduction to Python for Physics</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module D2 - Foundation of Scientific Quantification</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../Module-D2/LOC-D2.html">D2.0 Learning Outcomes - Foundations of Scientific Quantification</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D2/Scientific_Method.html">D2.1 The Scientific Method</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D2/Unit_Conversion.html">D2.2 Units and Conversion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D2/Scientific_Notation.html">D2.3 Scientific Notation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D2/orders-magnitude-calculations.html">D2.4 Orders of Magnitude Calculations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D2/Significant_Figures.html">D2.5 Significant Figures</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D2/statistics.html">D2.6 Basic Statistics for Scientific Measurements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D2/basic-plots.html">D2.7 Basic Scientific Graphing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D2/problemsD2.html">D2.8 Problems</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D2/quiz-D2.html">D2.9 Interactive Self-Assessment Quiz</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D2/loc-assessment-D2.html">D2.10 Assessment - Foundation of Scientific Quantification</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module D3 - Impulse-Momentum Framework</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../Module-D3/LOC-D3.html">D3.0 Learning Outcomes - Impulse-Momentum Framework</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D3/point-particle.html">D3.1 Point Particle</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D3/momentum.html">D3.2 Linear Momentum</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D3/impulse.html">D3.3 Impulse — Momentum Change as the Fundamental Quantity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D3/impulse-momentum.html">D3.4 Impulse from Force Acting Through Time</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D3/conservation-momentum.html">D3.5 Conservation of Momentum</a></li>
+
+
+
+
+
+
+
+<li class="toctree-l1"><a class="reference internal" href="../Module-D3/problemsD3.html">D3.6 Problems</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D3/quiz-D3.html">D3.7 Interactive Self-Assessment Quiz</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D3/loc-assessment-D3.html">D3.8 Assessment - Impulse-Momentum</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module D4 - Work-Energy Framework</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../Module-D4/LOC-D4.html">D4.0 Learning Outcomes — Work–Energy Framework</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D4/kinetic-energy.html">D4.1 Kinetic Energy</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D4/work.html">D4.2 Work</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D4/work-energy.html">D4.3 Work–Energy: Force Acting Through Displacement</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D4/work-energy-graph.html">D4.4 Force–Displacement Graphs and Work</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D4/conservation-kinetic-energy.html">D4.5 Conservation of Kinetic Energy (Two-Particle Systems)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D4/grav-potential-energy.html">D4.6 Gravitational Potential Energy</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D4/mechanical-energy.html">D4.7 Mechanical Energy and the Work–Energy Theorem</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D4/power.html">D4.8 Power: Rate of Energy Transfer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D4/problemsD4.html">D4.9 Problems</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D4/quiz-D4.html">D4.10 Interactive Self-Assessment Quiz</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D4/loc-assessment-D4.html">D4.11 Assessment - Work-Energy</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module D5 - Kinematics and Emergence of Newtons Second Law</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../Module-D5/LOC-D5.html">D5.0 Learning Outcomes — Kinematics and the Emergence of Newton’s Second Law</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D5/basics-kinematics.html">D5.1 Kinematics in One Dimension</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D5/derived-equations.html">D5.2 Derived Kinematic Equations (Constant Acceleration)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D5/newtons-second-law.html">D5.3 Newton’s Second Law as a Special Case of the Impulse–Momentum Theorem</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D5/problemsD5.html">D5.4 Problems</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D5/quiz-D5.html">D5.5 Interactive Self-Assessment Quiz</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D5/loc-assessment-D5.html">D5.6 Assessment - Kinematics and Newton’s 2nd Law</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module D6 - Basic Oscillations and Waves</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../Module-D6/LOC-D6.html"><strong>D6.0 Learning Outcomes — Oscillations and Traveling Waves</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D6/basic-oscillations.html">D6.1 Basic Oscillations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D6/basic-waves.html">D6.2 Basic Waves</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D6/problemsD6.html">D6.3 Problems</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D6/quiz-D6.html">D6.4 Interactive Self-Assessment Quiz</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D6/loc-assessment-D6.html">D6.5 Assessment - Oscillations and Traveling Waves</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module D7 - Foundations of Thermodynamics</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../Module-D7/LOC-D7.html">D7.0 Learning Outcomes — Foundations of Thermodynamics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D7/temperature.html">D7.1 Temperature</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D7/thermal-expansion.html">D7.2 Thermal Expansion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D7/heat.html">D7.3 Heat</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D7/heat-transfer.html">D7.4 Methods of Heat Transfer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D7/first-law-thermo.html">D7.5 The First Law of Thermodynamics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D7/problemsD7.html">D7.6 Problems</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D7/quiz-D7.html">D7.7 Interactive Self-Assessment Quiz</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D7/loc-assessment-D7.html">D7.8 Assessment - Foundations of Thermodynamics</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module D8 - Advanced Topics (Optional)</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../Module-D8/taylor-series.html">D8.1 Advanced Topic A — Taylor Expansions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D8/complex.html">D8.2 Advanced Topic A — Complex Numbers as a Physics Tool</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-launch-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Launch interactive content">
+    <i class="fas fa-rocket"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://colab.research.google.com/github/Phys-Prof-Nielsen/modulearn/blob/main/books/university-physics-I-D/Module-D1/calculus.ipynb" target="_blank"
+   class="btn btn-sm dropdown-item"
+   title="Launch on Colab"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  
+    <img alt="Colab logo" src="../_static/images/logo_colab.png">
+  </span>
+<span class="btn__text-container">Colab</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="initThebeSBT()"
+  class="btn btn-sm btn-launch-thebe dropdown-item"
+  title="Launch Thebe"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-play"></i>
+  </span>
+<span class="btn__text-container">Live Code</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/Module-D1/calculus.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>D1.9 Computational Calculus with Python</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d1-9-1-motivation">D1.9.1 Motivation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d1-9-2-symbolic-differentiation">D1.9.2 Symbolic Differentiation</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#differentiating-common-mathematical-functions">Differentiating Common Mathematical Functions</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d1-9-3-higher-order-derivatives">D1.9.3 Higher-Order Derivatives</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#successive-differentiation">Successive Differentiation</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#specifying-the-order-of-differentiation">Specifying the Order of Differentiation</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d1-9-4-evaluating-derivatives-at-specific-values">D1.9.4 Evaluating Derivatives at Specific Values</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d1-9-5-symbolic-integration">D1.9.5 Symbolic Integration</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#common-indefinite-integrals">Common Indefinite Integrals</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d1-9-6-definite-integrals">D1.9.6 Definite Integrals</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#integration-limits-as-symbolic-quantities">Integration Limits as Symbolic Quantities</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d1-9-7-physical-applications-of-integration">D1.9.7 Physical Applications of Integration</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d1-9-8-integration-and-initial-conditions">D1.9.8 Integration and Initial Conditions</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d1-9-9-symbolic-versus-numerical-calculus">D1.9.9 Symbolic Versus Numerical Calculus</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#numerical-differentiation">Numerical Differentiation</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#numerical-integration">Numerical Integration</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d1-9-10-using-the-ai-architect-for-computational-calculus">D1.9.10 Using the AI Architect for Computational Calculus</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d1-9-11-summary">D1.9.11 Summary</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="d1-9-computational-calculus-with-python">
+<h1>D1.9 Computational Calculus with Python<a class="headerlink" href="#d1-9-computational-calculus-with-python" title="Link to this heading">#</a></h1>
+<hr style="height:2px;border-width:0;color:gray;background-color:gray">
+<section id="d1-9-1-motivation">
+<h2>D1.9.1 Motivation<a class="headerlink" href="#d1-9-1-motivation" title="Link to this heading">#</a></h2>
+<p>Calculus provides the mathematical foundation for describing physical systems that change continuously. Whether we are investigating the motion of an object, the transfer of energy, the propagation of a wave, or the evolution of a thermal system, derivatives and integrals allow us to establish relationships between physical quantities.</p>
+<p>Throughout this course, we will frequently encounter two complementary mathematical operations:</p>
+<ul class="simple">
+<li><p><strong>Differentiation</strong>, which describes how a physical quantity changes with respect to another quantity.</p></li>
+<li><p><strong>Integration</strong>, which describes the accumulation of a physical quantity over an interval.</p></li>
+</ul>
+<p>Since calculus is a prerequisite for this course, we will build upon your existing mathematical understanding rather than develop the fundamental rules of differentiation and integration from scratch. Our objective is to investigate how Python can assist us in performing these mathematical operations and applying them to physical systems.</p>
+<p>Using the SymPy library, we can perform differentiation and integration symbolically, preserving the mathematical relationships between physical quantities before substituting specific numerical values.</p>
+<p>Some physical applications of calculus include:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Physical Application</p></th>
+<th class="head"><p>Mathematical Relationship</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Velocity from position</p></td>
+<td><p><span class="math notranslate nohighlight">\(v=\frac{dx}{dt}\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>Acceleration from velocity</p></td>
+<td><p><span class="math notranslate nohighlight">\(a=\frac{dv}{dt}\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>Force from momentum</p></td>
+<td><p><span class="math notranslate nohighlight">\(F_{\text{net}}=\frac{dp}{dt}\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>Displacement from velocity</p></td>
+<td><p><span class="math notranslate nohighlight">\(\Delta x=\int_{t_1}^{t_2}v(t)\,dt\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>Impulse from force</p></td>
+<td><p><span class="math notranslate nohighlight">\(J=\int_{t_1}^{t_2}F(t)\,dt\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>Work from force</p></td>
+<td><p><span class="math notranslate nohighlight">\(W=\int_{x_1}^{x_2}F(x)\,dx\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>Energy transferred from power</p></td>
+<td><p><span class="math notranslate nohighlight">\(\Delta E=\int_{t_1}^{t_2}P(t)\,dt\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>These relationships illustrate why calculus is not simply an additional mathematical technique used in physics. It provides a language for describing how physical quantities are related through change and accumulation.</p>
+<hr style="height:2px;border-width:0;color:gray;background-color:gray">
+</section>
+<section id="d1-9-2-symbolic-differentiation">
+<h2>D1.9.2 Symbolic Differentiation<a class="headerlink" href="#d1-9-2-symbolic-differentiation" title="Link to this heading">#</a></h2>
+<p>A derivative describes the rate at which a mathematical function changes with respect to its independent variable. For a function <span class="math notranslate nohighlight">\(f(x)\)</span>, the derivative is defined as</p>
+<div class="math notranslate nohighlight">
+\[
+\frac{df}{dx}
+=
+\lim_{\Delta x\rightarrow 0}
+\frac{f(x+\Delta x)-f(x)}{\Delta x}.
+\]</div>
+<p>When applying differentiation in physics, the independent variable may represent time, position, temperature, or another physical quantity. The units of the resulting derivative depend on the units of both the original function and its independent variable.</p>
+<p>SymPy provides the function <code class="docutils literal notranslate"><span class="pre">sp.diff()</span></code> for performing symbolic differentiation. The general computational structure is:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">derivative</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="n">expression</span><span class="p">,</span> <span class="n">variable</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The first argument specifies the mathematical expression to be differentiated, while the second argument identifies the independent variable with respect to which the differentiation is performed.</p>
+<div style="background-color:#e0f2f1; border-left:6px solid #00695c; padding:14px; border-radius:4px;">
+<h3 style="margin-top:0;">Example 1 — Differentiating a Polynomial</h3>
+<p>Consider the mathematical function</p>
+<div class="math notranslate nohighlight">
+\[
+f(x)=3x^4-2x^3+5x-7.
+\]</div>
+<p>Determine its first derivative with respect to <span class="math notranslate nohighlight">\(x\)</span> using symbolic computation.</p>
+<p><strong>Step 1 — Analytical Differentiation</strong></p>
+<p>Applying the power rule to each individual term gives</p>
+<div class="math notranslate nohighlight">
+\[
+\frac{df}{dx}
+=
+12x^3-6x^2+5.
+\]</div>
+<p><strong>Step 2 — Symbolic Python Implementation</strong></p>
+<pre style="background-color:#f5f5f5; padding:12px; border-radius:4px;"><code>import sympy as sp
+
+from IPython.display import display, Math
+
+# Define the independent variable
+x = sp.symbols('x')
+
+# Define the mathematical function
+f = 3*x**4 - 2*x**3 + 5*x - 7
+
+# Differentiate with respect to x
+df = sp.diff(f, x)
+
+# Display the original function and its derivative
+display(Math("f(x) = " + sp.latex(f)))
+display(Math(r"\frac{df}{dx} = " + sp.latex(df)))</code></pre>
+<p><strong>Step 3 — Interpret the Computational Results</strong></p>
+<p>The resulting mathematical expressions are</p>
+<div class="math notranslate nohighlight">
+\[
+f(x)=3x^4-2x^3+5x-7
+\]</div>
+<p>and</p>
+<div class="math notranslate nohighlight">
+\[
+\frac{df}{dx}=12x^3-6x^2+5.
+\]</div>
+<p>The computational result agrees with our analytical calculation. Notice that SymPy retains the resulting derivative as a general symbolic expression rather than evaluating it at a particular value of <span class="math notranslate nohighlight">\(x\)</span>.</p>
+</div>
+<section id="differentiating-common-mathematical-functions">
+<h3>Differentiating Common Mathematical Functions<a class="headerlink" href="#differentiating-common-mathematical-functions" title="Link to this heading">#</a></h3>
+<p>SymPy provides symbolic differentiation for a wide range of mathematical functions, including polynomials, trigonometric functions, exponential functions, logarithmic functions, and combinations of these functions.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Mathematical Function</p></th>
+<th class="head"><p>Python Representation</p></th>
+<th class="head"><p>Symbolic Derivative</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(x^n\)</span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">x**n</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(nx^{n-1}\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(\sin x\)</span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">sp.sin(x)</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(\cos x\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(\cos x\)</span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">sp.cos(x)</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(-\sin x\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(e^x\)</span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">sp.exp(x)</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(e^x\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(\ln x\)</span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">sp.log(x)</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(\frac{1}{x}\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(\sqrt{x}\)</span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">sp.sqrt(x)</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(\frac{1}{2\sqrt{x}}\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>SymPy also automatically applies the product rule, quotient rule, and chain rule when differentiating more complicated expressions. This allows us to focus on identifying the appropriate mathematical relationship rather than manually performing every individual algebraic operation.</p>
+<div style="background-color:#e0f2f1; border-left:6px solid #00695c; padding:14px; border-radius:4px;">
+<h3 style="margin-top:0;">Example 2 — Differentiating an Oscillatory Function</h3>
+<p>Consider the mathematical relationship</p>
+<div class="math notranslate nohighlight">
+\[
+f(t)=A\cos(\omega t+\phi),
+\]</div>
+<p>where <span class="math notranslate nohighlight">\(A\)</span>, <span class="math notranslate nohighlight">\(\omega\)</span>, and <span class="math notranslate nohighlight">\(\phi\)</span> are constants.</p>
+<p>Functions of this form will appear frequently in our investigation of oscillations and waves. Applying the chain rule gives</p>
+<div class="math notranslate nohighlight">
+\[
+\frac{df}{dt}
+=
+-A\omega\sin(\omega t+\phi).
+\]</div>
+<p>The corresponding symbolic Python implementation is:</p>
+<pre style="background-color:#f5f5f5; padding:12px; border-radius:4px;"><code>import sympy as sp
+
+from IPython.display import display, Math
+
+# Define symbolic quantities
+t = sp.symbols('t')
+A, omega, phi = sp.symbols('A omega phi')
+
+# Define the oscillatory function
+f = A*sp.cos(omega*t + phi)
+
+# Calculate the derivative
+df = sp.diff(f, t)
+
+# Display the results
+display(Math("f(t) = " + sp.latex(f)))
+display(Math(r"\frac{df}{dt} = " + sp.latex(df)))</code></pre>
+<p>The resulting derivative is</p>
+<div class="math notranslate nohighlight">
+\[
+\frac{df}{dt}
+=
+-A\omega\sin(\omega t+\phi).
+\]</div>
+<p>Since the differentiation is performed with respect to <span class="math notranslate nohighlight">\(t\)</span>, SymPy treats <span class="math notranslate nohighlight">\(A\)</span>, <span class="math notranslate nohighlight">\(\omega\)</span>, and <span class="math notranslate nohighlight">\(\phi\)</span> as independent of time. The symbolic result therefore preserves the general mathematical relationship between all four quantities.</p>
+</div>
+<div style="background-color:#fde8e7; border-left:6px solid #b71c1c; padding:12px; border-radius:4px; margin-top:16px;">
+<h3 style="margin-top:0;">Danger — Use Symbolic Mathematical Functions</h3>
+<p>When performing symbolic differentiation or integration, use the mathematical functions provided by SymPy rather than the corresponding NumPy functions.</p>
+<p>For example, a symbolic cosine function should be defined using</p>
+<pre><code>f = sp.cos(x)</code></pre>
+<p>rather than</p>
+<pre><code>f = np.cos(x)</code></pre>
+<p>NumPy functions are designed primarily for numerical calculations, whereas SymPy functions preserve symbolic mathematical relationships. Attempting to apply a NumPy function directly to a SymPy symbolic variable may produce an error.</p>
+<p>We will later investigate how symbolic mathematical expressions can be converted into numerical functions for use with NumPy.</p>
+</div>
+<hr style="height:2px;border-width:0;color:gray;background-color:gray">
+</section>
+</section>
+<section id="d1-9-3-higher-order-derivatives">
+<h2>D1.9.3 Higher-Order Derivatives<a class="headerlink" href="#d1-9-3-higher-order-derivatives" title="Link to this heading">#</a></h2>
+<p>In many physical applications, we are interested not only in the rate at which a physical quantity changes, but also in how that rate itself changes. This leads to higher-order derivatives, which can be obtained by repeatedly differentiating a mathematical function with respect to its independent variable.</p>
+<p>The second derivative of a mathematical function is defined as</p>
+<div class="math notranslate nohighlight">
+\[
+\frac{d^2f}{dx^2}
+=
+\frac{d}{dx}
+\left(\frac{df}{dx}\right).
+\]</div>
+<p>Similarly, the third derivative is</p>
+<div class="math notranslate nohighlight">
+\[
+\frac{d^3f}{dx^3}
+=
+\frac{d}{dx}
+\left(\frac{d^2f}{dx^2}\right).
+\]</div>
+<p>SymPy allows us to evaluate higher-order derivatives either by differentiating the previous derivative or by specifying the desired order of differentiation directly.</p>
+<section id="successive-differentiation">
+<h3>Successive Differentiation<a class="headerlink" href="#successive-differentiation" title="Link to this heading">#</a></h3>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">sympy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sp</span>
+
+<span class="n">x</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">symbols</span><span class="p">(</span><span class="s1">&#39;x&#39;</span><span class="p">)</span>
+
+<span class="n">f</span> <span class="o">=</span> <span class="n">x</span><span class="o">**</span><span class="mi">4</span>
+
+<span class="n">df</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="n">x</span><span class="p">)</span>
+<span class="n">d2f</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="n">df</span><span class="p">,</span> <span class="n">x</span><span class="p">)</span>
+<span class="n">d3f</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="n">d2f</span><span class="p">,</span> <span class="n">x</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">df</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">d2f</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">d3f</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Output:</p>
+<pre><code>4*x**3
+12*x**2
+24*x</code></pre>
+</section>
+<section id="specifying-the-order-of-differentiation">
+<h3>Specifying the Order of Differentiation<a class="headerlink" href="#specifying-the-order-of-differentiation" title="Link to this heading">#</a></h3>
+<p>The same derivatives can be obtained directly from the original mathematical expression.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">df</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+<span class="n">d2f</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+<span class="n">d3f</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The third argument identifies the order of differentiation. Both approaches produce the same symbolic mathematical results, although successive differentiation can be more convenient when the individual derivatives represent distinct physical quantities.</p>
+<div style="background-color:#e0f2f1; border-left:6px solid #00695c; padding:14px; border-radius:4px;">
+<h3 style="margin-top:0;">Example 3 — From Position to Velocity and Acceleration</h3>
+<p>Consider an object moving along a single coordinate axis whose position is described by the mathematical function</p>
+<div class="math notranslate nohighlight">
+\[
+x(t)=2t^3+3t^2+4t+1,
+\]</div>
+<p>where position is measured in meters and time in seconds. The numerical coefficients carry the units required for each term to represent a position.</p>
+<p>The instantaneous velocity of the object is given by</p>
+<div class="math notranslate nohighlight">
+\[
+v(t)=\frac{dx}{dt},
+\]</div>
+<p>while its instantaneous acceleration is given by</p>
+<div class="math notranslate nohighlight">
+\[
+a(t)=\frac{dv}{dt}
+=
+\frac{d^2x}{dt^2}.
+\]</div>
+<p><strong>Step 1 — Define the Computational Strategy</strong></p>
+<pre><code># Define time as a symbolic variable
+# Define the position function
+# Differentiate position to obtain velocity
+# Differentiate velocity to obtain acceleration
+# Display all three mathematical relationships</code></pre>
+<p><strong>Step 2 — Implement the Symbolic Calculations</strong></p>
+<pre style="background-color:#f5f5f5; padding:12px; border-radius:4px;"><code>import sympy as sp
+
+from IPython.display import display, Math
+
+# Define independent variable
+t = sp.symbols('t')
+
+# Define position
+x = 2*t**3 + 3*t**2 + 4*t + 1
+
+# Differentiate to obtain velocity and acceleration
+v = sp.diff(x, t)
+a = sp.diff(v, t)
+
+# Display mathematical relationships
+display(Math("x(t) = " + sp.latex(x)))
+display(Math("v(t) = " + sp.latex(v)))
+display(Math("a(t) = " + sp.latex(a)))</code></pre>
+<p><strong>Step 3 — Interpret the Mathematical Results</strong></p>
+<p>The resulting position, velocity, and acceleration functions are</p>
+<div class="math notranslate nohighlight">
+\[
+x(t)=2t^3+3t^2+4t+1,
+\]</div>
+<div class="math notranslate nohighlight">
+\[
+v(t)=6t^2+6t+4,
+\]</div>
+<p>and</p>
+<div class="math notranslate nohighlight">
+\[
+a(t)=12t+6.
+\]</div>
+<p>These three expressions describe different aspects of the same physical motion. The position describes where the object is located, the velocity describes how its position changes, and the acceleration describes how its velocity changes.</p>
+<p>We will investigate these physical relationships in considerably more detail when studying one-dimensional kinematics.</p>
+</div>
+<hr style="height:2px;border-width:0;color:gray;background-color:gray">
+</section>
+</section>
+<section id="d1-9-4-evaluating-derivatives-at-specific-values">
+<h2>D1.9.4 Evaluating Derivatives at Specific Values<a class="headerlink" href="#d1-9-4-evaluating-derivatives-at-specific-values" title="Link to this heading">#</a></h2>
+<p>Symbolic differentiation produces a general mathematical expression that describes the derivative throughout the domain of the original function. However, physics problems frequently require us to determine the instantaneous rate of change of a physical quantity at a particular time or position.</p>
+<p>To accomplish this computationally, we first determine the derivative symbolically and then substitute the desired numerical value into the resulting expression using the <code class="docutils literal notranslate"><span class="pre">.subs()</span></code> method.</p>
+<p>Consider the position, velocity, and acceleration functions developed in the previous example:</p>
+<div class="math notranslate nohighlight">
+\[
+x(t)=2t^3+3t^2+4t+1,
+\]</div>
+<div class="math notranslate nohighlight">
+\[
+v(t)=6t^2+6t+4,
+\]</div>
+<div class="math notranslate nohighlight">
+\[
+a(t)=12t+6.
+\]</div>
+<p>We are interested in determining these physical quantities at</p>
+<div class="math notranslate nohighlight">
+\[
+t=2.0\;\text{s}.
+\]</div>
+<p>The corresponding Python implementation is:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">sympy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sp</span>
+
+<span class="c1"># Define the position function</span>
+<span class="n">t</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">symbols</span><span class="p">(</span><span class="s1">&#39;t&#39;</span><span class="p">)</span>
+
+<span class="n">x</span> <span class="o">=</span> <span class="mi">2</span><span class="o">*</span><span class="n">t</span><span class="o">**</span><span class="mi">3</span> <span class="o">+</span> <span class="mi">3</span><span class="o">*</span><span class="n">t</span><span class="o">**</span><span class="mi">2</span> <span class="o">+</span> <span class="mi">4</span><span class="o">*</span><span class="n">t</span> <span class="o">+</span> <span class="mi">1</span>
+
+<span class="c1"># Calculate the symbolic derivatives</span>
+<span class="n">v</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">t</span><span class="p">)</span>
+<span class="n">a</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="n">t</span><span class="p">)</span>
+
+<span class="c1"># Define time of interest</span>
+<span class="n">t_value</span> <span class="o">=</span> <span class="mf">2.0</span>
+
+<span class="c1"># Evaluate the expressions</span>
+<span class="n">x_value</span> <span class="o">=</span> <span class="n">x</span><span class="o">.</span><span class="n">subs</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">t_value</span><span class="p">)</span><span class="o">.</span><span class="n">evalf</span><span class="p">()</span>
+<span class="n">v_value</span> <span class="o">=</span> <span class="n">v</span><span class="o">.</span><span class="n">subs</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">t_value</span><span class="p">)</span><span class="o">.</span><span class="n">evalf</span><span class="p">()</span>
+<span class="n">a_value</span> <span class="o">=</span> <span class="n">a</span><span class="o">.</span><span class="n">subs</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">t_value</span><span class="p">)</span><span class="o">.</span><span class="n">evalf</span><span class="p">()</span>
+
+<span class="c1"># Display results</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Position = </span><span class="si">{</span><span class="n">x_value</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> m&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Velocity = </span><span class="si">{</span><span class="n">v_value</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> m/s&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Acceleration = </span><span class="si">{</span><span class="n">a_value</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> m/s²&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Output:</p>
+<pre><code>Position = 37.00 m
+Velocity = 40.00 m/s
+Acceleration = 30.00 m/s²</code></pre>
+<p>The computational procedure illustrates a general strategy that we will use throughout the course: establish the mathematical relationship symbolically, perform the required mathematical operations, and substitute numerical values only after the general relationship has been determined.</p>
+<div style="background-color:#fde8e7; border-left:6px solid #b71c1c; padding:12px; border-radius:4px;">
+<h3 style="margin-top:0;">Danger — Differentiate Before Substituting</h3>
+<p>Consider the mathematical function</p>
+<div class="math notranslate nohighlight">
+\[
+f(x)=x^2.
+\]</div>
+<p>Differentiating first gives</p>
+<div class="math notranslate nohighlight">
+\[
+\frac{df}{dx}=2x.
+\]</div>
+<p>Evaluating the derivative at <span class="math notranslate nohighlight">\(x=3\)</span> gives</p>
+<div class="math notranslate nohighlight">
+\[
+\left.\frac{df}{dx}\right|_{x=3}=6.
+\]</div>
+<p>If we instead substitute <span class="math notranslate nohighlight">\(x=3\)</span> into the original mathematical function before differentiating, we obtain the constant</p>
+<div class="math notranslate nohighlight">
+\[
+f(3)=9.
+\]</div>
+<p>Differentiating this constant subsequently gives zero, which is not the derivative of the original function at <span class="math notranslate nohighlight">\(x=3\)</span>.</p>
+<p>The two computational approaches can be compared directly:</p>
+<pre style="background-color:#f5f5f5; padding:10px; border-radius:4px;"><code>import sympy as sp
+
+x = sp.symbols('x')
+f = x**2
+
+# Correct approach
+result1 = sp.diff(f, x).subs(x, 3)
+
+# Incorrect approach
+result2 = sp.diff(f.subs(x, 3), x)
+
+print(result1)
+print(result2)</code></pre>
+<p>Output:</p>
+<pre><code>6
+0</code></pre>
+<p>To evaluate the derivative of a mathematical function at a particular value of its independent variable, perform the differentiation before substituting that value.</p>
+</div>
+<div style="background-color:#e8f5e9; border-left:5px solid #006633; padding:12px; border-radius:4px; margin-top:16px;">
+<h3 style="margin-top:0;">Box Activity 1 — Investigating Instantaneous Motion</h3>
+<p>Consider an object whose position along a coordinate axis is described by</p>
+<div class="math notranslate nohighlight">
+\[
+x(t)=4t^3-3t^2+2t+5,
+\]</div>
+<p>where position is measured in meters and time in seconds.</p>
+<p><strong>Step 1 — Determine the General Mathematical Relationships</strong></p>
+<p>Use SymPy to differentiate the position function and obtain symbolic expressions for the velocity and acceleration.</p>
+<p><strong>Step 2 — Evaluate the Physical Quantities</strong></p>
+<p>Determine the position, velocity, and acceleration of the object at</p>
+<div class="math notranslate nohighlight">
+\[
+t=1.5\;\text{s}.
+\]</div>
+<p><strong>Step 3 — Explore the Motion</strong></p>
+<p>Determine the acceleration at <span class="math notranslate nohighlight">\(t=0\)</span> and <span class="math notranslate nohighlight">\(t=1.0\)</span> s. Explain what the signs of these two accelerations tell you about the change in velocity.</p>
+<p><strong>Step 4 — Verify Your Results</strong></p>
+<p>Compare the symbolic derivatives obtained using Python with those obtained by analytical differentiation.</p>
+<details>
+<summary style="background-color:#006633; color:white; padding:8px; border-radius:4px; cursor:pointer;">
+Solution — Investigating Instantaneous Motion
+</summary>
+<div style="background-color:#e8f5e9; padding:12px; border-radius:4px; margin-top:6px;">
+<p><strong>Symbolic Python Implementation</strong></p>
+<pre style="background-color:#f5f5f5; padding:12px; border-radius:4px;"><code>import sympy as sp
+
+from IPython.display import display, Math
+
+# Define position
+t = sp.symbols('t')
+x = 4*t**3 - 3*t**2 + 2*t + 5
+
+# Calculate derivatives
+v = sp.diff(x, t)
+a = sp.diff(v, t)
+
+# Display mathematical relationships
+display(Math("v(t) = " + sp.latex(v)))
+display(Math("a(t) = " + sp.latex(a)))
+
+# Evaluate at t = 1.5 s
+t_value = 1.5
+
+print(f"Position = {x.subs(t, t_value):.2f} m")
+print(f"Velocity = {v.subs(t, t_value):.2f} m/s")
+print(f"Acceleration = {a.subs(t, t_value):.2f} m/s²")
+
+# Explore acceleration at different times
+print("Acceleration at t = 0 s:", a.subs(t, 0))
+print("Acceleration at t = 1 s:", a.subs(t, 1))</code></pre>
+<p><strong>Symbolic Results</strong></p>
+<p>The velocity function is</p>
+<div class="math notranslate nohighlight">
+\[
+v(t)=12t^2-6t+2,
+\]</div>
+<p>and the acceleration function is</p>
+<div class="math notranslate nohighlight">
+\[
+a(t)=24t-6.
+\]</div>
+<p><strong>Numerical Results</strong></p>
+<p>At <span class="math notranslate nohighlight">\(t=1.5\)</span> s, the position is</p>
+<div class="math notranslate nohighlight">
+\[
+x(1.5)=14.75\;\text{m},
+\]</div>
+<p>the velocity is</p>
+<div class="math notranslate nohighlight">
+\[
+v(1.5)=20.0\;\text{m/s},
+\]</div>
+<p>and the acceleration is</p>
+<div class="math notranslate nohighlight">
+\[
+a(1.5)=30.0\;\text{m/s}^2.
+\]</div>
+<p>At <span class="math notranslate nohighlight">\(t=0\)</span>, the acceleration is</p>
+<div class="math notranslate nohighlight">
+\[
+a(0)=-6.0\;\text{m/s}^2,
+\]</div>
+<p>while at <span class="math notranslate nohighlight">\(t=1.0\)</span> s,</p>
+<div class="math notranslate nohighlight">
+\[
+a(1)=18.0\;\text{m/s}^2.
+\]</div>
+<p>Initially, the velocity is decreasing with time because the acceleration is negative. At <span class="math notranslate nohighlight">\(t=1.0\)</span> s, the velocity is increasing with time because the acceleration is positive.</p>
+<p>The acceleration describes the rate of change of the signed velocity component. A negative acceleration does not necessarily imply that the object’s speed is decreasing.</p>
+</div>
+</details>
+</div>
+<hr style="height:2px;border-width:0;color:gray;background-color:gray">
+</section>
+<section id="d1-9-5-symbolic-integration">
+<h2>D1.9.5 Symbolic Integration<a class="headerlink" href="#d1-9-5-symbolic-integration" title="Link to this heading">#</a></h2>
+<p>Whereas differentiation describes the rate of change of a mathematical function, integration allows us to reconstruct mathematical quantities from their rates of change or determine accumulated quantities over specified intervals.</p>
+<p>If the mathematical function <span class="math notranslate nohighlight">\(F(x)\)</span> satisfies</p>
+<div class="math notranslate nohighlight">
+\[
+\frac{dF}{dx}=f(x),
+\]</div>
+<p>then its indefinite integral can be expressed as</p>
+<div class="math notranslate nohighlight">
+\[
+\int f(x)\,dx=F(x)+C,
+\]</div>
+<p>where <span class="math notranslate nohighlight">\(C\)</span> is an arbitrary constant of integration.</p>
+<p>SymPy provides the function <code class="docutils literal notranslate"><span class="pre">sp.integrate()</span></code> for performing symbolic integration. The general structure for calculating an indefinite integral is:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">integral</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">integrate</span><span class="p">(</span><span class="n">expression</span><span class="p">,</span> <span class="n">variable</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The first argument specifies the mathematical expression to be integrated, while the second identifies the independent variable.</p>
+<div style="background-color:#e0f2f1; border-left:6px solid #00695c; padding:14px; border-radius:4px;">
+<h3 style="margin-top:0;">Example 4 — Integrating a Polynomial</h3>
+<p>Determine the indefinite integral</p>
+<div class="math notranslate nohighlight">
+\[
+\int (6x^2-4x+3)\,dx.
+\]</div>
+<p><strong>Analytical Calculation</strong></p>
+<p>Applying the power rule for integration gives</p>
+<div class="math notranslate nohighlight">
+\[
+\int (6x^2-4x+3)\,dx
+=
+2x^3-2x^2+3x+C.
+\]</div>
+<p><strong>Symbolic Python Implementation</strong></p>
+<pre style="background-color:#f5f5f5; padding:12px; border-radius:4px;"><code>import sympy as sp
+
+from IPython.display import display, Math
+
+# Define symbolic quantities
+x, C = sp.symbols('x C')
+
+# Define the mathematical function
+f = 6*x**2 - 4*x + 3
+
+# Calculate the indefinite integral
+F = sp.integrate(f, x) + C
+
+# Display the mathematical result
+display(Math("F(x) = " + sp.latex(F)))</code></pre>
+<p>The resulting mathematical expression is</p>
+<div class="math notranslate nohighlight">
+\[
+F(x)=2x^3-2x^2+3x+C.
+\]</div>
+<p>We can verify the result by differentiating the integrated expression and confirming that it reproduces the original mathematical function.</p>
+<pre><code>print(sp.diff(F, x))</code></pre>
+<p>Output:</p>
+<pre><code>6*x**2 - 4*x + 3</code></pre>
+</div>
+<section id="common-indefinite-integrals">
+<h3>Common Indefinite Integrals<a class="headerlink" href="#common-indefinite-integrals" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Mathematical Function</p></th>
+<th class="head"><p>Python Representation</p></th>
+<th class="head"><p>Indefinite Integral</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(x^n\)</span>, <span class="math notranslate nohighlight">\(n\neq-1\)</span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">x**n</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(\frac{x^{n+1}}{n+1}+C\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(\frac{1}{x}\)</span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1/x</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(\ln\lvert x\rvert+C\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(\sin x\)</span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">sp.sin(x)</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(-\cos x+C\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(\cos x\)</span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">sp.cos(x)</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(\sin x+C\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(e^x\)</span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">sp.exp(x)</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(e^x+C\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>SymPy automatically applies symbolic integration techniques when an appropriate antiderivative can be determined. However, not every mathematical expression has an antiderivative that can be represented using elementary mathematical functions.</p>
+<div style="background-color:#fde8e7; border-left:6px solid #b71c1c; padding:12px; border-radius:4px;">
+<h3 style="margin-top:0;">Danger — Do Not Forget the Integration Constant</h3>
+<p>When SymPy evaluates an indefinite integral, it returns a particular antiderivative without automatically including an arbitrary constant of integration.</p>
+<p>For example:</p>
+<pre><code>import sympy as sp
+
+x = sp.symbols('x')
+
+F = sp.integrate(2*x, x)
+
+print(F)</code></pre>
+<p>Output:</p>
+<pre><code>x**2</code></pre>
+<p>However, the complete general mathematical solution is</p>
+<div class="math notranslate nohighlight">
+\[
+F(x)=x^2+C.
+\]</div>
+<p>If the integration constant is relevant to the physical problem, you must explicitly introduce it:</p>
+<pre><code>C = sp.symbols('C')
+
+F = sp.integrate(2*x, x) + C</code></pre>
+<p>In physics, integration constants frequently represent initial physical conditions, such as initial position, initial velocity, or a reference value of energy. Neglecting these constants can produce mathematically incomplete or physically incorrect solutions.</p>
+</div>
+<hr style="height:2px;border-width:0;color:gray;background-color:gray">
+</section>
+</section>
+<section id="d1-9-6-definite-integrals">
+<h2>D1.9.6 Definite Integrals<a class="headerlink" href="#d1-9-6-definite-integrals" title="Link to this heading">#</a></h2>
+<p>An indefinite integral represents a family of antiderivatives, whereas a definite integral determines the accumulated value of a mathematical function over a specified interval.</p>
+<p>Using the fundamental theorem of calculus,</p>
+<div class="math notranslate nohighlight">
+\[
+\int_{x_1}^{x_2}f(x)\,dx
+=
+F(x_2)-F(x_1),
+\]</div>
+<p>where <span class="math notranslate nohighlight">\(F(x)\)</span> is an antiderivative of <span class="math notranslate nohighlight">\(f(x)\)</span>.</p>
+<p>In SymPy, definite integration is performed by specifying the independent variable together with the lower and upper limits of integration.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">integral</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">integrate</span><span class="p">(</span><span class="n">expression</span><span class="p">,</span> <span class="p">(</span><span class="n">variable</span><span class="p">,</span> <span class="n">lower</span><span class="p">,</span> <span class="n">upper</span><span class="p">))</span>
+</pre></div>
+</div>
+<p>Unlike an indefinite integral, a definite integral with specified numerical limits produces a numerical quantity if the integrand contains no remaining unspecified parameters. Any arbitrary additive integration constant cancels when the difference between the two antiderivative values is evaluated.</p>
+<div style="background-color:#e0f2f1; border-left:6px solid #00695c; padding:14px; border-radius:4px;">
+<h3 style="margin-top:0;">Example 5 — Evaluating a Definite Integral</h3>
+<p>Evaluate the mathematical integral</p>
+<div class="math notranslate nohighlight">
+\[
+I=\int_0^3(2x+1)\,dx.
+\]</div>
+<p><strong>Analytical Calculation</strong></p>
+<p>The antiderivative is</p>
+<div class="math notranslate nohighlight">
+\[
+F(x)=x^2+x.
+\]</div>
+<p>Evaluating the antiderivative at the upper and lower integration limits gives</p>
+<div class="math notranslate nohighlight">
+\[
+I=\left[x^2+x\right]_0^3,
+\]</div>
+<p>and therefore</p>
+<div class="math notranslate nohighlight">
+\[
+I=(3^2+3)-(0^2+0)=12.
+\]</div>
+<p><strong>Symbolic Python Implementation</strong></p>
+<pre style="background-color:#f5f5f5; padding:12px; border-radius:4px;"><code>import sympy as sp
+
+x = sp.symbols('x')
+
+# Define mathematical function
+f = 2*x + 1
+
+# Evaluate the definite integral
+I = sp.integrate(f, (x, 0, 3))
+
+# Display the result
+print("Integral =", I)</code></pre>
+<p>Output:</p>
+<pre><code>Integral = 12</code></pre>
+<p>The computational result agrees with the analytical evaluation, illustrating how SymPy can perform the integration and evaluation at the specified limits in a single computational instruction.</p>
+</div>
+<section id="integration-limits-as-symbolic-quantities">
+<h3>Integration Limits as Symbolic Quantities<a class="headerlink" href="#integration-limits-as-symbolic-quantities" title="Link to this heading">#</a></h3>
+<p>The integration limits do not necessarily need to be specified numerical values. We can also express the lower and upper integration limits symbolically, allowing us to determine a general mathematical relationship for an accumulated physical quantity.</p>
+<p>Consider the definite integral</p>
+<div class="math notranslate nohighlight">
+\[
+I(b)=\int_0^b 2x\,dx.
+\]</div>
+<p>The corresponding symbolic calculation is:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">sympy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sp</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">IPython.display</span><span class="w"> </span><span class="kn">import</span> <span class="n">display</span><span class="p">,</span> <span class="n">Math</span>
+
+<span class="n">x</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">symbols</span><span class="p">(</span><span class="s1">&#39;x b&#39;</span><span class="p">)</span>
+
+<span class="n">I</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">integrate</span><span class="p">(</span><span class="mi">2</span><span class="o">*</span><span class="n">x</span><span class="p">,</span> <span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">b</span><span class="p">))</span>
+
+<span class="n">display</span><span class="p">(</span><span class="n">Math</span><span class="p">(</span><span class="s2">&quot;I(b) = &quot;</span> <span class="o">+</span> <span class="n">sp</span><span class="o">.</span><span class="n">latex</span><span class="p">(</span><span class="n">I</span><span class="p">)))</span>
+</pre></div>
+</div>
+<p>The resulting mathematical relationship is</p>
+<div class="math notranslate nohighlight">
+\[
+I(b)=b^2.
+\]</div>
+<p>This concept becomes particularly useful in physics when determining how an accumulated physical quantity depends on a changing upper integration limit, such as the elapsed time or the final position of an object.</p>
+<hr style="height:2px;border-width:0;color:gray;background-color:gray">
+</section>
+</section>
+<section id="d1-9-7-physical-applications-of-integration">
+<h2>D1.9.7 Physical Applications of Integration<a class="headerlink" href="#d1-9-7-physical-applications-of-integration" title="Link to this heading">#</a></h2>
+<p>Integration provides a mathematical approach for determining the accumulated effect of continuously changing physical quantities. For example, a velocity function describes the rate of change of position, while an integral of that velocity function determines the displacement over a specified time interval.</p>
+<p>Since</p>
+<div class="math notranslate nohighlight">
+\[
+v(t)=\frac{dx}{dt},
+\]</div>
+<p>we can write</p>
+<div class="math notranslate nohighlight">
+\[
+dx=v(t)\,dt.
+\]</div>
+<p>Integrating both sides between two corresponding physical states gives</p>
+<div class="math notranslate nohighlight">
+\[
+\int_{x_1}^{x_2}dx
+=
+\int_{t_1}^{t_2}v(t)\,dt.
+\]</div>
+<p>Therefore,</p>
+<div class="math notranslate nohighlight">
+\[
+\Delta x=x_2-x_1
+=
+\int_{t_1}^{t_2}v(t)\,dt.
+\]</div>
+<p>Similarly, since acceleration describes the rate of change of velocity,</p>
+<div class="math notranslate nohighlight">
+\[
+a(t)=\frac{dv}{dt},
+\]</div>
+<p>the change in velocity over a specified time interval is</p>
+<div class="math notranslate nohighlight">
+\[
+\Delta v=v_2-v_1
+=
+\int_{t_1}^{t_2}a(t)\,dt.
+\]</div>
+<p>These relationships illustrate the complementary roles of differentiation and integration when describing physical systems.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Differentiation</p></th>
+<th class="head"><p>Integration</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Position <span class="math notranslate nohighlight">\(\rightarrow\)</span> velocity</p></td>
+<td><p>Velocity <span class="math notranslate nohighlight">\(\rightarrow\)</span> displacement</p></td>
+</tr>
+<tr class="row-odd"><td><p>Velocity <span class="math notranslate nohighlight">\(\rightarrow\)</span> acceleration</p></td>
+<td><p>Acceleration <span class="math notranslate nohighlight">\(\rightarrow\)</span> change in velocity</p></td>
+</tr>
+<tr class="row-even"><td><p>Momentum <span class="math notranslate nohighlight">\(\rightarrow\)</span> net force</p></td>
+<td><p>Net force <span class="math notranslate nohighlight">\(\rightarrow\)</span> impulse</p></td>
+</tr>
+<tr class="row-odd"><td><p>Energy transfer <span class="math notranslate nohighlight">\(\rightarrow\)</span> power</p></td>
+<td><p>Power <span class="math notranslate nohighlight">\(\rightarrow\)</span> transferred energy</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div style="background-color:#e0f2f1; border-left:6px solid #00695c; padding:14px; border-radius:4px;">
+<h3 style="margin-top:0;">Example 6 — Determining Displacement from Velocity</h3>
+<p>Consider an object moving along a single coordinate axis with velocity described by</p>
+<div class="math notranslate nohighlight">
+\[
+v(t)=3t^2+2t+1,
+\]</div>
+<p>where velocity is measured in meters per second and time in seconds.</p>
+<p>Determine the displacement of the object between <span class="math notranslate nohighlight">\(t=1.0\)</span> s and <span class="math notranslate nohighlight">\(t=4.0\)</span> s.</p>
+<p><strong>Step 1 — Establish the Physical Relationship</strong></p>
+<p>The displacement is determined by integrating the velocity over the specified time interval:</p>
+<div class="math notranslate nohighlight">
+\[
+\Delta x=\int_1^4v(t)\,dt.
+\]</div>
+<p>Substituting the velocity function gives</p>
+<div class="math notranslate nohighlight">
+\[
+\Delta x=\int_1^4(3t^2+2t+1)\,dt.
+\]</div>
+<p><strong>Step 2 — Develop the Python Implementation</strong></p>
+<pre style="background-color:#f5f5f5; padding:12px; border-radius:4px;"><code>import sympy as sp
+
+# Define time and velocity
+t = sp.symbols('t')
+v = 3*t**2 + 2*t + 1
+
+# Define integration limits
+t1 = 1
+t2 = 4
+
+# Calculate displacement
+delta_x = sp.integrate(v, (t, t1, t2))
+
+# Display the result
+print(f"Displacement = {delta_x.evalf():.2f} m")</code></pre>
+<p><strong>Step 3 — Verify the Result Analytically</strong></p>
+<p>The analytical calculation gives</p>
+<div class="math notranslate nohighlight">
+\[
+\Delta x
+=
+\left[t^3+t^2+t\right]_1^4.
+\]</div>
+<p>Therefore,</p>
+<div class="math notranslate nohighlight">
+\[
+\Delta x
+=
+(64+16+4)-(1+1+1),
+\]</div>
+<p>which gives</p>
+<div class="math notranslate nohighlight">
+\[
+\boxed{\Delta x=81\;\text{m}}.
+\]</div>
+<p>The velocity function contains information about the instantaneous rate of change of position, while its definite integral determines the accumulated change in position over the specified time interval.</p>
+</div>
+<div style="background-color:#e6f0ff; border-left:6px solid #003366; padding:12px; border-radius:4px; margin-top:16px;">
+<h3 style="margin-top:0;">Integration and Physical Units</h3>
+<p>When differentiating or integrating a physical quantity, its physical units change according to the independent variable involved in the mathematical operation.</p>
+<p>For example, consider the integral of velocity with respect to time:</p>
+<div class="math notranslate nohighlight">
+\[
+\Delta x=\int_{t_1}^{t_2}v(t)\,dt.
+\]</div>
+<p>The velocity has units of meters per second, while the differential time element has units of seconds. Consequently,</p>
+<div class="math notranslate nohighlight">
+\[
+[\Delta x]
+=
+\frac{\text{m}}{\text{s}}\cdot\text{s}
+=
+\text{m}.
+\]</div>
+<p>Similarly, integrating acceleration with respect to time produces a change in velocity:</p>
+<div class="math notranslate nohighlight">
+\[
+[\Delta v]
+=
+\frac{\text{m}}{\text{s}^2}\cdot\text{s}
+=
+\frac{\text{m}}{\text{s}}.
+\]</div>
+<p>Dimensional analysis provides a valuable way to verify whether a differentiation or integration procedure is consistent with the intended physical relationship. Python and SymPy do not automatically perform these physical unit checks when ordinary numerical and symbolic variables are used.</p>
+</div>
+<hr style="height:2px;border-width:0;color:gray;background-color:gray">
+</section>
+<section id="d1-9-8-integration-and-initial-conditions">
+<h2>D1.9.8 Integration and Initial Conditions<a class="headerlink" href="#d1-9-8-integration-and-initial-conditions" title="Link to this heading">#</a></h2>
+<p>Although integrating a rate of change determines the corresponding change in a physical quantity, we cannot generally reconstruct the absolute value of that quantity without additional information.</p>
+<p>For example, knowing the velocity of an object throughout a time interval allows us to determine how far its signed position has changed. However, to determine its actual position, we must also know its initial position.</p>
+<p>If the position at time <span class="math notranslate nohighlight">\(t_0\)</span> is <span class="math notranslate nohighlight">\(x_0\)</span>, then</p>
+<div class="math notranslate nohighlight">
+\[
+x(t)-x_0
+=
+\int_{t_0}^{t}v(\tau)\,d\tau,
+\]</div>
+<p>which gives</p>
+<div class="math notranslate nohighlight">
+\[
+x(t)
+=
+x_0+\int_{t_0}^{t}v(\tau)\,d\tau.
+\]</div>
+<p>Here, <span class="math notranslate nohighlight">\(\tau\)</span> is a temporary integration variable, while <span class="math notranslate nohighlight">\(t\)</span> represents the upper integration limit and therefore remains a variable in the resulting mathematical expression.</p>
+<p>Similarly, if the velocity at time <span class="math notranslate nohighlight">\(t_0\)</span> is <span class="math notranslate nohighlight">\(v_0\)</span>, then</p>
+<div class="math notranslate nohighlight">
+\[
+v(t)
+=
+v_0+\int_{t_0}^{t}a(\tau)\,d\tau.
+\]</div>
+<p>These mathematical relationships demonstrate how initial conditions allow us to reconstruct the complete motion of a physical system from knowledge of its acceleration.</p>
+<div style="background-color:#e0f2f1; border-left:6px solid #00695c; padding:14px; border-radius:4px;">
+<h3 style="margin-top:0;">Example 7 — Reconstructing Motion from Acceleration</h3>
+<p>Consider an object whose acceleration is described by</p>
+<div class="math notranslate nohighlight">
+\[
+a(t)=6t+2.
+\]</div>
+<p>At <span class="math notranslate nohighlight">\(t=0\)</span>, the object has an initial velocity of</p>
+<div class="math notranslate nohighlight">
+\[
+v_0=4.0\;\text{m/s}
+\]</div>
+<p>and an initial position of</p>
+<div class="math notranslate nohighlight">
+\[
+x_0=3.0\;\text{m}.
+\]</div>
+<p>Determine symbolic mathematical expressions for the velocity and position of the object.</p>
+<p><strong>Step 1 — Determine the Velocity</strong></p>
+<p>Integrating the acceleration gives</p>
+<div class="math notranslate nohighlight">
+\[
+v(t)=\int(6t+2)\,dt,
+\]</div>
+<p>which produces</p>
+<div class="math notranslate nohighlight">
+\[
+v(t)=3t^2+2t+C_1.
+\]</div>
+<p>Using the initial condition <span class="math notranslate nohighlight">\(v(0)=4\)</span> gives</p>
+<div class="math notranslate nohighlight">
+\[
+C_1=4.
+\]</div>
+<p>Therefore,</p>
+<div class="math notranslate nohighlight">
+\[
+v(t)=3t^2+2t+4.
+\]</div>
+<p><strong>Step 2 — Determine the Position</strong></p>
+<p>Integrating the velocity gives</p>
+<div class="math notranslate nohighlight">
+\[
+x(t)=\int(3t^2+2t+4)\,dt,
+\]</div>
+<p>which produces</p>
+<div class="math notranslate nohighlight">
+\[
+x(t)=t^3+t^2+4t+C_2.
+\]</div>
+<p>Using the initial condition <span class="math notranslate nohighlight">\(x(0)=3\)</span> gives</p>
+<div class="math notranslate nohighlight">
+\[
+C_2=3.
+\]</div>
+<p>The resulting position function is</p>
+<div class="math notranslate nohighlight">
+\[
+x(t)=t^3+t^2+4t+3.
+\]</div>
+<p><strong>Step 3 — Implement the Symbolic Calculations</strong></p>
+<p>Using definite integration with symbolic upper limits allows us to incorporate the initial conditions directly.</p>
+<pre style="background-color:#f5f5f5; padding:12px; border-radius:4px;"><code>import sympy as sp
+
+from IPython.display import display, Math
+
+# Define symbolic variables
+t, tau = sp.symbols('t tau')
+
+# Define initial conditions
+v0 = 4
+x0 = 3
+
+# Define acceleration
+a = 6*t + 2
+
+# Integrate acceleration to obtain velocity
+v = v0 + sp.integrate(a.subs(t, tau), (tau, 0, t))
+
+# Integrate velocity to obtain position
+x = x0 + sp.integrate(v.subs(t, tau), (tau, 0, t))
+
+# Display mathematical relationships
+display(Math("a(t) = " + sp.latex(a)))
+display(Math("v(t) = " + sp.latex(v)))
+display(Math("x(t) = " + sp.latex(x)))</code></pre>
+<p>The computational results are</p>
+<div class="math notranslate nohighlight">
+\[
+a(t)=6t+2,
+\]</div>
+<div class="math notranslate nohighlight">
+\[
+v(t)=3t^2+2t+4,
+\]</div>
+<p>and</p>
+<div class="math notranslate nohighlight">
+\[
+x(t)=t^3+t^2+4t+3.
+\]</div>
+<p><strong>Step 4 — Verify the Results</strong></p>
+<p>We can verify that the position and velocity functions satisfy the original mathematical relationships and initial conditions.</p>
+<pre><code>print("Initial position:", x.subs(t, 0))
+print("Initial velocity:", v.subs(t, 0))
+
+print("Position derivative:", sp.diff(x, t))
+print("Velocity derivative:", sp.diff(v, t))</code></pre>
+<p>Output:</p>
+<pre><code>Initial position: 3
+Initial velocity: 4
+Position derivative: 3*t**2 + 2*t + 4
+Velocity derivative: 6*t + 2</code></pre>
+<p>This is an example of reconstructing the mathematical description of a physical system from knowledge of its rate of change and initial conditions. Similar reasoning will become central to our investigation of dynamics and numerical modeling.</p>
+</div>
+<div style="background-color:#e8f5e9; border-left:5px solid #006633; padding:12px; border-radius:4px; margin-top:16px;">
+<h3 style="margin-top:0;">Box Activity 2 — Reconstructing One-Dimensional Motion</h3>
+<p>An object moving along a coordinate axis experiences an acceleration described by</p>
+<div class="math notranslate nohighlight">
+\[
+a(t)=4t-2.
+\]</div>
+<p>At <span class="math notranslate nohighlight">\(t=0\)</span>, the object has an initial velocity of</p>
+<div class="math notranslate nohighlight">
+\[
+v_0=3.0\;\text{m/s}
+\]</div>
+<p>and an initial position of</p>
+<div class="math notranslate nohighlight">
+\[
+x_0=5.0\;\text{m}.
+\]</div>
+<p><strong>Step 1 — Develop the Computational Strategy</strong></p>
+<p>Write pseudocode describing how the acceleration can be integrated to determine the velocity and how the velocity can subsequently be integrated to determine the position.</p>
+<p><strong>Step 2 — Determine the Symbolic Relationships</strong></p>
+<p>Use SymPy, together with the specified initial conditions, to determine the velocity and position functions.</p>
+<p><strong>Step 3 — Evaluate the Motion</strong></p>
+<p>Determine the position and velocity of the object at <span class="math notranslate nohighlight">\(t=3.0\)</span> s.</p>
+<p><strong>Step 4 — Verify the Mathematical Model</strong></p>
+<p>Differentiate your resulting position function twice to verify that it reproduces the original acceleration function. Also verify that the position and velocity functions satisfy the specified initial conditions.</p>
+<details>
+<summary style="background-color:#006633; color:white; padding:8px; border-radius:4px; cursor:pointer;">
+Solution — Reconstructing One-Dimensional Motion
+</summary>
+<div style="background-color:#e8f5e9; padding:12px; border-radius:4px; margin-top:6px;">
+<p><strong>Python Implementation</strong></p>
+<pre style="background-color:#f5f5f5; padding:12px; border-radius:4px;"><code>import sympy as sp
+
+from IPython.display import display, Math
+
+# Define symbolic variables
+t, tau = sp.symbols('t tau')
+
+# Define initial conditions
+x0 = 5
+v0 = 3
+
+# Define acceleration
+a = 4*t - 2
+
+# Integrate acceleration to obtain velocity
+v = v0 + sp.integrate(a.subs(t, tau), (tau, 0, t))
+
+# Integrate velocity to obtain position
+x = x0 + sp.integrate(v.subs(t, tau), (tau, 0, t))
+
+# Display symbolic results
+display(Math("v(t) = " + sp.latex(v)))
+display(Math("x(t) = " + sp.latex(x)))
+
+# Evaluate numerical results
+t_value = 3
+
+print(f"Position = {x.subs(t, t_value).evalf():.2f} m")
+print(f"Velocity = {v.subs(t, t_value).evalf():.2f} m/s")
+
+# Verify initial conditions
+print("Initial position:", x.subs(t, 0))
+print("Initial velocity:", v.subs(t, 0))
+
+# Verify the acceleration
+print("Acceleration:", sp.diff(x, t, 2))</code></pre>
+<p><strong>Symbolic Results</strong></p>
+<p>Integrating the acceleration gives the velocity function</p>
+<div class="math notranslate nohighlight">
+\[
+v(t)=2t^2-2t+3.
+\]</div>
+<p>Integrating the velocity and incorporating the initial position gives</p>
+<div class="math notranslate nohighlight">
+\[
+x(t)=\frac{2}{3}t^3-t^2+3t+5.
+\]</div>
+<p><strong>Numerical Results</strong></p>
+<p>At <span class="math notranslate nohighlight">\(t=3.0\)</span> s, the velocity is</p>
+<div class="math notranslate nohighlight">
+\[
+v(3)=2(3)^2-2(3)+3=15\;\text{m/s}.
+\]</div>
+<p>The position is</p>
+<div class="math notranslate nohighlight">
+\[
+x(3)=\frac{2}{3}(3)^3-(3)^2+3(3)+5,
+\]</div>
+<p>which gives</p>
+<div class="math notranslate nohighlight">
+\[
+x(3)=23\;\text{m}.
+\]</div>
+<p><strong>Verification</strong></p>
+<p>Differentiating the position gives</p>
+<div class="math notranslate nohighlight">
+\[
+\frac{dx}{dt}=2t^2-2t+3,
+\]</div>
+<p>and differentiating a second time gives</p>
+<div class="math notranslate nohighlight">
+\[
+\frac{d^2x}{dt^2}=4t-2.
+\]</div>
+<p>The original acceleration function is recovered, and both the initial position and initial velocity are correctly reproduced. These checks provide independent verification of the computational implementation.</p>
+</div>
+</details>
+</div>
+<hr style="height:2px;border-width:0;color:gray;background-color:gray">
+</section>
+<section id="d1-9-9-symbolic-versus-numerical-calculus">
+<h2>D1.9.9 Symbolic Versus Numerical Calculus<a class="headerlink" href="#d1-9-9-symbolic-versus-numerical-calculus" title="Link to this heading">#</a></h2>
+<p>Throughout this section, we have performed differentiation and integration symbolically. When an explicit mathematical expression is available, symbolic computation can often determine an exact mathematical relationship without relying on numerical approximations.</p>
+<p>However, realistic physical investigations do not always provide convenient mathematical expressions. For example, we may have:</p>
+<ul class="simple">
+<li><p>Experimental measurements recorded at discrete times.</p></li>
+<li><p>Position measurements obtained using video analysis.</p></li>
+<li><p>Temperature measurements collected during a thermal investigation.</p></li>
+<li><p>Forces or interactions described by complicated mathematical relationships.</p></li>
+<li><p>Differential equations that cannot easily be solved analytically.</p></li>
+</ul>
+<p>In these situations, symbolic methods may be insufficient or impractical, and we must instead develop numerical computational methods.</p>
+<section id="numerical-differentiation">
+<h3>Numerical Differentiation<a class="headerlink" href="#numerical-differentiation" title="Link to this heading">#</a></h3>
+<p>Suppose we have measured the position of an object at two nearby times rather than knowing a complete analytical expression for its position.</p>
+<p>An approximate velocity can be determined using</p>
+<div class="math notranslate nohighlight">
+\[
+v\approx\frac{\Delta x}{\Delta t}.
+\]</div>
+<p>By applying this approach systematically to a collection of measurements, we can estimate how the velocity evolves with time even when no explicit analytical position function is available.</p>
+</section>
+<section id="numerical-integration">
+<h3>Numerical Integration<a class="headerlink" href="#numerical-integration" title="Link to this heading">#</a></h3>
+<p>Similarly, suppose we have measured the velocity of an object at discrete time intervals. We may estimate the displacement by dividing the time interval into smaller segments and approximating the accumulated displacement:</p>
+<div class="math notranslate nohighlight">
+\[
+\Delta x\approx\sum_i v_i\Delta t_i.
+\]</div>
+<p>This approach approximates a continuous mathematical integral using a finite collection of numerical values. The accuracy of the approximation depends on the numerical integration method, the behavior of the mathematical function, and the sizes of the time intervals.</p>
+<div style="background-color:#e6f0ff; border-left:6px solid #003366; padding:12px; border-radius:4px;">
+<h3 style="margin-top:0;">Two Complementary Approaches to Computational Calculus</h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Symbolic Calculus</p></th>
+<th class="head"><p>Numerical Calculus</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Manipulates mathematical expressions.</p></td>
+<td><p>Operates on numerical values.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Can produce exact mathematical relationships.</p></td>
+<td><p>Produces numerical approximations.</p></td>
+</tr>
+<tr class="row-even"><td><p>Requires a suitable symbolic mathematical representation.</p></td>
+<td><p>Can operate directly on experimental measurements.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Preserves general relationships between variables.</p></td>
+<td><p>Can investigate systems for which analytical solutions are unavailable.</p></td>
+</tr>
+<tr class="row-even"><td><p>Primarily associated with SymPy in this course.</p></td>
+<td><p>Primarily associated with NumPy and SciPy in this course.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Neither approach is universally better than the other. The appropriate approach depends on the physical system, available information, and objectives of the investigation.</p>
+<p>We will return to numerical differentiation and integration when we encounter physical problems that motivate their use, rather than introducing the numerical algorithms without a physical context.</p>
+</div>
+<hr style="height:2px;border-width:0;color:gray;background-color:gray">
+</section>
+</section>
+<section id="d1-9-10-using-the-ai-architect-for-computational-calculus">
+<h2>D1.9.10 Using the AI Architect for Computational Calculus<a class="headerlink" href="#d1-9-10-using-the-ai-architect-for-computational-calculus" title="Link to this heading">#</a></h2>
+<p>As mathematical expressions become more complicated, the AI Architect can assist with implementing symbolic differentiation, integration, and the evaluation of mathematical expressions.</p>
+<p>Instead of simply asking an AI assistant to differentiate or integrate a function, you should identify the mathematical relationship, independent variable, desired result, and any relevant physical conditions. This provides the computational assistant with a well-defined task and helps avoid inappropriate mathematical assumptions.</p>
+<p>For example, consider the following request:</p>
+<blockquote>
+<div><p>Generate a SymPy script that defines time as a symbolic variable and represents the acceleration of an object as <span class="math notranslate nohighlight">\(a(t)=4t-2\)</span>. Integrate the acceleration to obtain the velocity, using an initial velocity of 3.0 m/s at <span class="math notranslate nohighlight">\(t=0\)</span>. Integrate the resulting velocity to obtain the position, using an initial position of 5.0 m. Display all three mathematical functions using rendered LaTeX and verify the results through differentiation.</p>
+</div></blockquote>
+<p>This request communicates both the mathematical model and the computational strategy. The AI Architect can focus on implementing the instructions, while you remain responsible for understanding the physical relationships and interpreting the results.</p>
+<p>When evaluating AI-generated computational calculus scripts, consider the following questions:</p>
+<ul class="simple">
+<li><p>Is the correct mathematical expression being differentiated or integrated?</p></li>
+<li><p>Is the correct independent variable specified?</p></li>
+<li><p>Is the order of differentiation appropriate?</p></li>
+<li><p>Have the integration constants or initial conditions been included?</p></li>
+<li><p>Are the integration limits consistent with the physical problem?</p></li>
+<li><p>Are the resulting physical units appropriate?</p></li>
+<li><p>Can the mathematical results be verified independently?</p></li>
+</ul>
+<p>Developing these habits will be particularly important when we progress from simple symbolic calculations to numerical models of more complex physical systems.</p>
+<hr style="height:2px;border-width:0;color:gray;background-color:gray">
+</section>
+<section id="d1-9-11-summary">
+<h2>D1.9.11 Summary<a class="headerlink" href="#d1-9-11-summary" title="Link to this heading">#</a></h2>
+<p>In this section, we introduced computational calculus as an extension of the symbolic mathematical techniques developed in D1.8. By using SymPy, we can perform mathematical differentiation and integration while preserving the relationships between physical quantities.</p>
+<p>The primary computational techniques introduced include:</p>
+<ul class="simple">
+<li><p>Performing symbolic differentiation using <code class="docutils literal notranslate"><span class="pre">sp.diff()</span></code>.</p></li>
+<li><p>Calculating higher-order derivatives.</p></li>
+<li><p>Evaluating derivatives at specified numerical values.</p></li>
+<li><p>Performing indefinite integration using <code class="docutils literal notranslate"><span class="pre">sp.integrate()</span></code>.</p></li>
+<li><p>Including and interpreting integration constants.</p></li>
+<li><p>Evaluating definite integrals with numerical and symbolic limits.</p></li>
+<li><p>Reconstructing mathematical relationships from rates of change and initial conditions.</p></li>
+<li><p>Verifying integration through differentiation.</p></li>
+<li><p>Using dimensional analysis to check physical relationships.</p></li>
+<li><p>Distinguishing between symbolic and numerical calculus.</p></li>
+<li><p>Using the AI Architect to assist with computational implementation.</p></li>
+</ul>
+<p>These mathematical and computational techniques will become fundamental tools when investigating motion, forces, momentum, energy, oscillations, waves, and thermal processes throughout the course.</p>
+<p>In the next section, we will investigate NumPy arrays, allowing us to evaluate mathematical relationships over entire collections of numerical values. This will provide the foundation for scientific plotting, numerical modeling, and the visualization of continuously evolving physical systems.</p>
+<hr style="height:2px;border-width:0;color:gray;background-color:gray"></section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "Phys-Prof-Nielsen/modulearn",
+            ref: "main",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./Module-D1"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="symbolic-math.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">D1.8 Symbolic Mathematics with SymPy and Mathematical Output</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="numpy-arrays.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">D1.10 Working with NumPy Arrays</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d1-9-1-motivation">D1.9.1 Motivation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d1-9-2-symbolic-differentiation">D1.9.2 Symbolic Differentiation</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#differentiating-common-mathematical-functions">Differentiating Common Mathematical Functions</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d1-9-3-higher-order-derivatives">D1.9.3 Higher-Order Derivatives</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#successive-differentiation">Successive Differentiation</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#specifying-the-order-of-differentiation">Specifying the Order of Differentiation</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d1-9-4-evaluating-derivatives-at-specific-values">D1.9.4 Evaluating Derivatives at Specific Values</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d1-9-5-symbolic-integration">D1.9.5 Symbolic Integration</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#common-indefinite-integrals">Common Indefinite Integrals</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d1-9-6-definite-integrals">D1.9.6 Definite Integrals</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#integration-limits-as-symbolic-quantities">Integration Limits as Symbolic Quantities</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d1-9-7-physical-applications-of-integration">D1.9.7 Physical Applications of Integration</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d1-9-8-integration-and-initial-conditions">D1.9.8 Integration and Initial Conditions</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d1-9-9-symbolic-versus-numerical-calculus">D1.9.9 Symbolic Versus Numerical Calculus</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#numerical-differentiation">Numerical Differentiation</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#numerical-integration">Numerical Integration</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d1-9-10-using-the-ai-architect-for-computational-calculus">D1.9.10 Using the AI Architect for Computational Calculus</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d1-9-11-summary">D1.9.11 Summary</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Kim Nielsen
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2023.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

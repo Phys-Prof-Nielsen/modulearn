@@ -1,0 +1,1981 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>D1.11 Introduction to Scientific Plotting &#8212; A Competency Approach to Introductory Physics</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+  
+  <link href="../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.8ecb98da25f57f5357bf6f572d296f466b2cfe2517ffebfabe82451661e28f02.css?v=6644e6bb" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Vibur" />
+    <link rel="stylesheet" type="text/css" href="../_static/jupyterlite_sphinx.css?v=f676e775" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../_static/save_cell.css?v=43dd4451" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script src="../_static/jupyterlite_sphinx.js?v=96e329c5"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=4a39c7ea"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'Module-D1/plot';</script>
+    <script src="../_static/save_cell.js?v=d135a7b8"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../intro.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/logo-D.png" class="logo__image only-light" alt="A Competency Approach to Introductory Physics - Home"/>
+    <script>document.write(`<img src="../_static/logo-D.png" class="logo__image only-dark" alt="A Competency Approach to Introductory Physics - Home"/>`);</script>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../intro.html">
+                    A Competency Approach to University Physics I: A Compendium to the D Exam
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Course Home</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference external" href="https://phys-prof-nielsen.github.io/modulearn/spheres/physics/university-physics-I/university-physics-I.html">University Physics I Main Page</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module D1 - Introduction to Python for Physics</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="LOC-D1.html">D1.0 Learning Outcomes – Introduction to Python for Physics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="intro-python.html">D1.1 Introduction to Python in Physics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="why-python.html">D1.2 Why We Use Python in Physics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="colab.html">D1.3 Getting Started with Google Colab</a></li>
+<li class="toctree-l1"><a class="reference internal" href="options.html">D1.4 Alternative Computational and Scientific Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pseudo-code.html">D1.5 Pseudocode: Planning Before Coding</a></li>
+<li class="toctree-l1"><a class="reference internal" href="python-calculator.html">D1.6 Using Python as a Scientific Calculator</a></li>
+<li class="toctree-l1"><a class="reference internal" href="importing.html">D1.7 Importing Libraries and Functions in Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="symbolic-math.html">D1.8 Symbolic Mathematics with SymPy and Mathematical Output</a></li>
+<li class="toctree-l1"><a class="reference internal" href="calculus.html">D1.9 Computational Calculus with Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="numpy-arrays.html">D1.10 Working with NumPy Arrays</a></li>
+<li class="toctree-l1"><a class="reference internal" href="problemsD1.html">D1.12 Problems</a></li>
+<li class="toctree-l1"><a class="reference internal" href="quiz-D1.html">D1.13 Interactive Self-Assessment Quiz</a></li>
+<li class="toctree-l1"><a class="reference internal" href="loc-assessment-D1.html">D1.14 Assessment – Introduction to Python for Physics</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module D2 - Foundation of Scientific Quantification</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../Module-D2/LOC-D2.html">D2.0 Learning Outcomes - Foundations of Scientific Quantification</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D2/Scientific_Method.html">D2.1 The Scientific Method</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D2/Unit_Conversion.html">D2.2 Units and Conversion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D2/Scientific_Notation.html">D2.3 Scientific Notation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D2/orders-magnitude-calculations.html">D2.4 Orders of Magnitude Calculations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D2/Significant_Figures.html">D2.5 Significant Figures</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D2/statistics.html">D2.6 Basic Statistics for Scientific Measurements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D2/basic-plots.html">D2.7 Basic Scientific Graphing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D2/problemsD2.html">D2.8 Problems</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D2/quiz-D2.html">D2.9 Interactive Self-Assessment Quiz</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D2/loc-assessment-D2.html">D2.10 Assessment - Foundation of Scientific Quantification</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module D3 - Impulse-Momentum Framework</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../Module-D3/LOC-D3.html">D3.0 Learning Outcomes - Impulse-Momentum Framework</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D3/point-particle.html">D3.1 Point Particle</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D3/momentum.html">D3.2 Linear Momentum</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D3/impulse.html">D3.3 Impulse — Momentum Change as the Fundamental Quantity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D3/impulse-momentum.html">D3.4 Impulse from Force Acting Through Time</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D3/conservation-momentum.html">D3.5 Conservation of Momentum</a></li>
+
+
+
+
+
+
+
+<li class="toctree-l1"><a class="reference internal" href="../Module-D3/problemsD3.html">D3.6 Problems</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D3/quiz-D3.html">D3.7 Interactive Self-Assessment Quiz</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D3/loc-assessment-D3.html">D3.8 Assessment - Impulse-Momentum</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module D4 - Work-Energy Framework</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../Module-D4/LOC-D4.html">D4.0 Learning Outcomes — Work–Energy Framework</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D4/kinetic-energy.html">D4.1 Kinetic Energy</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D4/work.html">D4.2 Work</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D4/work-energy.html">D4.3 Work–Energy: Force Acting Through Displacement</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D4/work-energy-graph.html">D4.4 Force–Displacement Graphs and Work</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D4/conservation-kinetic-energy.html">D4.5 Conservation of Kinetic Energy (Two-Particle Systems)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D4/grav-potential-energy.html">D4.6 Gravitational Potential Energy</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D4/mechanical-energy.html">D4.7 Mechanical Energy and the Work–Energy Theorem</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D4/power.html">D4.8 Power: Rate of Energy Transfer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D4/problemsD4.html">D4.9 Problems</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D4/quiz-D4.html">D4.10 Interactive Self-Assessment Quiz</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D4/loc-assessment-D4.html">D4.11 Assessment - Work-Energy</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module D5 - Kinematics and Emergence of Newtons Second Law</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../Module-D5/LOC-D5.html">D5.0 Learning Outcomes — Kinematics and the Emergence of Newton’s Second Law</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D5/basics-kinematics.html">D5.1 Kinematics in One Dimension</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D5/derived-equations.html">D5.2 Derived Kinematic Equations (Constant Acceleration)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D5/newtons-second-law.html">D5.3 Newton’s Second Law as a Special Case of the Impulse–Momentum Theorem</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D5/problemsD5.html">D5.4 Problems</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D5/quiz-D5.html">D5.5 Interactive Self-Assessment Quiz</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D5/loc-assessment-D5.html">D5.6 Assessment - Kinematics and Newton’s 2nd Law</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module D6 - Basic Oscillations and Waves</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../Module-D6/LOC-D6.html"><strong>D6.0 Learning Outcomes — Oscillations and Traveling Waves</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D6/basic-oscillations.html">D6.1 Basic Oscillations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D6/basic-waves.html">D6.2 Basic Waves</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D6/problemsD6.html">D6.3 Problems</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D6/quiz-D6.html">D6.4 Interactive Self-Assessment Quiz</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D6/loc-assessment-D6.html">D6.5 Assessment - Oscillations and Traveling Waves</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module D7 - Foundations of Thermodynamics</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../Module-D7/LOC-D7.html">D7.0 Learning Outcomes — Foundations of Thermodynamics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D7/temperature.html">D7.1 Temperature</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D7/thermal-expansion.html">D7.2 Thermal Expansion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D7/heat.html">D7.3 Heat</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D7/heat-transfer.html">D7.4 Methods of Heat Transfer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D7/first-law-thermo.html">D7.5 The First Law of Thermodynamics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D7/problemsD7.html">D7.6 Problems</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D7/quiz-D7.html">D7.7 Interactive Self-Assessment Quiz</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D7/loc-assessment-D7.html">D7.8 Assessment - Foundations of Thermodynamics</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module D8 - Advanced Topics (Optional)</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../Module-D8/taylor-series.html">D8.1 Advanced Topic A — Taylor Expansions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D8/complex.html">D8.2 Advanced Topic A — Complex Numbers as a Physics Tool</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-launch-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Launch interactive content">
+    <i class="fas fa-rocket"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://colab.research.google.com/github/Phys-Prof-Nielsen/modulearn/blob/main/books/university-physics-I-D/Module-D1/plot.ipynb" target="_blank"
+   class="btn btn-sm dropdown-item"
+   title="Launch on Colab"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  
+    <img alt="Colab logo" src="../_static/images/logo_colab.png">
+  </span>
+<span class="btn__text-container">Colab</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="initThebeSBT()"
+  class="btn btn-sm btn-launch-thebe dropdown-item"
+  title="Launch Thebe"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-play"></i>
+  </span>
+<span class="btn__text-container">Live Code</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/Module-D1/plot.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>D1.11 Introduction to Scientific Plotting</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d1-11-1-motivation">D1.11.1 Motivation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d1-11-2-getting-started-with-matplotlib">D1.11.2 Getting Started with Matplotlib</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#our-first-scientific-plot">Our First Scientific Plot</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d1-11-3-components-of-a-scientific-graph">D1.11.3 Components of a Scientific Graph</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#adding-axis-labels-a-title-and-a-grid">Adding Axis Labels, a Title, and a Grid</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#independent-and-dependent-variables">Independent and Dependent Variables</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d1-11-4-customizing-curves-and-graphical-appearance">D1.11.4 Customizing Curves and Graphical Appearance</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#colors">Colors</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#line-styles">Line Styles</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#data-markers">Data Markers</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#transparency">Transparency</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d1-11-5-plotting-multiple-mathematical-relationships">D1.11.5 Plotting Multiple Mathematical Relationships</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d1-11-6-controlling-axis-ranges-and-plot-resolution">D1.11.6 Controlling Axis Ranges and Plot Resolution</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#controlling-the-displayed-axis-ranges">Controlling the Displayed Axis Ranges</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#controlling-the-number-of-sampled-values">Controlling the Number of Sampled Values</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d1-11-7-scatter-plots-of-experimental-measurements">D1.11.7 Scatter Plots of Experimental Measurements</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#comparing-function-plots-and-scatter-plots">Comparing Function Plots and Scatter Plots</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d1-11-8-comparing-mathematical-models-with-experimental-data">D1.11.8 Comparing Mathematical Models with Experimental Data</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d1-11-9-creating-multiple-graphs-using-subplots">D1.11.9 Creating Multiple Graphs Using Subplots</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#comparing-pyplot-and-object-oriented-plotting">Comparing pyplot and Object-Oriented Plotting</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d1-11-10-saving-scientific-figures">D1.11.10 Saving Scientific Figures</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#saving-a-graph-in-google-colab">Saving a Graph in Google Colab</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d1-11-11-computational-exploration-from-calculus-to-scientific-visualization">D1.11.11 Computational Exploration — From Calculus to Scientific Visualization</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d1-11-12-using-the-ai-architect-for-scientific-visualization">D1.11.12 Using the AI Architect for Scientific Visualization</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d1-11-13-summary">D1.11.13 Summary</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="d1-11-introduction-to-scientific-plotting">
+<h1>D1.11 Introduction to Scientific Plotting<a class="headerlink" href="#d1-11-introduction-to-scientific-plotting" title="Link to this heading">#</a></h1>
+<hr style="height:2px;border-width:0;color:gray;background-color:gray">
+<section id="d1-11-1-motivation">
+<h2>D1.11.1 Motivation<a class="headerlink" href="#d1-11-1-motivation" title="Link to this heading">#</a></h2>
+<p>Graphs are among the most important tools used in physics because they allow us to identify mathematical relationships, recognize patterns, investigate changes in physical quantities, and compare theoretical predictions with experimental observations.</p>
+<p>Although a numerical calculation may provide the correct value of a physical quantity, a graphical representation often provides considerably more insight into the behavior of the physical system. For example, a table containing hundreds of position measurements may be difficult to interpret directly, whereas a graph of position as a function of time can immediately reveal important characteristics of the motion.</p>
+<p>Scientific plotting allows us to:</p>
+<ul class="simple">
+<li><p>Visualize mathematical functions and physical relationships.</p></li>
+<li><p>Identify trends and patterns in experimental measurements.</p></li>
+<li><p>Investigate how physical systems respond to changes in parameters.</p></li>
+<li><p>Compare different mathematical models.</p></li>
+<li><p>Identify unexpected behavior or possible computational errors.</p></li>
+<li><p>Communicate scientific results clearly and effectively.</p></li>
+</ul>
+<p>Throughout the previous sections, we developed computational tools for symbolic mathematics, differentiation, integration, and numerical array calculations. We will now combine these computational tools with scientific visualization using the <strong>Matplotlib</strong> library.</p>
+<hr style="height:2px;border-width:0;color:gray;background-color:gray">
+</section>
+<section id="d1-11-2-getting-started-with-matplotlib">
+<h2>D1.11.2 Getting Started with Matplotlib<a class="headerlink" href="#d1-11-2-getting-started-with-matplotlib" title="Link to this heading">#</a></h2>
+<p>Matplotlib is a widely used Python library for creating scientific graphs and visualizations. It provides tools for displaying mathematical functions, experimental measurements, statistical distributions, and other graphical representations of scientific information.</p>
+<p>Throughout this course, we will primarily use the <code class="docutils literal notranslate"><span class="pre">pyplot</span></code> interface of Matplotlib, which is conventionally imported using the alias <code class="docutils literal notranslate"><span class="pre">plt</span></code>.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+</pre></div>
+</div>
+<p>NumPy and Matplotlib complement one another particularly well. NumPy allows us to generate and manipulate numerical arrays, while Matplotlib allows us to display relationships between the numerical values contained in those arrays.</p>
+<p>The general structure of a simple plotting instruction is:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+<p>Here, the array <code class="docutils literal notranslate"><span class="pre">x</span></code> contains the values associated with the horizontal axis, while the array <code class="docutils literal notranslate"><span class="pre">y</span></code> contains the corresponding values associated with the vertical axis.</p>
+<section id="our-first-scientific-plot">
+<h3>Our First Scientific Plot<a class="headerlink" href="#our-first-scientific-plot" title="Link to this heading">#</a></h3>
+<p>Consider the mathematical relationship</p>
+<div class="math notranslate nohighlight">
+\[
+y=2x+1.
+\]</div>
+<p>To visualize this relationship, we first generate a collection of numerical values for the independent variable <span class="math notranslate nohighlight">\(x\)</span>. We then evaluate the mathematical function at each of these values and use Matplotlib to display the resulting relationship.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+
+<span class="c1"># Generate independent variable values</span>
+<span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">100</span><span class="p">)</span>
+
+<span class="c1"># Evaluate mathematical function</span>
+<span class="n">y</span> <span class="o">=</span> <span class="mi">2</span><span class="o">*</span><span class="n">x</span> <span class="o">+</span> <span class="mi">1</span>
+
+<span class="c1"># Generate scientific plot</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>
+
+<span class="c1"># Display the plot</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+<p>The resulting graph represents the relationship between <span class="math notranslate nohighlight">\(x\)</span> and <span class="math notranslate nohighlight">\(y\)</span> over the specified interval. Although the mathematical function is continuous, the computer evaluates it at a finite collection of numerical values and connects the resulting points using line segments.</p>
+<div style="background-color:#e6f0ff; border-left:6px solid #003366; padding:12px; border-radius:4px;">
+<h3 style="margin-top:0;">From Mathematics to Visualization</h3>
+<p>Most scientific function plots follow the same general computational procedure:</p>
+<ol class="arabic simple">
+<li><p>Define the mathematical relationship.</p></li>
+<li><p>Identify the independent variable.</p></li>
+<li><p>Determine the interval over which the relationship should be investigated.</p></li>
+<li><p>Generate an array of independent variable values.</p></li>
+<li><p>Evaluate the mathematical function over the array.</p></li>
+<li><p>Plot the corresponding numerical values.</p></li>
+<li><p>Interpret the resulting graphical representation.</p></li>
+</ol>
+<p>This simple procedure will become a fundamental component of our computational approach throughout the course.</p>
+</div>
+<hr style="height:2px;border-width:0;color:gray;background-color:gray">
+</section>
+</section>
+<section id="d1-11-3-components-of-a-scientific-graph">
+<h2>D1.11.3 Components of a Scientific Graph<a class="headerlink" href="#d1-11-3-components-of-a-scientific-graph" title="Link to this heading">#</a></h2>
+<p>Creating a graphical representation is relatively straightforward using Matplotlib. However, producing a scientifically meaningful graph requires us to communicate what the graphical representation describes and how its numerical values should be interpreted.</p>
+<p>A well-constructed scientific graph will typically include:</p>
+<ul class="simple">
+<li><p>Clearly labeled horizontal and vertical axes.</p></li>
+<li><p>Appropriate physical units.</p></li>
+<li><p>A descriptive title or figure caption when needed.</p></li>
+<li><p>Appropriate axis ranges.</p></li>
+<li><p>Distinguishable curves or data markers.</p></li>
+<li><p>A legend when displaying multiple relationships or datasets.</p></li>
+<li><p>Readable numerical scales and graphical elements.</p></li>
+</ul>
+<section id="adding-axis-labels-a-title-and-a-grid">
+<h3>Adding Axis Labels, a Title, and a Grid<a class="headerlink" href="#adding-axis-labels-a-title-and-a-grid" title="Link to this heading">#</a></h3>
+<p>Matplotlib provides several functions for customizing the presentation of a scientific graph.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Python Instruction</p></th>
+<th class="head"><p>Purpose</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">plt.xlabel(&quot;...&quot;)</span></code></p></td>
+<td><p>Labels the horizontal axis.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">plt.ylabel(&quot;...&quot;)</span></code></p></td>
+<td><p>Labels the vertical axis.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">plt.title(&quot;...&quot;)</span></code></p></td>
+<td><p>Adds a title to the graph.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">plt.grid(True)</span></code></p></td>
+<td><p>Displays gridlines.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">plt.legend()</span></code></p></td>
+<td><p>Displays labels associated with plotted curves or datasets.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">plt.figure(figsize=(8,</span> <span class="pre">5))</span></code></p></td>
+<td><p>Defines the figure size in inches.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">plt.xlim(xmin,</span> <span class="pre">xmax)</span></code></p></td>
+<td><p>Specifies the horizontal axis range.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">plt.ylim(ymin,</span> <span class="pre">ymax)</span></code></p></td>
+<td><p>Specifies the vertical axis range.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">plt.tight_layout()</span></code></p></td>
+<td><p>Adjusts spacing to reduce clipping of graphical elements.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div style="background-color:#e0f2f1; border-left:6px solid #00695c; padding:14px; border-radius:4px;">
+<h3 style="margin-top:0;">Example 1 — Constructing a Scientific Position-Time Graph</h3>
+<p>Consider an object moving with constant velocity along a coordinate axis. Its position is described by</p>
+<div class="math notranslate nohighlight">
+\[
+x(t)=x_0+vt.
+\]</div>
+<p>Suppose the object’s initial position is</p>
+<div class="math notranslate nohighlight">
+\[
+x_0=2.0\;\text{m},
+\]</div>
+<p>and its velocity is</p>
+<div class="math notranslate nohighlight">
+\[
+v=3.0\;\text{m/s}.
+\]</div>
+<p>Our objective is to visualize the position of the object during the first five seconds of its motion.</p>
+<p><strong>Step 1 — Define the Physical Quantities</strong></p>
+<pre><code>import numpy as np
+import matplotlib.pyplot as plt
+
+x0 = 2.0       # Initial position in m
+v = 3.0        # Velocity in m/s</code></pre>
+<p><strong>Step 2 — Generate the Numerical Arrays</strong></p>
+<pre><code>t = np.linspace(0, 5, 100)
+
+x = x0 + v*t</code></pre>
+<p><strong>Step 3 — Construct the Scientific Graph</strong></p>
+<pre style="background-color:#f5f5f5; padding:12px; border-radius:4px;"><code>plt.figure(figsize=(8, 5))
+
+plt.plot(t, x, color="blue", linewidth=2)
+
+plt.xlabel("Time (s)")
+plt.ylabel("Position (m)")
+plt.title("Position of an Object Moving with Constant Velocity")
+
+plt.grid(True, alpha=0.3)
+plt.tight_layout()
+
+plt.show()</code></pre>
+<p><strong>Step 4 — Interpret the Graphical Relationship</strong></p>
+<p>The resulting graph is a straight line because the position is a linear function of time.</p>
+<p>Its vertical intercept represents the initial position,</p>
+<div class="math notranslate nohighlight">
+\[
+x(0)=2.0\;\text{m},
+\]</div>
+<p>while its slope represents the constant velocity,</p>
+<div class="math notranslate nohighlight">
+\[
+\frac{dx}{dt}=3.0\;\text{m/s}.
+\]</div>
+<p>This example illustrates how a graphical representation provides information about both the physical quantity being displayed and the mathematical relationships governing its behavior.</p>
+</div>
+</section>
+<section id="independent-and-dependent-variables">
+<h3>Independent and Dependent Variables<a class="headerlink" href="#independent-and-dependent-variables" title="Link to this heading">#</a></h3>
+<p>In scientific plotting, the independent variable is conventionally placed on the horizontal axis, while the dependent variable is placed on the vertical axis.</p>
+<p>For example, if position depends on time,</p>
+<div class="math notranslate nohighlight">
+\[
+x=x(t),
+\]</div>
+<p>then time is placed on the horizontal axis and position is placed on the vertical axis.</p>
+<p>The corresponding plotting instruction is</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">x</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Reversing the order of the arguments produces an entirely different graphical representation, which may have a different physical interpretation.</p>
+<div style="background-color:#fde8e7; border-left:6px solid #b71c1c; padding:12px; border-radius:4px;">
+<h3 style="margin-top:0;">Danger — A Graph Without Labels Is Incomplete</h3>
+<p>A graph containing a mathematically correct curve is not necessarily a scientifically meaningful graph. Without axis labels and physical units, it may be impossible to identify which physical quantities are represented or interpret the numerical values.</p>
+<p>For example, a straight line could represent position versus time, velocity versus time, force versus displacement, or countless other mathematical relationships.</p>
+<p>Always identify the physical quantities associated with the axes and include their units when applicable. A reader should not have to inspect your Python code to determine what your scientific graph represents.</p>
+</div>
+<hr style="height:2px;border-width:0;color:gray;background-color:gray">
+</section>
+</section>
+<section id="d1-11-4-customizing-curves-and-graphical-appearance">
+<h2>D1.11.4 Customizing Curves and Graphical Appearance<a class="headerlink" href="#d1-11-4-customizing-curves-and-graphical-appearance" title="Link to this heading">#</a></h2>
+<p>Scientific graphs should be designed to communicate information rather than simply provide decorative visualizations. Matplotlib allows us to customize the appearance of plotted curves so that important mathematical relationships can be distinguished clearly and interpreted easily.</p>
+<p>Consider the general plotting instruction:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;blue&quot;</span><span class="p">,</span> <span class="n">linestyle</span><span class="o">=</span><span class="s2">&quot;-&quot;</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The additional arguments specify how the mathematical relationship will appear within the graph.</p>
+<section id="colors">
+<h3>Colors<a class="headerlink" href="#colors" title="Link to this heading">#</a></h3>
+<p>Matplotlib recognizes a variety of named colors, abbreviated color identifiers, and hexadecimal color codes.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Color</p></th>
+<th class="head"><p>Example</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Blue</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">color=&quot;blue&quot;</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Red</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">color=&quot;red&quot;</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Green</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">color=&quot;green&quot;</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Black</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">color=&quot;black&quot;</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Orange</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">color=&quot;orange&quot;</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Purple</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">color=&quot;purple&quot;</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Dark green</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">color=&quot;#006633&quot;</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="line-styles">
+<h3>Line Styles<a class="headerlink" href="#line-styles" title="Link to this heading">#</a></h3>
+<p>Different line styles help distinguish mathematical relationships, particularly when several curves appear within the same graph.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Line Style</p></th>
+<th class="head"><p>Python Argument</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Solid</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">linestyle=&quot;-&quot;</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Dashed</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">linestyle=&quot;--&quot;</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Dotted</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">linestyle=&quot;:&quot;</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Dash-dot</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">linestyle=&quot;-.&quot;</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The thickness of a plotted line can be adjusted using the <code class="docutils literal notranslate"><span class="pre">linewidth</span></code> argument.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mf">2.5</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="data-markers">
+<h3>Data Markers<a class="headerlink" href="#data-markers" title="Link to this heading">#</a></h3>
+<p>Markers identify individual numerical data points within a graphical representation. They can be particularly useful when displaying experimental measurements or highlighting selected numerical values.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Marker</p></th>
+<th class="head"><p>Python Argument</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Circle</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">marker=&quot;o&quot;</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Square</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">marker=&quot;s&quot;</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Triangle</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">marker=&quot;^&quot;</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Diamond</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">marker=&quot;D&quot;</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Cross</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">marker=&quot;x&quot;</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Plus sign</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">marker=&quot;+&quot;</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>For example:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">marker</span><span class="o">=</span><span class="s2">&quot;o&quot;</span><span class="p">,</span> <span class="n">markersize</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="transparency">
+<h3>Transparency<a class="headerlink" href="#transparency" title="Link to this heading">#</a></h3>
+<p>The <code class="docutils literal notranslate"><span class="pre">alpha</span></code> argument controls the transparency of a graphical element. Its value ranges from zero, representing complete transparency, to one, representing complete opacity.</p>
+<p>For example:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">plt</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="kc">True</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.3</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>This produces relatively faint gridlines that assist with reading numerical values without distracting from the mathematical relationships being displayed.</p>
+<div style="background-color:#e6f0ff; border-left:6px solid #003366; padding:12px; border-radius:4px;">
+<h3 style="margin-top:0;">Scientific Visualization and Accessibility</h3>
+<p>When displaying multiple mathematical relationships, avoid relying exclusively on color to distinguish them. Individuals with different forms of color vision deficiency may have difficulty distinguishing particular combinations of colors, and graphs may also be reproduced in grayscale.</p>
+<p>Combining different colors with distinct line styles, markers, and descriptive legends improves the accessibility and clarity of scientific graphs.</p>
+<p>The purpose of graphical customization is to improve scientific communication rather than simply make a graph visually attractive.</p>
+</div>
+<hr style="height:2px;border-width:0;color:gray;background-color:gray">
+</section>
+</section>
+<section id="d1-11-5-plotting-multiple-mathematical-relationships">
+<h2>D1.11.5 Plotting Multiple Mathematical Relationships<a class="headerlink" href="#d1-11-5-plotting-multiple-mathematical-relationships" title="Link to this heading">#</a></h2>
+<p>One of the most useful applications of scientific plotting is the comparison of several mathematical relationships within the same graphical representation. This allows us to investigate how different physical parameters influence the behavior of a system.</p>
+<p>Consider several objects moving with different constant velocities. If their initial positions are identical, their corresponding positions are described by</p>
+<div class="math notranslate nohighlight">
+\[
+x_1(t)=x_0+v_1t,
+\]</div>
+<div class="math notranslate nohighlight">
+\[
+x_2(t)=x_0+v_2t,
+\]</div>
+<p>and</p>
+<div class="math notranslate nohighlight">
+\[
+x_3(t)=x_0+v_3t.
+\]</div>
+<p>We can evaluate these mathematical relationships over the same time array and display all three curves within a single graph.</p>
+<div style="background-color:#e0f2f1; border-left:6px solid #00695c; padding:14px; border-radius:4px;">
+<h3 style="margin-top:0;">Example 2 — Comparing Objects with Different Velocities</h3>
+<p>Consider three objects that begin at the same initial position,</p>
+<div class="math notranslate nohighlight">
+\[
+x_0=0,
+\]</div>
+<p>but move with constant velocities given by</p>
+<div class="math notranslate nohighlight">
+\[
+v_1=2.0\;\text{m/s},
+\]</div>
+<div class="math notranslate nohighlight">
+\[
+v_2=4.0\;\text{m/s},
+\]</div>
+<p>and</p>
+<div class="math notranslate nohighlight">
+\[
+v_3=-1.0\;\text{m/s}.
+\]</div>
+<p>Our objective is to compare their positions graphically during the first five seconds of their motion.</p>
+<pre style="background-color:#f5f5f5; padding:12px; border-radius:4px;"><code>import numpy as np
+import matplotlib.pyplot as plt
+
+# Generate common time array
+t = np.linspace(0, 5, 100)
+
+# Define initial position and velocities
+x0 = 0.0
+
+v1 = 2.0
+v2 = 4.0
+v3 = -1.0
+
+# Calculate corresponding position arrays
+x1 = x0 + v1*t
+x2 = x0 + v2*t
+x3 = x0 + v3*t
+
+# Create scientific graph
+plt.figure(figsize=(8, 5))
+
+plt.plot(t, x1, color="blue", linestyle="-",
+         linewidth=2, label="v = 2.0 m/s")
+
+plt.plot(t, x2, color="red", linestyle="--",
+         linewidth=2, label="v = 4.0 m/s")
+
+plt.plot(t, x3, color="green", linestyle="-.",
+         linewidth=2, label="v = -1.0 m/s")
+
+# Add scientific labels
+plt.xlabel("Time (s)")
+plt.ylabel("Position (m)")
+plt.title("Motion with Different Constant Velocities")
+
+plt.legend()
+plt.grid(True, alpha=0.3)
+plt.tight_layout()
+
+plt.show()</code></pre>
+<p><strong>Physical Interpretation</strong></p>
+<p>All three lines begin at the same position because the objects have identical initial positions. However, their slopes differ because their velocities are different.</p>
+<p>The object moving at 4.0 m/s has the steepest positive slope, while the object moving at -1.0 m/s has a negative slope because its position decreases with time.</p>
+<p>This graphical comparison provides immediate insight into how the magnitude and direction of velocity influence the position of an object.</p>
+</div>
+<hr style="height:2px;border-width:0;color:gray;background-color:gray">
+</section>
+<section id="d1-11-6-controlling-axis-ranges-and-plot-resolution">
+<h2>D1.11.6 Controlling Axis Ranges and Plot Resolution<a class="headerlink" href="#d1-11-6-controlling-axis-ranges-and-plot-resolution" title="Link to this heading">#</a></h2>
+<p>The appearance and usefulness of a scientific graph depend on both the numerical values used to construct it and the portion of the graph displayed to the reader.</p>
+<p>These are two distinct computational considerations: the interval over which the mathematical function is evaluated and the axis ranges over which the resulting numerical values are displayed.</p>
+<section id="controlling-the-displayed-axis-ranges">
+<h3>Controlling the Displayed Axis Ranges<a class="headerlink" href="#controlling-the-displayed-axis-ranges" title="Link to this heading">#</a></h3>
+<p>By default, Matplotlib automatically selects axis ranges based on the plotted numerical values. However, we may want to investigate a particular portion of a graph or establish consistent axis ranges when comparing several graphical representations.</p>
+<p>For example:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">plt</span><span class="o">.</span><span class="n">xlim</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">ylim</span><span class="p">(</span><span class="o">-</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>These instructions specify that the horizontal axis should extend from zero to ten and the vertical axis from negative two to positive two.</p>
+<p>Changing the axis ranges does not change the numerical arrays or the underlying mathematical relationship. It only changes the portion of the graphical representation that is displayed.</p>
+</section>
+<section id="controlling-the-number-of-sampled-values">
+<h3>Controlling the Number of Sampled Values<a class="headerlink" href="#controlling-the-number-of-sampled-values" title="Link to this heading">#</a></h3>
+<p>Consider the oscillatory function</p>
+<div class="math notranslate nohighlight">
+\[
+y=\sin x.
+\]</div>
+<p>We can evaluate the function using different numbers of sampled values over the same mathematical interval.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+
+<span class="c1"># Generate relatively coarse and fine arrays</span>
+<span class="n">x_coarse</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="o">*</span><span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="p">,</span> <span class="mi">7</span><span class="p">)</span>
+<span class="n">x_fine</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="o">*</span><span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="p">,</span> <span class="mi">200</span><span class="p">)</span>
+
+<span class="c1"># Evaluate the mathematical function</span>
+<span class="n">y_coarse</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">x_coarse</span><span class="p">)</span>
+<span class="n">y_fine</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">x_fine</span><span class="p">)</span>
+
+<span class="c1"># Compare graphical representations</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">5</span><span class="p">))</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">x_fine</span><span class="p">,</span> <span class="n">y_fine</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;blue&quot;</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
+         <span class="n">label</span><span class="o">=</span><span class="s2">&quot;200 sampled points&quot;</span><span class="p">)</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">x_coarse</span><span class="p">,</span> <span class="n">y_coarse</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;red&quot;</span><span class="p">,</span>
+         <span class="n">linestyle</span><span class="o">=</span><span class="s2">&quot;--&quot;</span><span class="p">,</span> <span class="n">marker</span><span class="o">=</span><span class="s2">&quot;o&quot;</span><span class="p">,</span>
+         <span class="n">label</span><span class="o">=</span><span class="s2">&quot;7 sampled points&quot;</span><span class="p">)</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s2">&quot;x (rad)&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s2">&quot;sin(x)&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s2">&quot;Effect of Numerical Sampling&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">ylim</span><span class="p">(</span><span class="o">-</span><span class="mf">1.2</span><span class="p">,</span> <span class="mf">1.2</span><span class="p">)</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="kc">True</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.3</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+<p>Both numerical arrays represent samples of the same mathematical function. However, the graphical representation containing seven sampled points is constructed from relatively long line segments, whereas the representation containing 200 points appears considerably smoother.</p>
+<p>Increasing the number of sampled points improves the graphical representation of the mathematical function, but does not change the mathematical function itself.</p>
+<div style="background-color:#fff8e1; border-left:6px solid #f9a825; padding:12px; border-radius:4px;">
+<h3 style="margin-top:0;">Curiosity — Can a Computer Miss an Entire Oscillation?</h3>
+<p>Consider the mathematical function</p>
+<div class="math notranslate nohighlight">
+\[
+y(t)=\sin(2\pi t).
+\]</div>
+<p>This function completes one oscillation every second. Suppose we evaluate the mathematical relationship only at integer time values:</p>
+<pre><code>import numpy as np
+
+t = np.arange(0, 6, 1)
+
+y = np.sin(2*np.pi*t)
+
+print(np.round(y, 6))</code></pre>
+<p>All the sampled numerical values are approximately zero, even though the mathematical function oscillates continuously between negative one and positive one.</p>
+<p>If we use these sampled values to construct a graph, it will appear that the function remains approximately zero throughout the entire time interval.</p>
+<p>This phenomenon illustrates the importance of selecting an appropriate sampling interval when representing continuously changing physical quantities. Related sampling issues, including a phenomenon known as aliasing, become particularly important when analyzing oscillations, waves, and experimental measurements.</p>
+</div>
+<div style="background-color:#e8f5e9; border-left:5px solid #006633; padding:12px; border-radius:4px; margin-top:16px;">
+<h3 style="margin-top:0;">Box Activity 1 — Visualizing Oscillatory Motion</h3>
+<p>Consider an object whose position is described by</p>
+<div class="math notranslate nohighlight">
+\[
+x(t)=A\cos(\omega t),
+\]</div>
+<p>where</p>
+<div class="math notranslate nohighlight">
+\[
+A=1.5\;\text{m}
+\]</div>
+<p>and</p>
+<div class="math notranslate nohighlight">
+\[
+\omega=2\pi\;\text{rad/s}.
+\]</div>
+<p><strong>Step 1 — Construct the Position Function</strong></p>
+<p>Generate a time array containing 500 equally spaced values between zero and five seconds. Evaluate the mathematical relationship using NumPy.</p>
+<p><strong>Step 2 — Create a Scientific Graph</strong></p>
+<p>Generate a position-time graph using Matplotlib. Include labeled axes, physical units, a descriptive title, and gridlines.</p>
+<p>Set the vertical axis range to</p>
+<div class="math notranslate nohighlight">
+\[
+-2.0\;\text{m}\leq x\leq 2.0\;\text{m}.
+\]</div>
+<p><strong>Step 3 — Investigate the Sampling Resolution</strong></p>
+<p>Reduce the number of sampled time values from 500 to 11. Compare the resulting graph with the original graphical representation and explain why the appearance of the curve changes.</p>
+<p><strong>Step 4 — Investigate Physical Parameters</strong></p>
+<p>Restore the original sampling resolution and compare the motion for angular frequencies of <span class="math notranslate nohighlight">\(2\pi\)</span> rad/s and <span class="math notranslate nohighlight">\(4\pi\)</span> rad/s.</p>
+<p>Predict how changing the angular frequency influences the position-time relationship before generating the comparison graph.</p>
+<details>
+<summary style="background-color:#006633; color:white; padding:8px; border-radius:4px; cursor:pointer;">
+Solution — Visualizing Oscillatory Motion
+</summary>
+<div style="background-color:#e8f5e9; padding:12px; border-radius:4px; margin-top:6px;">
+<p><strong>Python Implementation — Sampling Comparison</strong></p>
+<pre style="background-color:#f5f5f5; padding:12px; border-radius:4px;"><code>import numpy as np
+import matplotlib.pyplot as plt
+
+# Define physical parameters
+A = 1.5
+omega = 2*np.pi
+
+# Generate time arrays
+t_fine = np.linspace(0, 5, 500)
+t_coarse = np.linspace(0, 5, 11)
+
+# Evaluate position functions
+x_fine = A*np.cos(omega*t_fine)
+x_coarse = A*np.cos(omega*t_coarse)
+
+# Generate comparison graph
+plt.figure(figsize=(9, 5))
+
+plt.plot(t_fine, x_fine, color="blue", linewidth=2,
+         label="500 points")
+
+plt.plot(t_coarse, x_coarse, color="red",
+         linestyle="--", marker="o",
+         label="11 points")
+
+plt.xlabel("Time (s)")
+plt.ylabel("Position (m)")
+plt.title("Numerical Sampling of Oscillatory Motion")
+plt.ylim(-2, 2)
+
+plt.legend()
+plt.grid(True, alpha=0.3)
+plt.tight_layout()
+
+plt.show()</code></pre>
+<p>The sparsely sampled representation connects only 11 numerical values, causing the resulting graph to appear as a series of angular line segments rather than a smooth oscillation.</p>
+<p><strong>Python Implementation — Angular Frequency Comparison</strong></p>
+<pre style="background-color:#f5f5f5; padding:12px; border-radius:4px;"><code>import numpy as np
+import matplotlib.pyplot as plt
+
+A = 1.5
+
+t = np.linspace(0, 5, 500)
+
+omega1 = 2*np.pi
+omega2 = 4*np.pi
+
+x1 = A*np.cos(omega1*t)
+x2 = A*np.cos(omega2*t)
+
+plt.figure(figsize=(9, 5))
+
+plt.plot(t, x1, color="blue", linewidth=2,
+         label="ω = 2π rad/s")
+
+plt.plot(t, x2, color="red", linestyle="--",
+         linewidth=2, label="ω = 4π rad/s")
+
+plt.xlabel("Time (s)")
+plt.ylabel("Position (m)")
+plt.title("Effect of Angular Frequency")
+plt.ylim(-2, 2)
+
+plt.legend()
+plt.grid(True, alpha=0.3)
+plt.tight_layout()
+
+plt.show()</code></pre>
+<p>The period of the oscillation is related to the angular frequency through</p>
+<div class="math notranslate nohighlight">
+\[
+T=\frac{2\pi}{\omega}.
+\]</div>
+<p>For <span class="math notranslate nohighlight">\(\omega=2\pi\)</span> rad/s, the period is 1.0 s. For <span class="math notranslate nohighlight">\(\omega=4\pi\)</span> rad/s, the period is 0.50 s.</p>
+<p>Doubling the angular frequency doubles the number of oscillations completed during a specified time interval, while the amplitude remains unchanged.</p>
+</div>
+</details>
+</div>
+<hr style="height:2px;border-width:0;color:gray;background-color:gray">
+</section>
+</section>
+<section id="d1-11-7-scatter-plots-of-experimental-measurements">
+<h2>D1.11.7 Scatter Plots of Experimental Measurements<a class="headerlink" href="#d1-11-7-scatter-plots-of-experimental-measurements" title="Link to this heading">#</a></h2>
+<p>Mathematical function plots are useful when we have an established mathematical relationship describing a physical system. However, experimental investigations frequently produce discrete measurements rather than continuous mathematical functions.</p>
+<p>A scatter plot displays individual data points using graphical markers without automatically connecting them using line segments. This allows us to examine the measured values and investigate potential patterns or relationships without implying that a particular mathematical model has already been established.</p>
+<p>Matplotlib provides the function <code class="docutils literal notranslate"><span class="pre">plt.scatter()</span></code> for generating scatter plots.</p>
+<p>The general structure is:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">plt</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Here, each element of the array <code class="docutils literal notranslate"><span class="pre">x</span></code> identifies the horizontal coordinate of a data point, while the corresponding element of the array <code class="docutils literal notranslate"><span class="pre">y</span></code> identifies its vertical coordinate.</p>
+<div style="background-color:#e0f2f1; border-left:6px solid #00695c; padding:14px; border-radius:4px;">
+<h3 style="margin-top:0;">Example 3 — Visualizing Position Measurements</h3>
+<p>Suppose an experiment produces the following illustrative position measurements for an object moving along a coordinate axis.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-right"><p>Time (s)</p></th>
+<th class="head text-right"><p>Measured Position (m)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-right"><p>0.0</p></td>
+<td class="text-right"><p>1.10</p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p>1.0</p></td>
+<td class="text-right"><p>2.85</p></td>
+</tr>
+<tr class="row-even"><td class="text-right"><p>2.0</p></td>
+<td class="text-right"><p>5.15</p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p>3.0</p></td>
+<td class="text-right"><p>6.80</p></td>
+</tr>
+<tr class="row-even"><td class="text-right"><p>4.0</p></td>
+<td class="text-right"><p>9.20</p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p>5.0</p></td>
+<td class="text-right"><p>10.95</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Our objective is to represent these discrete measurements graphically without assuming a particular mathematical relationship between consecutive measurements.</p>
+<pre style="background-color:#f5f5f5; padding:12px; border-radius:4px;"><code>import numpy as np
+import matplotlib.pyplot as plt
+
+# Define experimental measurements
+t = np.array([0, 1, 2, 3, 4, 5])
+
+x = np.array([1.10, 2.85, 5.15, 6.80, 9.20, 10.95])
+
+# Create scatter plot
+plt.figure(figsize=(8, 5))
+
+plt.scatter(t, x, color="blue", marker="o", s=45,
+            label="Measurements")
+
+# Add scientific labels
+plt.xlabel("Time (s)")
+plt.ylabel("Position (m)")
+plt.title("Measured Position as a Function of Time")
+
+plt.legend()
+plt.grid(True, alpha=0.3)
+plt.tight_layout()
+
+plt.show()</code></pre>
+<p>The resulting scatter plot displays each measurement as a separate graphical point. Although the measurements appear to follow an approximately linear relationship, the numerical values are not perfectly aligned along a mathematical straight line.</p>
+<p>This is typical of experimental measurements, which may be influenced by measurement uncertainty, variations in experimental conditions, and limitations of the physical model.</p>
+</div>
+<section id="comparing-function-plots-and-scatter-plots">
+<h3>Comparing Function Plots and Scatter Plots<a class="headerlink" href="#comparing-function-plots-and-scatter-plots" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Mathematical Function Plot</p></th>
+<th class="head"><p>Scatter Plot</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Commonly represents a mathematical model.</p></td>
+<td><p>Commonly represents discrete observations.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Uses line segments to visualize the function.</p></td>
+<td><p>Displays individual data points.</p></td>
+</tr>
+<tr class="row-even"><td><p>Often uses a densely sampled numerical array.</p></td>
+<td><p>Uses the available numerical measurements.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Emphasizes mathematical behavior.</p></td>
+<td><p>Emphasizes observed values and measurement patterns.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div style="background-color:#fde8e7; border-left:6px solid #b71c1c; padding:12px; border-radius:4px;">
+<h3 style="margin-top:0;">Danger — Connecting Data Points Does Not Establish a Physical Model</h3>
+<p>Connecting experimental measurements using straight line segments may visually suggest that the system follows those particular relationships between measurements.</p>
+<p>However, the behavior of the physical system between measured data points is generally unknown unless additional information is available.</p>
+<p>For this reason, scatter plots are often preferred when presenting independent experimental measurements. Connected data points may still be useful in certain investigations, but the connecting lines should not be mistaken for an experimentally established mathematical model.</p>
+<p>Determining an appropriate mathematical relationship from experimental measurements requires physical reasoning and, frequently, a process referred to as curve fitting.</p>
+</div>
+<hr style="height:2px;border-width:0;color:gray;background-color:gray">
+</section>
+</section>
+<section id="d1-11-8-comparing-mathematical-models-with-experimental-data">
+<h2>D1.11.8 Comparing Mathematical Models with Experimental Data<a class="headerlink" href="#d1-11-8-comparing-mathematical-models-with-experimental-data" title="Link to this heading">#</a></h2>
+<p>One of the fundamental objectives of scientific investigation is to determine whether a mathematical model provides an appropriate description of observed physical phenomena.</p>
+<p>Rather than displaying theoretical predictions and experimental measurements in separate graphs, we can often obtain greater insight by displaying both within the same graphical representation.</p>
+<p>This approach allows us to investigate agreement, discrepancies, trends, and potential limitations of the physical model.</p>
+<div style="background-color:#e0f2f1; border-left:6px solid #00695c; padding:14px; border-radius:4px;">
+<h3 style="margin-top:0;">Example 4 — Comparing a Physical Model with Measurements</h3>
+<p>Consider the illustrative position measurements introduced in the previous example. Suppose an independently established physical model predicts that the object moves with constant velocity according to</p>
+<div class="math notranslate nohighlight">
+\[
+x(t)=x_0+vt,
+\]</div>
+<p>where</p>
+<div class="math notranslate nohighlight">
+\[
+x_0=1.0\;\text{m}
+\]</div>
+<p>and</p>
+<div class="math notranslate nohighlight">
+\[
+v=2.0\;\text{m/s}.
+\]</div>
+<p>Our objective is to compare the mathematical predictions with the supplied numerical measurements.</p>
+<pre style="background-color:#f5f5f5; padding:12px; border-radius:4px;"><code>import numpy as np
+import matplotlib.pyplot as plt
+
+# Experimental measurements
+t_data = np.array([0, 1, 2, 3, 4, 5])
+
+x_data = np.array([1.10, 2.85, 5.15, 6.80, 9.20, 10.95])
+
+# Define physical model
+x0 = 1.0
+v = 2.0
+
+# Generate a densely sampled model prediction
+t_model = np.linspace(0, 5, 200)
+
+x_model = x0 + v*t_model
+
+# Generate combined graph
+plt.figure(figsize=(8, 5))
+
+plt.plot(t_model, x_model, color="black",
+         linewidth=2, label="Constant-velocity model")
+
+plt.scatter(t_data, x_data, color="blue",
+            marker="o", s=50, zorder=3,
+            label="Measurements")
+
+plt.xlabel("Time (s)")
+plt.ylabel("Position (m)")
+plt.title("Comparison of Model and Measurements")
+
+plt.legend()
+plt.grid(True, alpha=0.3)
+plt.tight_layout()
+
+plt.show()</code></pre>
+<p><strong>Interpretation</strong></p>
+<p>The continuous line represents the mathematical predictions obtained from the constant-velocity model, while the individual markers represent the supplied position measurements.</p>
+<p>The measurements do not fall perfectly on the model prediction. Nevertheless, their general trend appears consistent with a linear position-time relationship.</p>
+<p>A more complete evaluation of the model would require us to consider the uncertainties associated with the measurements and determine whether the observed discrepancies are consistent with those uncertainties.</p>
+</div>
+<div style="background-color:#e6f0ff; border-left:6px solid #003366; padding:12px; border-radius:4px; margin-top:16px;">
+<h3 style="margin-top:0;">A Preview of Scientific Investigation</h3>
+<p>When developing a scientific model, our objective is not simply to generate an attractive graph. Instead, we want to determine how well the mathematical model describes the behavior of an actual physical system.</p>
+<p>A typical computational investigation may involve:</p>
+<ol class="arabic simple">
+<li><p>Establishing a physical model.</p></li>
+<li><p>Collecting experimental measurements or obtaining relevant scientific data.</p></li>
+<li><p>Generating mathematical predictions.</p></li>
+<li><p>Comparing predictions with observations.</p></li>
+<li><p>Quantifying discrepancies and uncertainties.</p></li>
+<li><p>Refining the model or investigating its limitations.</p></li>
+</ol>
+<p>Later in the course, we will extend these graphical comparisons by introducing curve fitting, error bars, uncertainty analysis, and quantitative measures of agreement.</p>
+<p>These techniques will be particularly important during your independent scientific investigation in Phase A.</p>
+</div>
+<hr style="height:2px;border-width:0;color:gray;background-color:gray">
+</section>
+<section id="d1-11-9-creating-multiple-graphs-using-subplots">
+<h2>D1.11.9 Creating Multiple Graphs Using Subplots<a class="headerlink" href="#d1-11-9-creating-multiple-graphs-using-subplots" title="Link to this heading">#</a></h2>
+<p>Sometimes we want to investigate several related physical quantities that cannot conveniently be displayed on the same vertical axis. For example, position, velocity, and acceleration describe different aspects of the motion of an object but have different physical units.</p>
+<p>Matplotlib allows us to organize multiple graphs within a single figure using the <code class="docutils literal notranslate"><span class="pre">plt.subplots()</span></code> function. Each individual graph is represented by an Axes object, which provides its own plotting area, axis labels, numerical ranges, and graphical settings.</p>
+<p>The general structure for creating three vertically arranged graphs is:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">9</span><span class="p">))</span>
+</pre></div>
+</div>
+<p>The first two arguments specify the number of rows and columns, respectively. In this example, the variable <code class="docutils literal notranslate"><span class="pre">ax</span></code> contains three individual plotting areas.</p>
+<p>We can access these plotting areas using indexing:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">x</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">v</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">a</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>This object-oriented plotting approach provides greater control over scientific figures containing multiple graphical representations.</p>
+<div style="background-color:#e0f2f1; border-left:6px solid #00695c; padding:14px; border-radius:4px;">
+<h3 style="margin-top:0;">Example 5 — Visualizing Position, Velocity, and Acceleration</h3>
+<p>In D1.9, we investigated an object whose position is described by</p>
+<div class="math notranslate nohighlight">
+\[
+x(t)=2t^3+3t^2+4t+1.
+\]</div>
+<p>Symbolic differentiation gives</p>
+<div class="math notranslate nohighlight">
+\[
+v(t)=6t^2+6t+4
+\]</div>
+<p>and</p>
+<div class="math notranslate nohighlight">
+\[
+a(t)=12t+6.
+\]</div>
+<p>Our objective is to combine symbolic mathematics, numerical arrays, and scientific plotting within a single computational investigation.</p>
+<p><strong>Step 1 — Construct the Symbolic Mathematical Model</strong></p>
+<pre style="background-color:#f5f5f5; padding:12px; border-radius:4px;"><code>import sympy as sp
+import numpy as np
+import matplotlib.pyplot as plt
+
+# Define symbolic independent variable
+t_sym = sp.symbols('t')
+
+# Define position
+x_sym = 2*t_sym**3 + 3*t_sym**2 + 4*t_sym + 1
+
+# Determine velocity and acceleration
+v_sym = sp.diff(x_sym, t_sym)
+a_sym = sp.diff(v_sym, t_sym)</code></pre>
+<p><strong>Step 2 — Generate Numerical Arrays</strong></p>
+<pre><code># Convert symbolic expressions to numerical functions
+x_func = sp.lambdify(t_sym, x_sym, "numpy")
+v_func = sp.lambdify(t_sym, v_sym, "numpy")
+a_func = sp.lambdify(t_sym, a_sym, "numpy")
+
+# Generate time array
+t = np.linspace(0, 4, 300)
+
+# Evaluate the numerical functions
+x = x_func(t)
+v = v_func(t)
+a = a_func(t)</code></pre>
+<p><strong>Step 3 — Construct the Scientific Figure</strong></p>
+<pre style="background-color:#f5f5f5; padding:12px; border-radius:4px;"><code>fig, ax = plt.subplots(3, 1, figsize=(8, 9),
+                       sharex=True)
+
+# Position graph
+ax[0].plot(t, x, color="blue", linewidth=2)
+ax[0].set_ylabel("Position (m)")
+ax[0].set_title("Position")
+ax[0].grid(True, alpha=0.3)
+
+# Velocity graph
+ax[1].plot(t, v, color="green", linewidth=2)
+ax[1].set_ylabel("Velocity (m/s)")
+ax[1].set_title("Velocity")
+ax[1].grid(True, alpha=0.3)
+
+# Acceleration graph
+ax[2].plot(t, a, color="darkred", linewidth=2)
+ax[2].set_ylabel("Acceleration (m/s²)")
+ax[2].set_xlabel("Time (s)")
+ax[2].set_title("Acceleration")
+ax[2].grid(True, alpha=0.3)
+
+fig.tight_layout()
+
+plt.show()</code></pre>
+<p>The argument <code class="docutils literal notranslate"><span class="pre">sharex=True</span></code> ensures that all three graphs use a common horizontal axis scale. This makes it easier to compare the different physical quantities at corresponding times.</p>
+<p><strong>Step 4 — Interpret the Graphical Relationships</strong></p>
+<p>The acceleration increases linearly with time, which means that the velocity increases at an increasing rate. The resulting velocity function is quadratic, while the position function is cubic.</p>
+<p>The graphical representations are mathematically connected through</p>
+<div class="math notranslate nohighlight">
+\[
+v(t)=\frac{dx}{dt}
+\]</div>
+<p>and</p>
+<div class="math notranslate nohighlight">
+\[
+a(t)=\frac{dv}{dt}.
+\]</div>
+<p>This example illustrates how symbolic differentiation, numerical array calculations, and scientific visualization can be combined to investigate different aspects of the same physical system.</p>
+</div>
+<section id="comparing-pyplot-and-object-oriented-plotting">
+<h3>Comparing pyplot and Object-Oriented Plotting<a class="headerlink" href="#comparing-pyplot-and-object-oriented-plotting" title="Link to this heading">#</a></h3>
+<p>The <code class="docutils literal notranslate"><span class="pre">pyplot</span></code> approach provides a convenient interface for creating individual graphs, while the object-oriented approach allows us to explicitly identify and customize individual plotting areas within more complicated figures.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Pyplot Interface</p></th>
+<th class="head"><p>Axes Object Interface</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">plt.plot()</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ax.plot()</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">plt.scatter()</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ax.scatter()</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">plt.xlabel()</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ax.set_xlabel()</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">plt.ylabel()</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ax.set_ylabel()</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">plt.title()</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ax.set_title()</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">plt.xlim()</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ax.set_xlim()</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">plt.ylim()</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ax.set_ylim()</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">plt.legend()</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ax.legend()</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">plt.grid()</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ax.grid()</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Both approaches are valid and widely used. For simple computational examples, the <code class="docutils literal notranslate"><span class="pre">pyplot</span></code> interface is often sufficient, whereas the object-oriented approach becomes particularly convenient when constructing figures containing multiple related graphs.</p>
+<hr style="height:2px;border-width:0;color:gray;background-color:gray">
+</section>
+</section>
+<section id="d1-11-10-saving-scientific-figures">
+<h2>D1.11.10 Saving Scientific Figures<a class="headerlink" href="#d1-11-10-saving-scientific-figures" title="Link to this heading">#</a></h2>
+<p>Scientific graphs are frequently used outside the computational environment itself. For example, you may want to include a generated figure in a laboratory report, presentation, project proposal, or scientific publication.</p>
+<p>Matplotlib allows you to save a figure using the <code class="docutils literal notranslate"><span class="pre">plt.savefig()</span></code> function.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">plt</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="s2">&quot;position-time.png&quot;</span><span class="p">,</span> <span class="n">dpi</span><span class="o">=</span><span class="mi">300</span><span class="p">,</span> <span class="n">bbox_inches</span><span class="o">=</span><span class="s2">&quot;tight&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The filename extension determines the image format, while the additional arguments control properties of the exported figure.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Argument</p></th>
+<th class="head"><p>Purpose</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">&quot;position-time.png&quot;</span></code></p></td>
+<td><p>Specifies the filename and image format.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">dpi=300</span></code></p></td>
+<td><p>Specifies the resolution of raster image output.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">bbox_inches=&quot;tight&quot;</span></code></p></td>
+<td><p>Reduces unnecessary surrounding whitespace.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Some commonly used scientific image formats include:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>File Format</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Typical Application</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>PNG</p></td>
+<td><p>Raster image</p></td>
+<td><p>Websites, reports, and presentations.</p></td>
+</tr>
+<tr class="row-odd"><td><p>PDF</p></td>
+<td><p>Can preserve vector graphics</p></td>
+<td><p>Scientific reports and high-quality printing.</p></td>
+</tr>
+<tr class="row-even"><td><p>SVG</p></td>
+<td><p>Vector graphics</p></td>
+<td><p>Scalable diagrams and web-based scientific content.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Raster images consist of individual pixels, whereas vector graphics can preserve graphical elements as mathematical paths and can typically be enlarged without losing graphical sharpness.</p>
+<section id="saving-a-graph-in-google-colab">
+<h3>Saving a Graph in Google Colab<a class="headerlink" href="#saving-a-graph-in-google-colab" title="Link to this heading">#</a></h3>
+<p>The following example generates and saves a scientific graph as a PNG image within the Google Colab runtime.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+
+<span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">100</span><span class="p">)</span>
+<span class="n">y</span> <span class="o">=</span> <span class="n">x</span><span class="o">**</span><span class="mi">2</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">5</span><span class="p">))</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;blue&quot;</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s2">&quot;x&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s2">&quot;y&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s2">&quot;Quadratic Function&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="kc">True</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.3</span><span class="p">)</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="s2">&quot;quadratic-function.png&quot;</span><span class="p">,</span>
+            <span class="n">dpi</span><span class="o">=</span><span class="mi">300</span><span class="p">,</span> <span class="n">bbox_inches</span><span class="o">=</span><span class="s2">&quot;tight&quot;</span><span class="p">)</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+<p>It is generally good practice to save the figure before executing <code class="docutils literal notranslate"><span class="pre">plt.show()</span></code>, ensuring that the intended graphical representation is still available for saving.</p>
+<p>The image file can subsequently be located in the Google Colab file browser and downloaded to your computer.</p>
+<p>Alternatively, you can use the following instructions to initiate the download directly:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">google.colab</span><span class="w"> </span><span class="kn">import</span> <span class="n">files</span>
+
+<span class="n">files</span><span class="o">.</span><span class="n">download</span><span class="p">(</span><span class="s2">&quot;quadratic-function.png&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Files created within the temporary Google Colab runtime may be lost when the runtime is deleted or reset. Important scientific figures should therefore be downloaded or saved to persistent storage.</p>
+<hr style="height:2px;border-width:0;color:gray;background-color:gray">
+</section>
+</section>
+<section id="d1-11-11-computational-exploration-from-calculus-to-scientific-visualization">
+<h2>D1.11.11 Computational Exploration — From Calculus to Scientific Visualization<a class="headerlink" href="#d1-11-11-computational-exploration-from-calculus-to-scientific-visualization" title="Link to this heading">#</a></h2>
+<div style="background-color:#e8f5e9; border-left:5px solid #006633; padding:12px; border-radius:4px;">
+<h3 style="margin-top:0;">Box Activity 2 — Visualizing an Accelerating Object</h3>
+<p>Consider an object moving along a coordinate axis whose acceleration is described by</p>
+<div class="math notranslate nohighlight">
+\[
+a(t)=2t-4,
+\]</div>
+<p>where acceleration is measured in meters per second squared and time in seconds.</p>
+<p>At <span class="math notranslate nohighlight">\(t=0\)</span>, the object has an initial velocity of</p>
+<div class="math notranslate nohighlight">
+\[
+v_0=3.0\;\text{m/s}
+\]</div>
+<p>and an initial position of</p>
+<div class="math notranslate nohighlight">
+\[
+x_0=2.0\;\text{m}.
+\]</div>
+<p>Your objective is to develop a complete computational investigation of the motion using the tools introduced throughout Module D1.</p>
+<p><strong>Step 1 — Develop the Computational Strategy</strong></p>
+<p>Write pseudocode describing how symbolic integration can be used to determine the position and velocity functions and how these functions can subsequently be evaluated and displayed graphically.</p>
+<p><strong>Step 2 — Construct the Symbolic Mathematical Model</strong></p>
+<p>Use SymPy to integrate the acceleration function, incorporating the given initial conditions, to obtain expressions for</p>
+<div class="math notranslate nohighlight">
+\[
+v(t)
+\]</div>
+<p>and</p>
+<div class="math notranslate nohighlight">
+\[
+x(t).
+\]</div>
+<p><strong>Step 3 — Generate Numerical Results</strong></p>
+<p>Generate an array of 500 equally spaced time values between zero and five seconds.</p>
+<p>Use <code class="docutils literal notranslate"><span class="pre">sp.lambdify()</span></code> to convert the symbolic mathematical expressions into numerical functions and evaluate the position, velocity, and acceleration arrays.</p>
+<p><strong>Step 4 — Construct the Scientific Figure</strong></p>
+<p>Create three vertically arranged subplots displaying:</p>
+<ul class="simple">
+<li><p>Position as a function of time.</p></li>
+<li><p>Velocity as a function of time.</p></li>
+<li><p>Acceleration as a function of time.</p></li>
+</ul>
+<p>Include appropriate axis labels, physical units, titles, and gridlines.</p>
+<p><strong>Step 5 — Interpret the Graphical Relationships</strong></p>
+<p>Investigate the following questions using your mathematical expressions and graphical representations:</p>
+<ol class="arabic simple">
+<li><p>At what time does the acceleration change sign?</p></li>
+<li><p>At what times does the velocity equal zero?</p></li>
+<li><p>During which time intervals does the position increase?</p></li>
+<li><p>During which time interval does the position decrease?</p></li>
+<li><p>How are the zero crossings of the velocity related to the turning points of the position graph?</p></li>
+</ol>
+<p>You are encouraged to use the AI Architect to assist with the computational implementation. However, you should establish the physical and mathematical relationships yourself and be able to explain the resulting graphical behavior.</p>
+<details>
+<summary style="background-color:#006633; color:white; padding:8px; border-radius:4px; cursor:pointer;">
+Solution — Visualizing an Accelerating Object
+</summary>
+<div style="background-color:#e8f5e9; padding:12px; border-radius:4px; margin-top:6px;">
+<p><strong>Step 1 — Symbolic Mathematical Relationships</strong></p>
+<p>The acceleration is</p>
+<div class="math notranslate nohighlight">
+\[
+a(t)=2t-4.
+\]</div>
+<p>Integrating the acceleration and incorporating the initial velocity gives</p>
+<div class="math notranslate nohighlight">
+\[
+v(t)=v_0+\int_0^t(2\tau-4)\,d\tau.
+\]</div>
+<p>Therefore,</p>
+<div class="math notranslate nohighlight">
+\[
+v(t)=t^2-4t+3.
+\]</div>
+<p>Integrating the velocity and incorporating the initial position gives</p>
+<div class="math notranslate nohighlight">
+\[
+x(t)=x_0+\int_0^t(\tau^2-4\tau+3)\,d\tau.
+\]</div>
+<p>The resulting position function is</p>
+<div class="math notranslate nohighlight">
+\[
+x(t)=\frac{1}{3}t^3-2t^2+3t+2.
+\]</div>
+<p><strong>Steps 2–4 — Complete Python Implementation</strong></p>
+<pre style="background-color:#f5f5f5; padding:12px; border-radius:4px;"><code>import sympy as sp
+import numpy as np
+import matplotlib.pyplot as plt
+
+from IPython.display import display, Math
+
+# Define symbolic variables
+t_sym, tau = sp.symbols('t tau')
+
+# Define initial conditions
+x0 = 2
+v0 = 3
+
+# Define acceleration
+a_sym = 2*t_sym - 4
+
+# Integrate to determine velocity and position
+v_sym = v0 + sp.integrate(
+    a_sym.subs(t_sym, tau), (tau, 0, t_sym)
+)
+
+x_sym = x0 + sp.integrate(
+    v_sym.subs(t_sym, tau), (tau, 0, t_sym)
+)
+
+# Display symbolic mathematical relationships
+display(Math("a(t) = " + sp.latex(a_sym)))
+display(Math("v(t) = " + sp.latex(v_sym)))
+display(Math("x(t) = " + sp.latex(x_sym)))
+
+# Convert symbolic expressions to numerical functions
+x_func = sp.lambdify(t_sym, x_sym, "numpy")
+v_func = sp.lambdify(t_sym, v_sym, "numpy")
+a_func = sp.lambdify(t_sym, a_sym, "numpy")
+
+# Generate numerical time values
+t = np.linspace(0, 5, 500)
+
+# Evaluate the physical quantities
+x = x_func(t)
+v = v_func(t)
+a = a_func(t)
+
+# Create three vertically arranged plots
+fig, ax = plt.subplots(3, 1, figsize=(8, 9),
+                       sharex=True)
+
+# Position
+ax[0].plot(t, x, color="blue", linewidth=2)
+ax[0].set_ylabel("Position (m)")
+ax[0].set_title("Position versus Time")
+ax[0].grid(True, alpha=0.3)
+
+# Velocity
+ax[1].plot(t, v, color="green", linewidth=2)
+ax[1].axhline(0, color="black", linewidth=0.8)
+ax[1].set_ylabel("Velocity (m/s)")
+ax[1].set_title("Velocity versus Time")
+ax[1].grid(True, alpha=0.3)
+
+# Acceleration
+ax[2].plot(t, a, color="darkred", linewidth=2)
+ax[2].axhline(0, color="black", linewidth=0.8)
+ax[2].set_ylabel("Acceleration (m/s²)")
+ax[2].set_xlabel("Time (s)")
+ax[2].set_title("Acceleration versus Time")
+ax[2].grid(True, alpha=0.3)
+
+fig.tight_layout()
+
+plt.show()</code></pre>
+<p><strong>Step 5 — Physical Interpretation</strong></p>
+<p>The acceleration changes sign when</p>
+<div class="math notranslate nohighlight">
+\[
+2t-4=0,
+\]</div>
+<p>giving</p>
+<div class="math notranslate nohighlight">
+\[
+t=2.0\;\text{s}.
+\]</div>
+<p>The velocity equals zero when</p>
+<div class="math notranslate nohighlight">
+\[
+t^2-4t+3=0.
+\]</div>
+<p>We can determine the corresponding times symbolically:</p>
+<pre><code>turning_times = sp.solve(sp.Eq(v_sym, 0), t_sym)
+
+print(turning_times)</code></pre>
+<p>Output:</p>
+<pre><code>[1, 3]</code></pre>
+<p>Therefore, the velocity equals zero at</p>
+<div class="math notranslate nohighlight">
+\[
+t_1=1.0\;\text{s}
+\]</div>
+<p>and</p>
+<div class="math notranslate nohighlight">
+\[
+t_2=3.0\;\text{s}.
+\]</div>
+<p>The velocity is positive between <span class="math notranslate nohighlight">\(t=0\)</span> and <span class="math notranslate nohighlight">\(t=1\)</span> s and again between <span class="math notranslate nohighlight">\(t=3\)</span> and <span class="math notranslate nohighlight">\(t=5\)</span> s. During these intervals, the object’s position increases.</p>
+<p>The velocity is negative between <span class="math notranslate nohighlight">\(t=1\)</span> and <span class="math notranslate nohighlight">\(t=3\)</span> s, meaning that the object’s position decreases during this interval.</p>
+<p>Since</p>
+<div class="math notranslate nohighlight">
+\[
+v(t)=\frac{dx}{dt},
+\]</div>
+<p>the instants at which the velocity changes sign correspond to turning points in the position graph. The position has a local maximum at <span class="math notranslate nohighlight">\(t=1\)</span> s and a local minimum at <span class="math notranslate nohighlight">\(t=3\)</span> s.</p>
+<p>Similarly, the time at which acceleration changes sign corresponds to a local minimum of the velocity function.</p>
+<p>This example demonstrates how mathematical relationships obtained through symbolic calculus provide direct insight into the behavior of scientific graphs.</p>
+</div>
+</details>
+</div>
+<hr style="height:2px;border-width:0;color:gray;background-color:gray">
+</section>
+<section id="d1-11-12-using-the-ai-architect-for-scientific-visualization">
+<h2>D1.11.12 Using the AI Architect for Scientific Visualization<a class="headerlink" href="#d1-11-12-using-the-ai-architect-for-scientific-visualization" title="Link to this heading">#</a></h2>
+<p>Scientific visualization can involve many computational details, including numerical sampling, axis formatting, line styles, legends, and figure organization. Rather than memorizing every available Matplotlib instruction, you are encouraged to use the AI Architect to assist with generating and customizing scientific graphs.</p>
+<p>Consider the following example of a structured request:</p>
+<blockquote>
+<div><p>Generate a Python script using NumPy and Matplotlib to visualize the position of an object described by <span class="math notranslate nohighlight">\(x(t)=2+3t+0.5t^2\)</span> over a time interval from zero to five seconds. Generate 500 equally spaced time values. Include a descriptive title, labeled axes with SI units, a blue line, and faint gridlines. Save the resulting graph as a high-resolution PNG image.</p>
+</div></blockquote>
+<p>This request clearly identifies the mathematical relationship, numerical interval, sampling resolution, physical units, and desired graphical presentation.</p>
+<p>The AI Architect can assist with:</p>
+<ul class="simple">
+<li><p>Generating mathematical function plots.</p></li>
+<li><p>Creating scatter plots of experimental measurements.</p></li>
+<li><p>Comparing theoretical models and experimental data.</p></li>
+<li><p>Customizing scientific graphical representations.</p></li>
+<li><p>Organizing multiple graphs using subplots.</p></li>
+<li><p>Generating publication-quality scientific figures.</p></li>
+<li><p>Identifying and correcting plotting errors.</p></li>
+<li><p>Exporting figures for scientific reports and presentations.</p></li>
+</ul>
+<p>However, you remain responsible for verifying that the graphical representation accurately communicates the underlying physical relationships.</p>
+<div style="background-color:#e6f0ff; border-left:6px solid #003366; padding:12px; border-radius:4px;">
+<h3 style="margin-top:0;">Scientific Graphing Checklist</h3>
+<p>Before accepting or presenting a computationally generated graph, consider the following questions:</p>
+<ul class="simple">
+<li><p>Does the graph represent the intended mathematical function or experimental data?</p></li>
+<li><p>Are the independent and dependent variables displayed on the appropriate axes?</p></li>
+<li><p>Are both axes clearly labeled with appropriate physical units?</p></li>
+<li><p>Is the numerical sampling resolution sufficient?</p></li>
+<li><p>Are the axis ranges appropriate for the physical quantities being investigated?</p></li>
+<li><p>Can different curves and data points be distinguished clearly?</p></li>
+<li><p>Does the graphical behavior make physical sense?</p></li>
+<li><p>Can important features of the graph be verified analytically or numerically?</p></li>
+<li><p>Is the graph communicating a mathematical prediction, an experimental observation, or a comparison between the two?</p></li>
+</ul>
+<p>A scientifically meaningful graph should communicate physical information accurately, clearly, and without requiring the reader to reconstruct the computational procedure used to generate it.</p>
+</div>
+<hr style="height:2px;border-width:0;color:gray;background-color:gray">
+</section>
+<section id="d1-11-13-summary">
+<h2>D1.11.13 Summary<a class="headerlink" href="#d1-11-13-summary" title="Link to this heading">#</a></h2>
+<p>In this section, we introduced scientific visualization as a fundamental component of computational physics. Using Matplotlib, we can transform numerical arrays into graphical representations that allow us to investigate mathematical relationships, compare physical models, examine experimental measurements, and communicate scientific results.</p>
+<p>The primary computational techniques introduced include:</p>
+<ul class="simple">
+<li><p>Importing and using Matplotlib.</p></li>
+<li><p>Creating mathematical function plots.</p></li>
+<li><p>Adding scientific axis labels, units, titles, and legends.</p></li>
+<li><p>Customizing line styles, colors, and markers.</p></li>
+<li><p>Displaying multiple mathematical relationships within a single graph.</p></li>
+<li><p>Controlling axis ranges and numerical sampling resolution.</p></li>
+<li><p>Generating scatter plots of experimental measurements.</p></li>
+<li><p>Comparing mathematical predictions with experimental observations.</p></li>
+<li><p>Organizing related graphical representations using subplots.</p></li>
+<li><p>Combining symbolic calculus with numerical arrays and scientific visualization.</p></li>
+<li><p>Saving and exporting scientific figures.</p></li>
+<li><p>Using the AI Architect to assist with scientific visualization.</p></li>
+</ul>
+<p>This section brings together many of the computational techniques introduced throughout Module D1. We can now formulate mathematical relationships, solve equations symbolically, perform differentiation and integration, evaluate functions numerically over entire intervals, and visualize the resulting physical behavior.</p>
+<p>These computational tools will become increasingly important as we move from mathematical exploration toward the investigation, modeling, and interpretation of physical systems throughout the remaining phases of the course.</p>
+<hr style="height:2px;border-width:0;color:gray;background-color:gray"></section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "Phys-Prof-Nielsen/modulearn",
+            ref: "main",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./Module-D1"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d1-11-1-motivation">D1.11.1 Motivation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d1-11-2-getting-started-with-matplotlib">D1.11.2 Getting Started with Matplotlib</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#our-first-scientific-plot">Our First Scientific Plot</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d1-11-3-components-of-a-scientific-graph">D1.11.3 Components of a Scientific Graph</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#adding-axis-labels-a-title-and-a-grid">Adding Axis Labels, a Title, and a Grid</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#independent-and-dependent-variables">Independent and Dependent Variables</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d1-11-4-customizing-curves-and-graphical-appearance">D1.11.4 Customizing Curves and Graphical Appearance</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#colors">Colors</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#line-styles">Line Styles</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#data-markers">Data Markers</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#transparency">Transparency</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d1-11-5-plotting-multiple-mathematical-relationships">D1.11.5 Plotting Multiple Mathematical Relationships</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d1-11-6-controlling-axis-ranges-and-plot-resolution">D1.11.6 Controlling Axis Ranges and Plot Resolution</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#controlling-the-displayed-axis-ranges">Controlling the Displayed Axis Ranges</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#controlling-the-number-of-sampled-values">Controlling the Number of Sampled Values</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d1-11-7-scatter-plots-of-experimental-measurements">D1.11.7 Scatter Plots of Experimental Measurements</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#comparing-function-plots-and-scatter-plots">Comparing Function Plots and Scatter Plots</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d1-11-8-comparing-mathematical-models-with-experimental-data">D1.11.8 Comparing Mathematical Models with Experimental Data</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d1-11-9-creating-multiple-graphs-using-subplots">D1.11.9 Creating Multiple Graphs Using Subplots</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#comparing-pyplot-and-object-oriented-plotting">Comparing pyplot and Object-Oriented Plotting</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d1-11-10-saving-scientific-figures">D1.11.10 Saving Scientific Figures</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#saving-a-graph-in-google-colab">Saving a Graph in Google Colab</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d1-11-11-computational-exploration-from-calculus-to-scientific-visualization">D1.11.11 Computational Exploration — From Calculus to Scientific Visualization</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d1-11-12-using-the-ai-architect-for-scientific-visualization">D1.11.12 Using the AI Architect for Scientific Visualization</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d1-11-13-summary">D1.11.13 Summary</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Kim Nielsen
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2023.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

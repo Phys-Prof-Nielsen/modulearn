@@ -1,0 +1,1997 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>D1.10 Working with NumPy Arrays &#8212; A Competency Approach to Introductory Physics</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+  
+  <link href="../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.8ecb98da25f57f5357bf6f572d296f466b2cfe2517ffebfabe82451661e28f02.css?v=6644e6bb" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Vibur" />
+    <link rel="stylesheet" type="text/css" href="../_static/jupyterlite_sphinx.css?v=f676e775" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../_static/save_cell.css?v=43dd4451" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script src="../_static/jupyterlite_sphinx.js?v=96e329c5"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=4a39c7ea"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'Module-D1/numpy-arrays';</script>
+    <script src="../_static/save_cell.js?v=d135a7b8"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="D1.12 Problems" href="problemsD1.html" />
+    <link rel="prev" title="D1.9 Computational Calculus with Python" href="calculus.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../intro.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/logo-D.png" class="logo__image only-light" alt="A Competency Approach to Introductory Physics - Home"/>
+    <script>document.write(`<img src="../_static/logo-D.png" class="logo__image only-dark" alt="A Competency Approach to Introductory Physics - Home"/>`);</script>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../intro.html">
+                    A Competency Approach to University Physics I: A Compendium to the D Exam
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Course Home</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference external" href="https://phys-prof-nielsen.github.io/modulearn/spheres/physics/university-physics-I/university-physics-I.html">University Physics I Main Page</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module D1 - Introduction to Python for Physics</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="LOC-D1.html">D1.0 Learning Outcomes – Introduction to Python for Physics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="intro-python.html">D1.1 Introduction to Python in Physics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="why-python.html">D1.2 Why We Use Python in Physics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="colab.html">D1.3 Getting Started with Google Colab</a></li>
+<li class="toctree-l1"><a class="reference internal" href="options.html">D1.4 Alternative Computational and Scientific Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pseudo-code.html">D1.5 Pseudocode: Planning Before Coding</a></li>
+<li class="toctree-l1"><a class="reference internal" href="python-calculator.html">D1.6 Using Python as a Scientific Calculator</a></li>
+<li class="toctree-l1"><a class="reference internal" href="importing.html">D1.7 Importing Libraries and Functions in Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="symbolic-math.html">D1.8 Symbolic Mathematics with SymPy and Mathematical Output</a></li>
+<li class="toctree-l1"><a class="reference internal" href="calculus.html">D1.9 Computational Calculus with Python</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">D1.10 Working with NumPy Arrays</a></li>
+<li class="toctree-l1"><a class="reference internal" href="problemsD1.html">D1.12 Problems</a></li>
+<li class="toctree-l1"><a class="reference internal" href="quiz-D1.html">D1.13 Interactive Self-Assessment Quiz</a></li>
+<li class="toctree-l1"><a class="reference internal" href="loc-assessment-D1.html">D1.14 Assessment – Introduction to Python for Physics</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module D2 - Foundation of Scientific Quantification</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../Module-D2/LOC-D2.html">D2.0 Learning Outcomes - Foundations of Scientific Quantification</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D2/Scientific_Method.html">D2.1 The Scientific Method</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D2/Unit_Conversion.html">D2.2 Units and Conversion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D2/Scientific_Notation.html">D2.3 Scientific Notation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D2/orders-magnitude-calculations.html">D2.4 Orders of Magnitude Calculations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D2/Significant_Figures.html">D2.5 Significant Figures</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D2/statistics.html">D2.6 Basic Statistics for Scientific Measurements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D2/basic-plots.html">D2.7 Basic Scientific Graphing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D2/problemsD2.html">D2.8 Problems</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D2/quiz-D2.html">D2.9 Interactive Self-Assessment Quiz</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D2/loc-assessment-D2.html">D2.10 Assessment - Foundation of Scientific Quantification</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module D3 - Impulse-Momentum Framework</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../Module-D3/LOC-D3.html">D3.0 Learning Outcomes - Impulse-Momentum Framework</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D3/point-particle.html">D3.1 Point Particle</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D3/momentum.html">D3.2 Linear Momentum</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D3/impulse.html">D3.3 Impulse — Momentum Change as the Fundamental Quantity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D3/impulse-momentum.html">D3.4 Impulse from Force Acting Through Time</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D3/conservation-momentum.html">D3.5 Conservation of Momentum</a></li>
+
+
+
+
+
+
+
+<li class="toctree-l1"><a class="reference internal" href="../Module-D3/problemsD3.html">D3.6 Problems</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D3/quiz-D3.html">D3.7 Interactive Self-Assessment Quiz</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D3/loc-assessment-D3.html">D3.8 Assessment - Impulse-Momentum</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module D4 - Work-Energy Framework</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../Module-D4/LOC-D4.html">D4.0 Learning Outcomes — Work–Energy Framework</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D4/kinetic-energy.html">D4.1 Kinetic Energy</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D4/work.html">D4.2 Work</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D4/work-energy.html">D4.3 Work–Energy: Force Acting Through Displacement</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D4/work-energy-graph.html">D4.4 Force–Displacement Graphs and Work</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D4/conservation-kinetic-energy.html">D4.5 Conservation of Kinetic Energy (Two-Particle Systems)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D4/grav-potential-energy.html">D4.6 Gravitational Potential Energy</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D4/mechanical-energy.html">D4.7 Mechanical Energy and the Work–Energy Theorem</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D4/power.html">D4.8 Power: Rate of Energy Transfer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D4/problemsD4.html">D4.9 Problems</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D4/quiz-D4.html">D4.10 Interactive Self-Assessment Quiz</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D4/loc-assessment-D4.html">D4.11 Assessment - Work-Energy</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module D5 - Kinematics and Emergence of Newtons Second Law</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../Module-D5/LOC-D5.html">D5.0 Learning Outcomes — Kinematics and the Emergence of Newton’s Second Law</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D5/basics-kinematics.html">D5.1 Kinematics in One Dimension</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D5/derived-equations.html">D5.2 Derived Kinematic Equations (Constant Acceleration)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D5/newtons-second-law.html">D5.3 Newton’s Second Law as a Special Case of the Impulse–Momentum Theorem</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D5/problemsD5.html">D5.4 Problems</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D5/quiz-D5.html">D5.5 Interactive Self-Assessment Quiz</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D5/loc-assessment-D5.html">D5.6 Assessment - Kinematics and Newton’s 2nd Law</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module D6 - Basic Oscillations and Waves</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../Module-D6/LOC-D6.html"><strong>D6.0 Learning Outcomes — Oscillations and Traveling Waves</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D6/basic-oscillations.html">D6.1 Basic Oscillations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D6/basic-waves.html">D6.2 Basic Waves</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D6/problemsD6.html">D6.3 Problems</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D6/quiz-D6.html">D6.4 Interactive Self-Assessment Quiz</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D6/loc-assessment-D6.html">D6.5 Assessment - Oscillations and Traveling Waves</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module D7 - Foundations of Thermodynamics</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../Module-D7/LOC-D7.html">D7.0 Learning Outcomes — Foundations of Thermodynamics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D7/temperature.html">D7.1 Temperature</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D7/thermal-expansion.html">D7.2 Thermal Expansion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D7/heat.html">D7.3 Heat</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D7/heat-transfer.html">D7.4 Methods of Heat Transfer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D7/first-law-thermo.html">D7.5 The First Law of Thermodynamics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D7/problemsD7.html">D7.6 Problems</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D7/quiz-D7.html">D7.7 Interactive Self-Assessment Quiz</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D7/loc-assessment-D7.html">D7.8 Assessment - Foundations of Thermodynamics</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module D8 - Advanced Topics (Optional)</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../Module-D8/taylor-series.html">D8.1 Advanced Topic A — Taylor Expansions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D8/complex.html">D8.2 Advanced Topic A — Complex Numbers as a Physics Tool</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-launch-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Launch interactive content">
+    <i class="fas fa-rocket"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://colab.research.google.com/github/Phys-Prof-Nielsen/modulearn/blob/main/books/university-physics-I-D/Module-D1/numpy-arrays.ipynb" target="_blank"
+   class="btn btn-sm dropdown-item"
+   title="Launch on Colab"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  
+    <img alt="Colab logo" src="../_static/images/logo_colab.png">
+  </span>
+<span class="btn__text-container">Colab</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="initThebeSBT()"
+  class="btn btn-sm btn-launch-thebe dropdown-item"
+  title="Launch Thebe"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-play"></i>
+  </span>
+<span class="btn__text-container">Live Code</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/Module-D1/numpy-arrays.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>D1.10 Working with NumPy Arrays</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d1-10-1-motivation">D1.10.1 Motivation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d1-10-2-what-is-a-numerical-array">D1.10.2 What Is a Numerical Array?</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#arrays-and-physical-quantities">Arrays and Physical Quantities</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d1-10-3-python-lists-versus-numpy-arrays">D1.10.3 Python Lists Versus NumPy Arrays</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d1-10-4-creating-numpy-arrays">D1.10.4 Creating NumPy Arrays</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#method-1-creating-arrays-from-known-values">Method 1 — Creating Arrays from Known Values</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#method-2-generating-arrays-using-arange">Method 2 — Generating Arrays Using arange()</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#method-3-generating-arrays-using-linspace">Method 3 — Generating Arrays Using linspace()</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#comparing-arange-and-linspace">Comparing arange() and linspace()</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#method-4-creating-arrays-of-zeros-ones-or-identical-values">Method 4 — Creating Arrays of Zeros, Ones, or Identical Values</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d1-10-5-array-properties-indexing-and-slicing">D1.10.5 Array Properties, Indexing, and Slicing</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#determining-the-size-of-an-array">Determining the Size of an Array</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#accessing-individual-elements">Accessing Individual Elements</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#modifying-array-elements">Modifying Array Elements</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#extracting-portions-of-arrays-slicing">Extracting Portions of Arrays — Slicing</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#selecting-values-using-a-condition">Selecting Values Using a Condition</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d1-10-6-mathematical-operations-on-numerical-arrays">D1.10.6 Mathematical Operations on Numerical Arrays</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#operations-between-a-scalar-and-an-array">Operations Between a Scalar and an Array</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#operations-between-two-arrays">Operations Between Two Arrays</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#applying-mathematical-functions-to-arrays">Applying Mathematical Functions to Arrays</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d1-10-7-evaluating-physical-relationships-over-a-range-of-values">D1.10.7 Evaluating Physical Relationships over a Range of Values</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#increasing-the-number-of-sampled-values">Increasing the Number of Sampled Values</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d1-10-8-extracting-information-from-numerical-arrays">D1.10.8 Extracting Information from Numerical Arrays</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#identifying-corresponding-independent-variables">Identifying Corresponding Independent Variables</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d1-10-9-connecting-symbolic-mathematics-with-numerical-arrays">D1.10.9 Connecting Symbolic Mathematics with Numerical Arrays</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d1-10-10-computational-exploration-using-numpy-arrays">D1.10.10 Computational Exploration Using NumPy Arrays</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d1-10-11-using-the-ai-architect-with-numerical-arrays">D1.10.11 Using the AI Architect with Numerical Arrays</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d1-10-12-summary">D1.10.12 Summary</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="d1-10-working-with-numpy-arrays">
+<h1>D1.10 Working with NumPy Arrays<a class="headerlink" href="#d1-10-working-with-numpy-arrays" title="Link to this heading">#</a></h1>
+<hr style="height:2px;border-width:0;color:gray;background-color:gray">
+<section id="d1-10-1-motivation">
+<h2>D1.10.1 Motivation<a class="headerlink" href="#d1-10-1-motivation" title="Link to this heading">#</a></h2>
+<p>Throughout the previous sections, we have primarily used Python to evaluate mathematical expressions at individual numerical values. However, when investigating physical systems, we are often interested in how a physical quantity changes over an entire range of values rather than at a single instant or position.</p>
+<p>For example, consider the position of an object moving along a coordinate axis:</p>
+<div class="math notranslate nohighlight">
+\[
+x(t)=x_0+v_0t+\frac{1}{2}at^2.
+\]</div>
+<p>We could evaluate this mathematical relationship individually at several different times. However, if we wanted to determine the position at hundreds or thousands of different times, repeatedly performing individual calculations would be inefficient and impractical.</p>
+<p>NumPy provides a powerful computational tool known as a <strong>numerical array</strong>, which allows us to organize collections of numerical values and perform mathematical operations on entire collections simultaneously.</p>
+<p>Some applications of numerical arrays in physics include:</p>
+<ul class="simple">
+<li><p>Evaluating position, velocity, and acceleration over a time interval.</p></li>
+<li><p>Representing collections of experimental measurements.</p></li>
+<li><p>Evaluating mathematical functions over a range of independent variables.</p></li>
+<li><p>Investigating the influence of changing physical parameters.</p></li>
+<li><p>Organizing numerical results for scientific visualization.</p></li>
+<li><p>Implementing numerical differentiation and integration.</p></li>
+<li><p>Developing computational models and simulations.</p></li>
+</ul>
+<p>Numerical arrays provide an important transition from using Python as an advanced scientific calculator to using Python as a scientific computing environment. They will also provide the foundation for generating scientific plots in the next section.</p>
+<hr style="height:2px;border-width:0;color:gray;background-color:gray">
+</section>
+<section id="d1-10-2-what-is-a-numerical-array">
+<h2>D1.10.2 What Is a Numerical Array?<a class="headerlink" href="#d1-10-2-what-is-a-numerical-array" title="Link to this heading">#</a></h2>
+<p>A numerical array is an organized collection of numerical values. Each individual value within an array is referred to as an <strong>element</strong>, and its location within the array is identified by an <strong>index</strong>.</p>
+<p>Consider the following collection of numerical values:</p>
+<div class="math notranslate nohighlight">
+\[
+2,\quad 4,\quad 6,\quad 8,\quad 10.
+\]</div>
+<p>Rather than assigning each value to a separate Python variable, we can store the entire collection in a single NumPy array.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="n">A</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">10</span><span class="p">])</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">A</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Output:</p>
+<pre><code>[ 2  4  6  8 10]</code></pre>
+<p>The variable <code class="docutils literal notranslate"><span class="pre">A</span></code> now represents an entire collection of five numerical values rather than an individual numerical quantity. This allows us to access individual elements, modify their values, and perform mathematical operations on the complete collection.</p>
+<section id="arrays-and-physical-quantities">
+<h3>Arrays and Physical Quantities<a class="headerlink" href="#arrays-and-physical-quantities" title="Link to this heading">#</a></h3>
+<p>Consider a series of position measurements obtained at different times.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-right"><p>Time (s)</p></th>
+<th class="head text-right"><p>Position (m)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-right"><p>0.0</p></td>
+<td class="text-right"><p>1.0</p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p>1.0</p></td>
+<td class="text-right"><p>3.2</p></td>
+</tr>
+<tr class="row-even"><td class="text-right"><p>2.0</p></td>
+<td class="text-right"><p>5.1</p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p>3.0</p></td>
+<td class="text-right"><p>7.3</p></td>
+</tr>
+<tr class="row-even"><td class="text-right"><p>4.0</p></td>
+<td class="text-right"><p>9.0</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>We can represent these measurements using two separate NumPy arrays.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="c1"># Time measurements in seconds</span>
+<span class="n">t</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">,</span> <span class="mf">3.0</span><span class="p">,</span> <span class="mf">4.0</span><span class="p">])</span>
+
+<span class="c1"># Position measurements in meters</span>
+<span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">3.2</span><span class="p">,</span> <span class="mf">5.1</span><span class="p">,</span> <span class="mf">7.3</span><span class="p">,</span> <span class="mf">9.0</span><span class="p">])</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Time:&quot;</span><span class="p">,</span> <span class="n">t</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Position:&quot;</span><span class="p">,</span> <span class="n">x</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Output:</p>
+<pre><code>Time: [0. 1. 2. 3. 4.]
+Position: [1.  3.2 5.1 7.3 9. ]</code></pre>
+<p>Each element of the position array corresponds to the element with the same index in the time array. For example, the third element of the position array represents the position measured at the time identified by the third element of the time array.</p>
+<p>This organization of corresponding numerical values will become particularly important when processing experimental measurements and generating scientific plots.</p>
+<div style="background-color:#e6f0ff; border-left:6px solid #003366; padding:12px; border-radius:4px;">
+<h3 style="margin-top:0;">An Array Is a Collection, Not Necessarily a Physical Vector</h3>
+<p>A numerical array provides a mathematical and computational way of organizing quantities. Although arrays can be used to represent physical vectors, not every numerical array represents a vector in the physical sense.</p>
+<p>For example, the array</p>
+<pre><code>temperature = np.array([20.1, 20.5, 21.3, 22.0])</code></pre>
+<p>might contain four temperature measurements obtained at different times. These measurements are scalar physical quantities rather than components of a four-dimensional physical vector.</p>
+<p>Throughout Phase D, we will primarily use arrays to organize numerical values associated with one-dimensional physical systems and collections of measurements. We will return to arrays as representations of physical vectors in Phase C.</p>
+</div>
+<hr style="height:2px;border-width:0;color:gray;background-color:gray">
+</section>
+</section>
+<section id="d1-10-3-python-lists-versus-numpy-arrays">
+<h2>D1.10.3 Python Lists Versus NumPy Arrays<a class="headerlink" href="#d1-10-3-python-lists-versus-numpy-arrays" title="Link to this heading">#</a></h2>
+<p>Python provides a built-in data structure known as a <strong>list</strong>, which allows us to store collections of different objects. Although Python lists and NumPy arrays may appear similar when displayed, they behave differently when mathematical operations are performed.</p>
+<p>A Python list can be defined as:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">A_list</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">]</span>
+</pre></div>
+</div>
+<p>A NumPy array containing the same numerical values can be defined as:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="n">A_array</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">])</span>
+</pre></div>
+</div>
+<p>Consider what happens when we multiply each collection by a factor of two.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="mi">2</span><span class="o">*</span><span class="n">A_list</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="mi">2</span><span class="o">*</span><span class="n">A_array</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Output:</p>
+<pre><code>[1, 2, 3, 4, 1, 2, 3, 4]
+[2 4 6 8]</code></pre>
+<p>Multiplying a Python list by an integer repeats the contents of the list. Multiplying a NumPy array by a numerical value instead performs the multiplication on each individual element.</p>
+<p>Similarly, adding two Python lists combines their contents, whereas adding two compatible NumPy arrays performs element-wise addition.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="n">A_list</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">]</span>
+<span class="n">B_list</span> <span class="o">=</span> <span class="p">[</span><span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">6</span><span class="p">]</span>
+
+<span class="n">A_array</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">A_list</span><span class="p">)</span>
+<span class="n">B_array</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">B_list</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">A_list</span> <span class="o">+</span> <span class="n">B_list</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">A_array</span> <span class="o">+</span> <span class="n">B_array</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Output:</p>
+<pre><code>[1, 2, 3, 4, 5, 6]
+[5 7 9]</code></pre>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Feature</p></th>
+<th class="head"><p>Python List</p></th>
+<th class="head"><p>NumPy Array</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Stores a collection of values</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-odd"><td><p>Can contain different types of objects</p></td>
+<td><p>Yes</p></td>
+<td><p>Normally uses a common data type</p></td>
+</tr>
+<tr class="row-even"><td><p>Multiplication by an integer</p></td>
+<td><p>Repeats elements</p></td>
+<td><p>Multiplies numerical elements</p></td>
+</tr>
+<tr class="row-odd"><td><p>Addition of two collections</p></td>
+<td><p>Concatenates lists</p></td>
+<td><p>Adds corresponding elements</p></td>
+</tr>
+<tr class="row-even"><td><p>Supports element-wise mathematical functions</p></td>
+<td><p>Not directly</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-odd"><td><p>Suitable for scientific numerical calculations</p></td>
+<td><p>Limited</p></td>
+<td><p>Yes</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div style="background-color:#fde8e7; border-left:6px solid #b71c1c; padding:12px; border-radius:4px;">
+<h3 style="margin-top:0;">Danger — Lists and Arrays Behave Differently</h3>
+<p>Python lists and NumPy arrays are not interchangeable when performing mathematical calculations. Since both can contain collections of numerical values, it is easy to overlook the differences in their computational behavior.</p>
+<p>For numerical physics calculations involving collections of values, we will primarily use NumPy arrays. If your numerical values are initially stored in a Python list, you can convert the list into a NumPy array using:</p>
+<pre><code>A = np.array(A_list)</code></pre>
+<p>This ensures that subsequent mathematical operations behave according to NumPy’s numerical array rules.</p>
+</div>
+<hr style="height:2px;border-width:0;color:gray;background-color:gray">
+</section>
+<section id="d1-10-4-creating-numpy-arrays">
+<h2>D1.10.4 Creating NumPy Arrays<a class="headerlink" href="#d1-10-4-creating-numpy-arrays" title="Link to this heading">#</a></h2>
+<p>NumPy provides several convenient functions for generating numerical arrays. The appropriate function depends on whether we already know the individual numerical values, want to specify the spacing between values, or want to specify the total number of values within an interval.</p>
+<section id="method-1-creating-arrays-from-known-values">
+<h3>Method 1 — Creating Arrays from Known Values<a class="headerlink" href="#method-1-creating-arrays-from-known-values" title="Link to this heading">#</a></h3>
+<p>The <code class="docutils literal notranslate"><span class="pre">np.array()</span></code> function allows us to create an array from a collection of explicitly specified values. This approach is particularly useful when working with experimental measurements or a predetermined collection of numerical quantities.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="n">mass</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">2.1</span><span class="p">,</span> <span class="mf">2.3</span><span class="p">,</span> <span class="mf">2.2</span><span class="p">,</span> <span class="mf">2.5</span><span class="p">,</span> <span class="mf">2.4</span><span class="p">])</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">mass</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Output:</p>
+<pre><code>[2.1 2.3 2.2 2.5 2.4]</code></pre>
+<p>The values do not need to be equally spaced, making this approach particularly suitable for measured quantities.</p>
+</section>
+<section id="method-2-generating-arrays-using-arange">
+<h3>Method 2 — Generating Arrays Using arange()<a class="headerlink" href="#method-2-generating-arrays-using-arange" title="Link to this heading">#</a></h3>
+<p>The function <code class="docutils literal notranslate"><span class="pre">np.arange()</span></code> generates numerical values using a specified starting value, stopping value, and spacing between successive elements.</p>
+<p>The general structure is:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">A</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">start</span><span class="p">,</span> <span class="n">stop</span><span class="p">,</span> <span class="n">step</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>For example:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="n">t</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">t</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Output:</p>
+<pre><code>[0 2 4 6 8]</code></pre>
+<p>The array begins at zero and increases in steps of two. The stopping value of 10 is not included because <code class="docutils literal notranslate"><span class="pre">np.arange()</span></code> normally generates values up to, but not including, the specified stopping value.</p>
+<p>Some additional examples are:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Python Instruction</p></th>
+<th class="head"><p>Generated Values</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">np.arange(0,</span> <span class="pre">5,</span> <span class="pre">1)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[0</span> <span class="pre">1</span> <span class="pre">2</span> <span class="pre">3</span> <span class="pre">4]</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">np.arange(1,</span> <span class="pre">6,</span> <span class="pre">1)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[1</span> <span class="pre">2</span> <span class="pre">3</span> <span class="pre">4</span> <span class="pre">5]</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">np.arange(0,</span> <span class="pre">10,</span> <span class="pre">3)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[0</span> <span class="pre">3</span> <span class="pre">6</span> <span class="pre">9]</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">np.arange(5,</span> <span class="pre">0,</span> <span class="pre">-1)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[5</span> <span class="pre">4</span> <span class="pre">3</span> <span class="pre">2</span> <span class="pre">1]</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The function is particularly convenient when the spacing between successive numerical values is the primary quantity of interest.</p>
+</section>
+<section id="method-3-generating-arrays-using-linspace">
+<h3>Method 3 — Generating Arrays Using linspace()<a class="headerlink" href="#method-3-generating-arrays-using-linspace" title="Link to this heading">#</a></h3>
+<p>The function <code class="docutils literal notranslate"><span class="pre">np.linspace()</span></code> generates a specified number of equally spaced numerical values between a starting and ending value.</p>
+<p>The general structure is:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">A</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="n">start</span><span class="p">,</span> <span class="n">stop</span><span class="p">,</span> <span class="n">number</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>For example:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="n">t</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">6</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">t</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Output:</p>
+<pre><code>[ 0.  2.  4.  6.  8. 10.]</code></pre>
+<p>Unlike <code class="docutils literal notranslate"><span class="pre">np.arange()</span></code>, the function <code class="docutils literal notranslate"><span class="pre">np.linspace()</span></code> includes both the starting and ending values by default.</p>
+<p>The spacing between successive elements is determined by</p>
+<div class="math notranslate nohighlight">
+\[
+\Delta x=\frac{x_{\text{max}}-x_{\text{min}}}{N-1},
+\]</div>
+<p>where <span class="math notranslate nohighlight">\(N\)</span> is the total number of elements and <span class="math notranslate nohighlight">\(N&gt;1\)</span>.</p>
+<p>For the previous example,</p>
+<div class="math notranslate nohighlight">
+\[
+\Delta t=\frac{10-0}{6-1}=2\;\text{s}.
+\]</div>
+<p>The function <code class="docutils literal notranslate"><span class="pre">np.linspace()</span></code> is particularly useful when evaluating mathematical functions over predetermined intervals, especially when preparing data for scientific visualization.</p>
+</section>
+<section id="comparing-arange-and-linspace">
+<h3>Comparing arange() and linspace()<a class="headerlink" href="#comparing-arange-and-linspace" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Feature</p></th>
+<th class="head"><p><code class="docutils literal notranslate"><span class="pre">np.arange()</span></code></p></th>
+<th class="head"><p><code class="docutils literal notranslate"><span class="pre">np.linspace()</span></code></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Starting value</p></td>
+<td><p>Specified</p></td>
+<td><p>Specified</p></td>
+</tr>
+<tr class="row-odd"><td><p>Stopping value</p></td>
+<td><p>Normally excluded</p></td>
+<td><p>Included by default</p></td>
+</tr>
+<tr class="row-even"><td><p>Spacing between elements</p></td>
+<td><p>Specified</p></td>
+<td><p>Calculated</p></td>
+</tr>
+<tr class="row-odd"><td><p>Number of elements</p></td>
+<td><p>Determined from spacing</p></td>
+<td><p>Specified</p></td>
+</tr>
+<tr class="row-even"><td><p>Typical application</p></td>
+<td><p>Generating values with a prescribed step size</p></td>
+<td><p>Sampling a mathematical function over an interval</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div style="background-color:#fde8e7; border-left:6px solid #b71c1c; padding:12px; border-radius:4px;">
+<h3 style="margin-top:0;">Danger — The Third Argument Has Different Meanings</h3>
+<p>Consider the following two Python instructions:</p>
+<pre><code>A = np.arange(0, 10, 5)
+
+B = np.linspace(0, 10, 5)
+
+print(A)
+print(B)</code></pre>
+<p>Output:</p>
+<pre><code>[0 5]
+[ 0.   2.5  5.   7.5 10. ]</code></pre>
+<p>In the first instruction, the value 5 represents the spacing between successive elements. In the second instruction, the value 5 represents the total number of elements.</p>
+<p>When using <code class="docutils literal notranslate"><span class="pre">np.arange()</span></code> with non-integer step sizes, floating-point rounding can also affect the number of generated values near the stopping value.</p>
+<p>For generating a specified number of values over a known interval, <code class="docutils literal notranslate"><span class="pre">np.linspace()</span></code> is generally the more convenient and predictable approach.</p>
+</div>
+</section>
+<section id="method-4-creating-arrays-of-zeros-ones-or-identical-values">
+<h3>Method 4 — Creating Arrays of Zeros, Ones, or Identical Values<a class="headerlink" href="#method-4-creating-arrays-of-zeros-ones-or-identical-values" title="Link to this heading">#</a></h3>
+<p>NumPy also provides functions for creating arrays containing predetermined initial values. These are particularly useful when preparing computational variables that will be populated or modified later in a calculation.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="n">A</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>
+<span class="n">B</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>
+<span class="n">C</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mf">9.81</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">A</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">B</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">C</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Output:</p>
+<pre><code>[0. 0. 0. 0. 0.]
+[1. 1. 1. 1. 1.]
+[9.81 9.81 9.81 9.81 9.81]</code></pre>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Function</p></th>
+<th class="head"><p>Purpose</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">np.zeros(N)</span></code></p></td>
+<td><p>Creates an array containing <span class="math notranslate nohighlight">\(N\)</span> zeros.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">np.ones(N)</span></code></p></td>
+<td><p>Creates an array containing <span class="math notranslate nohighlight">\(N\)</span> ones.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">np.full(N,</span> <span class="pre">value)</span></code></p></td>
+<td><p>Creates an array containing <span class="math notranslate nohighlight">\(N\)</span> copies of a specified value.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>These functions will become particularly useful when we begin developing numerical simulations and representing constant physical quantities over time intervals.</p>
+<div style="background-color:#e8f5e9; border-left:5px solid #006633; padding:12px; border-radius:4px; margin-top:16px;">
+<h3 style="margin-top:0;">Box Activity 1 — Generating Time Arrays</h3>
+<p>In a computational investigation, we want to evaluate the motion of an object over a time interval extending from <span class="math notranslate nohighlight">\(t=0\)</span> to <span class="math notranslate nohighlight">\(t=5\)</span> s.</p>
+<p><strong>Step 1 — Specify the Time Interval</strong></p>
+<p>Use <code class="docutils literal notranslate"><span class="pre">np.linspace()</span></code> to generate 11 equally spaced time values, including both <span class="math notranslate nohighlight">\(t=0\)</span> and <span class="math notranslate nohighlight">\(t=5\)</span> s.</p>
+<p><strong>Step 2 — Determine the Time Spacing</strong></p>
+<p>Calculate the expected spacing between successive time values analytically and verify that the generated array has the expected spacing.</p>
+<p><strong>Step 3 — Generate the Same Array Using arange()</strong></p>
+<p>Use <code class="docutils literal notranslate"><span class="pre">np.arange()</span></code> to generate the same collection of time values. Pay particular attention to the interpretation of the stopping value.</p>
+<p><strong>Step 4 — Increase the Resolution</strong></p>
+<p>Use <code class="docutils literal notranslate"><span class="pre">np.linspace()</span></code> to generate 101 time values over the same interval and determine the new spacing between successive time values.</p>
+<details>
+<summary style="background-color:#006633; color:white; padding:8px; border-radius:4px; cursor:pointer;">
+Solution — Generating Time Arrays
+</summary>
+<div style="background-color:#e8f5e9; padding:12px; border-radius:4px; margin-top:6px;">
+<p><strong>Python Implementation</strong></p>
+<pre style="background-color:#f5f5f5; padding:12px; border-radius:4px;"><code>import numpy as np
+
+# Generate 11 equally spaced time values
+t1 = np.linspace(0, 5, 11)
+
+# Calculate spacing
+dt1 = t1[1] - t1[0]
+
+print("Time values:", t1)
+print(f"Time spacing = {dt1:.2f} s")
+
+# Generate the equivalent array using arange
+t2 = np.arange(0, 5.5, 0.5)
+
+print("Time values using arange:", t2)
+
+# Increase the number of time values
+t3 = np.linspace(0, 5, 101)
+
+dt3 = t3[1] - t3[0]
+
+print(f"New time spacing = {dt3:.2f} s")</code></pre>
+<p><strong>Initial Time Array</strong></p>
+<pre><code>[0.  0.5 1.  1.5 2.  2.5 3.  3.5 4.  4.5 5. ]</code></pre>
+<p>The spacing between successive elements is</p>
+<div class="math notranslate nohighlight">
+\[
+\Delta t=\frac{5-0}{11-1}=0.50\;\text{s}.
+\]</div>
+<p>Increasing the number of time values to 101 gives</p>
+<div class="math notranslate nohighlight">
+\[
+\Delta t=\frac{5-0}{101-1}=0.05\;\text{s}.
+\]</div>
+<p>Increasing the number of sampled values while keeping the same time interval decreases the spacing between successive values. This concept will become particularly important when developing scientific plots and investigating numerical approximations.</p>
+</div>
+</details>
+</div>
+<hr style="height:2px;border-width:0;color:gray;background-color:gray">
+</section>
+</section>
+<section id="d1-10-5-array-properties-indexing-and-slicing">
+<h2>D1.10.5 Array Properties, Indexing, and Slicing<a class="headerlink" href="#d1-10-5-array-properties-indexing-and-slicing" title="Link to this heading">#</a></h2>
+<p>Once a numerical array has been created, we frequently need to determine how many elements it contains, access individual values, or extract a particular portion of the array.</p>
+<p>These operations become especially important when processing experimental measurements or determining specific results from a computational investigation.</p>
+<section id="determining-the-size-of-an-array">
+<h3>Determining the Size of an Array<a class="headerlink" href="#determining-the-size-of-an-array" title="Link to this heading">#</a></h3>
+<p>NumPy arrays contain several properties that provide information about their numerical structure.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="n">A</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">10</span><span class="p">])</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Number of elements:&quot;</span><span class="p">,</span> <span class="n">A</span><span class="o">.</span><span class="n">size</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Shape:&quot;</span><span class="p">,</span> <span class="n">A</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Number of dimensions:&quot;</span><span class="p">,</span> <span class="n">A</span><span class="o">.</span><span class="n">ndim</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Output:</p>
+<pre><code>Number of elements: 5
+Shape: (5,)
+Number of dimensions: 1</code></pre>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Property or Function</p></th>
+<th class="head"><p>Meaning</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">A.size</span></code></p></td>
+<td><p>Total number of elements.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">A.shape</span></code></p></td>
+<td><p>Number of elements along each array axis.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">A.ndim</span></code></p></td>
+<td><p>Number of array dimensions.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">len(A)</span></code></p></td>
+<td><p>Number of elements along the first array axis.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Throughout this section, we will work primarily with one-dimensional arrays, for which <code class="docutils literal notranslate"><span class="pre">A.size</span></code> and <code class="docutils literal notranslate"><span class="pre">len(A)</span></code> provide the same numerical result.</p>
+</section>
+<section id="accessing-individual-elements">
+<h3>Accessing Individual Elements<a class="headerlink" href="#accessing-individual-elements" title="Link to this heading">#</a></h3>
+<p>Python uses <strong>zero-based indexing</strong>, meaning that the first element of an array has index zero rather than index one.</p>
+<p>Consider the array:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">A</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">50</span><span class="p">])</span>
+</pre></div>
+</div>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Index</p></th>
+<th class="head text-right"><p>0</p></th>
+<th class="head text-right"><p>1</p></th>
+<th class="head text-right"><p>2</p></th>
+<th class="head text-right"><p>3</p></th>
+<th class="head text-right"><p>4</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Element</p></td>
+<td class="text-right"><p>10</p></td>
+<td class="text-right"><p>20</p></td>
+<td class="text-right"><p>30</p></td>
+<td class="text-right"><p>40</p></td>
+<td class="text-right"><p>50</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>We access individual elements by specifying their index within square brackets.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="n">A</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">A</span><span class="p">[</span><span class="mi">2</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">A</span><span class="p">[</span><span class="mi">4</span><span class="p">])</span>
+</pre></div>
+</div>
+<p>Output:</p>
+<pre><code>10
+30
+50</code></pre>
+<p>Negative indices allow us to access elements relative to the end of the array.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="n">A</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">A</span><span class="p">[</span><span class="o">-</span><span class="mi">2</span><span class="p">])</span>
+</pre></div>
+</div>
+<p>Output:</p>
+<pre><code>50
+40</code></pre>
+<p>This is particularly convenient when accessing the final value of a physical quantity without needing to know the total number of elements in the array.</p>
+</section>
+<section id="modifying-array-elements">
+<h3>Modifying Array Elements<a class="headerlink" href="#modifying-array-elements" title="Link to this heading">#</a></h3>
+<p>Individual elements of a NumPy array can be modified by assigning a new numerical value to the corresponding index.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="n">A</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">50</span><span class="p">])</span>
+
+<span class="n">A</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span> <span class="o">=</span> <span class="mi">35</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">A</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Output:</p>
+<pre><code>[10 20 35 40 50]</code></pre>
+<p>When defining arrays containing integers, NumPy typically stores the elements using an integer data type. If we want to store fractional values, it is good practice to create the array using floating-point values or explicitly specify the numerical type.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">A</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">50</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>This ensures that subsequent assignments can retain fractional numerical values.</p>
+</section>
+<section id="extracting-portions-of-arrays-slicing">
+<h3>Extracting Portions of Arrays — Slicing<a class="headerlink" href="#extracting-portions-of-arrays-slicing" title="Link to this heading">#</a></h3>
+<p>Slicing allows us to extract a collection of elements from an existing numerical array.</p>
+<p>The general slicing structure is:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">A</span><span class="p">[</span><span class="n">start</span><span class="p">:</span><span class="n">stop</span><span class="p">:</span><span class="n">step</span><span class="p">]</span>
+</pre></div>
+</div>
+<p>The starting index is included, while the stopping index is excluded.</p>
+<p>Consider the following array:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">A</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">60</span><span class="p">])</span>
+</pre></div>
+</div>
+<p>Some examples of slicing are:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Python Expression</p></th>
+<th class="head"><p>Result</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">A[1:4]</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[20</span> <span class="pre">30</span> <span class="pre">40]</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">A[:3]</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[10</span> <span class="pre">20</span> <span class="pre">30]</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">A[3:]</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[40</span> <span class="pre">50</span> <span class="pre">60]</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">A[::2]</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[10</span> <span class="pre">30</span> <span class="pre">50]</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">A[-2:]</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[50</span> <span class="pre">60]</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">A[::-1]</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[60</span> <span class="pre">50</span> <span class="pre">40</span> <span class="pre">30</span> <span class="pre">20</span> <span class="pre">10]</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Slicing becomes particularly useful when selecting portions of experimental datasets, restricting an investigation to a particular time interval, or extracting numerical values for further analysis.</p>
+</section>
+<section id="selecting-values-using-a-condition">
+<h3>Selecting Values Using a Condition<a class="headerlink" href="#selecting-values-using-a-condition" title="Link to this heading">#</a></h3>
+<p>NumPy also allows us to select array elements that satisfy a particular mathematical condition. This provides a convenient way of extracting physically relevant portions of a dataset.</p>
+<p>For example:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="n">t</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">])</span>
+<span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">9</span><span class="p">,</span> <span class="mi">11</span><span class="p">])</span>
+
+<span class="n">selected</span> <span class="o">=</span> <span class="n">t</span> <span class="o">&gt;=</span> <span class="mi">3</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">selected</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">t</span><span class="p">[</span><span class="n">selected</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">x</span><span class="p">[</span><span class="n">selected</span><span class="p">])</span>
+</pre></div>
+</div>
+<p>Output:</p>
+<pre><code>[False False False  True  True  True]
+[3 4 5]
+[ 7  9 11]</code></pre>
+<p>The expression <code class="docutils literal notranslate"><span class="pre">t</span> <span class="pre">&gt;=</span> <span class="pre">3</span></code> produces a Boolean array identifying which time values satisfy the specified condition. Applying this same Boolean array to the position measurements selects the corresponding position values.</p>
+<p>This technique is known as <strong>Boolean indexing</strong> and will become particularly useful when extracting relevant portions of experimental datasets.</p>
+<hr style="height:2px;border-width:0;color:gray;background-color:gray">
+</section>
+</section>
+<section id="d1-10-6-mathematical-operations-on-numerical-arrays">
+<h2>D1.10.6 Mathematical Operations on Numerical Arrays<a class="headerlink" href="#d1-10-6-mathematical-operations-on-numerical-arrays" title="Link to this heading">#</a></h2>
+<p>One of the major advantages of NumPy is its ability to perform mathematical operations on entire numerical arrays without requiring us to explicitly calculate each individual result.</p>
+<p>Consider the array</p>
+<div class="math notranslate nohighlight">
+\[
+A=[1,\;2,\;3,\;4].
+\]</div>
+<p>If we multiply the array by a factor of two, every element is multiplied by the same numerical value:</p>
+<div class="math notranslate nohighlight">
+\[
+2A=[2,\;4,\;6,\;8].
+\]</div>
+<p>The corresponding Python implementation is:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="n">A</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">])</span>
+
+<span class="n">B</span> <span class="o">=</span> <span class="mi">2</span><span class="o">*</span><span class="n">A</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">B</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Output:</p>
+<pre><code>[2 4 6 8]</code></pre>
+<p>This ability to perform mathematical operations on complete arrays is referred to as <strong>vectorized computation</strong>. Here, the word vectorized refers to the computational implementation rather than necessarily implying that the array represents a physical vector.</p>
+<section id="operations-between-a-scalar-and-an-array">
+<h3>Operations Between a Scalar and an Array<a class="headerlink" href="#operations-between-a-scalar-and-an-array" title="Link to this heading">#</a></h3>
+<p>Consider the NumPy array:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">A</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">])</span>
+</pre></div>
+</div>
+<p>The following operations are performed on every individual element.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Python Expression</p></th>
+<th class="head"><p>Result</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">A</span> <span class="pre">+</span> <span class="pre">2</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[3</span> <span class="pre">4</span> <span class="pre">5</span> <span class="pre">6]</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">A</span> <span class="pre">-</span> <span class="pre">1</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[0</span> <span class="pre">1</span> <span class="pre">2</span> <span class="pre">3]</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">3*A</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[3</span> <span class="pre">6</span> <span class="pre">9</span> <span class="pre">12]</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">A/2</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[0.5</span> <span class="pre">1.</span> <span class="pre">1.5</span> <span class="pre">2.]</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">A**2</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[1</span> <span class="pre">4</span> <span class="pre">9</span> <span class="pre">16]</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">1/A</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[1.</span> <span class="pre">0.5</span> <span class="pre">0.333...</span> <span class="pre">0.25]</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The mathematical operations closely resemble those used in ordinary scalar calculations. The difference is that each operation is now performed on the entire collection of numerical values.</p>
+</section>
+<section id="operations-between-two-arrays">
+<h3>Operations Between Two Arrays<a class="headerlink" href="#operations-between-two-arrays" title="Link to this heading">#</a></h3>
+<p>Consider two arrays containing the same number of elements:</p>
+<div class="math notranslate nohighlight">
+\[
+A=[1,\;2,\;3]
+\]</div>
+<p>and</p>
+<div class="math notranslate nohighlight">
+\[
+B=[4,\;5,\;6].
+\]</div>
+<p>When adding or subtracting the arrays, NumPy performs the operation between corresponding elements.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="n">A</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">])</span>
+<span class="n">B</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">6</span><span class="p">])</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">A</span> <span class="o">+</span> <span class="n">B</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">A</span> <span class="o">-</span> <span class="n">B</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">A</span> <span class="o">*</span> <span class="n">B</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">A</span> <span class="o">/</span> <span class="n">B</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Output:</p>
+<pre><code>[5 7 9]
+[-3 -3 -3]
+[ 4 10 18]
+[0.25 0.4  0.5 ]</code></pre>
+<p>For example, the multiplication operation produces</p>
+<div class="math notranslate nohighlight">
+\[
+A*B=[1(4),\;2(5),\;3(6)]
+\]</div>
+<p>and therefore</p>
+<div class="math notranslate nohighlight">
+\[
+A*B=[4,\;10,\;18].
+\]</div>
+<p>This operation is known as element-wise multiplication. It should not be confused with a physical vector dot product, which will be introduced in Phase C.</p>
+<div style="background-color:#fde8e7; border-left:6px solid #b71c1c; padding:12px; border-radius:4px;">
+<h3 style="margin-top:0;">Danger — Array Dimensions and Corresponding Elements</h3>
+<p>When performing element-wise mathematical operations involving two one-dimensional arrays, the arrays generally need to contain the same number of corresponding elements.</p>
+<p>For example:</p>
+<pre><code>A = np.array([1, 2, 3])
+B = np.array([4, 5])
+
+print(A + B)</code></pre>
+<p>Python produces a shape compatibility error because the numerical arrays cannot be combined element by element.</p>
+<p>NumPy supports more general rules known as broadcasting, which allow certain differently shaped arrays to interact mathematically. However, for our initial scientific investigations, we will primarily use numerical arrays containing corresponding values with matching shapes.</p>
+<p>Even when two arrays have compatible shapes, it is your responsibility to ensure that their corresponding elements represent physically related quantities.</p>
+</div>
+</section>
+<section id="applying-mathematical-functions-to-arrays">
+<h3>Applying Mathematical Functions to Arrays<a class="headerlink" href="#applying-mathematical-functions-to-arrays" title="Link to this heading">#</a></h3>
+<p>The mathematical functions provided by NumPy can also be applied directly to numerical arrays. Each mathematical function is evaluated separately for every element within the array.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="n">A</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">9</span><span class="p">,</span> <span class="mi">16</span><span class="p">,</span> <span class="mi">25</span><span class="p">])</span>
+
+<span class="n">B</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">A</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">B</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Output:</p>
+<pre><code>[1. 2. 3. 4. 5.]</code></pre>
+<p>This approach can be used with many of the mathematical functions introduced in D1.7.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Python Function</p></th>
+<th class="head"><p>Operation Applied to Each Element</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">np.sqrt(A)</span></code></p></td>
+<td><p>Square root</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">np.abs(A)</span></code></p></td>
+<td><p>Absolute value</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">np.sin(A)</span></code></p></td>
+<td><p>Sine</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">np.cos(A)</span></code></p></td>
+<td><p>Cosine</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">np.exp(A)</span></code></p></td>
+<td><p>Exponential</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">np.log(A)</span></code></p></td>
+<td><p>Natural logarithm</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>For example, consider evaluating the sine function at five equally spaced angular values between zero and <span class="math notranslate nohighlight">\(2\pi\)</span>.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="n">theta</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="o">*</span><span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="p">,</span> <span class="mi">5</span><span class="p">)</span>
+
+<span class="n">y</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">theta</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="mi">6</span><span class="p">))</span>
+</pre></div>
+</div>
+<p>Output:</p>
+<pre><code>[ 0.  1.  0. -1. -0.]</code></pre>
+<p>The <code class="docutils literal notranslate"><span class="pre">np.round()</span></code> function is used here only to simplify the displayed result. The original array <code class="docutils literal notranslate"><span class="pre">y</span></code> retains the numerical values obtained from the calculation.</p>
+<p>Tiny discrepancies from the expected mathematical zeros can occur because of the finite precision of floating-point arithmetic.</p>
+<hr style="height:2px;border-width:0;color:gray;background-color:gray">
+</section>
+</section>
+<section id="d1-10-7-evaluating-physical-relationships-over-a-range-of-values">
+<h2>D1.10.7 Evaluating Physical Relationships over a Range of Values<a class="headerlink" href="#d1-10-7-evaluating-physical-relationships-over-a-range-of-values" title="Link to this heading">#</a></h2>
+<p>One of the most important applications of numerical arrays is the evaluation of mathematical relationships over entire intervals.</p>
+<p>Consider an object moving along a coordinate axis with constant acceleration. Its position and velocity are described by</p>
+<div class="math notranslate nohighlight">
+\[
+x(t)=x_0+v_0t+\frac{1}{2}at^2
+\]</div>
+<p>and</p>
+<div class="math notranslate nohighlight">
+\[
+v(t)=v_0+at.
+\]</div>
+<p>Instead of evaluating these mathematical relationships at an individual time, we can create an array of time values and evaluate the corresponding position and velocity for every time simultaneously.</p>
+<div style="background-color:#e0f2f1; border-left:6px solid #00695c; padding:14px; border-radius:4px;">
+<h3 style="margin-top:0;">Example — Computing Position and Velocity Arrays</h3>
+<p>Consider an object with initial position</p>
+<div class="math notranslate nohighlight">
+\[
+x_0=1.0\;\text{m},
+\]</div>
+<p>initial velocity</p>
+<div class="math notranslate nohighlight">
+\[
+v_0=2.0\;\text{m/s},
+\]</div>
+<p>and constant acceleration</p>
+<div class="math notranslate nohighlight">
+\[
+a=3.0\;\text{m/s}^2.
+\]</div>
+<p>Determine the position and velocity of the object at one-second intervals between <span class="math notranslate nohighlight">\(t=0\)</span> and <span class="math notranslate nohighlight">\(t=5\)</span> s.</p>
+<p><strong>Step 1 — Develop the Pseudocode</strong></p>
+<pre><code># Import NumPy
+
+# Define initial position
+# Define initial velocity
+# Define acceleration
+
+# Generate an array of time values
+
+# Calculate corresponding positions
+# Calculate corresponding velocities
+
+# Display the numerical arrays</code></pre>
+<p><strong>Step 2 — Implement the Mathematical Relationships</strong></p>
+<pre style="background-color:#f5f5f5; padding:12px; border-radius:4px;"><code>import numpy as np
+
+# Define physical quantities
+x0 = 1.0      # m
+v0 = 2.0      # m/s
+a = 3.0       # m/s²
+
+# Generate time values
+t = np.linspace(0, 5, 6)
+
+# Calculate position and velocity arrays
+x = x0 + v0*t + 0.5*a*t**2
+v = v0 + a*t
+
+# Display results
+print("Time (s):", t)
+print("Position (m):", x)
+print("Velocity (m/s):", v)</code></pre>
+<p><strong>Step 3 — Examine the Computational Results</strong></p>
+<pre><code>Time (s): [0. 1. 2. 3. 4. 5.]
+Position (m): [ 1.   4.5 11.  20.5 33.  48.5]
+Velocity (m/s): [ 2.  5.  8. 11. 14. 17.]</code></pre>
+<p>The corresponding numerical values can be organized into a table.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-right"><p>Time (s)</p></th>
+<th class="head text-right"><p>Position (m)</p></th>
+<th class="head text-right"><p>Velocity (m/s)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-right"><p>0.0</p></td>
+<td class="text-right"><p>1.0</p></td>
+<td class="text-right"><p>2.0</p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p>1.0</p></td>
+<td class="text-right"><p>4.5</p></td>
+<td class="text-right"><p>5.0</p></td>
+</tr>
+<tr class="row-even"><td class="text-right"><p>2.0</p></td>
+<td class="text-right"><p>11.0</p></td>
+<td class="text-right"><p>8.0</p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p>3.0</p></td>
+<td class="text-right"><p>20.5</p></td>
+<td class="text-right"><p>11.0</p></td>
+</tr>
+<tr class="row-even"><td class="text-right"><p>4.0</p></td>
+<td class="text-right"><p>33.0</p></td>
+<td class="text-right"><p>14.0</p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p>5.0</p></td>
+<td class="text-right"><p>48.5</p></td>
+<td class="text-right"><p>17.0</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Notice that we did not need to repeat the position or velocity calculation for each individual time value. NumPy automatically evaluated the mathematical expressions for every element of the time array.</p>
+</div>
+<section id="increasing-the-number-of-sampled-values">
+<h3>Increasing the Number of Sampled Values<a class="headerlink" href="#increasing-the-number-of-sampled-values" title="Link to this heading">#</a></h3>
+<p>Suppose we now want to determine the position and velocity at 1001 equally spaced times over the same five-second interval.</p>
+<p>We only need to modify the instruction that generates the time array:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">t</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">1001</span><span class="p">)</span>
+
+<span class="n">x</span> <span class="o">=</span> <span class="n">x0</span> <span class="o">+</span> <span class="n">v0</span><span class="o">*</span><span class="n">t</span> <span class="o">+</span> <span class="mf">0.5</span><span class="o">*</span><span class="n">a</span><span class="o">*</span><span class="n">t</span><span class="o">**</span><span class="mi">2</span>
+<span class="n">v</span> <span class="o">=</span> <span class="n">v0</span> <span class="o">+</span> <span class="n">a</span><span class="o">*</span><span class="n">t</span><span class="o">**</span><span class="mi">1</span>
+</pre></div>
+</div>
+<p>The same mathematical relationships now generate 1001 corresponding position and velocity values. This ability to evaluate mathematical relationships efficiently over large collections of numerical values is fundamental to scientific visualization and computational modeling.</p>
+<div style="background-color:#e6f0ff; border-left:6px solid #003366; padding:12px; border-radius:4px;">
+<h3 style="margin-top:0;">Continuous Physical Relationships and Discrete Numerical Values</h3>
+<p>A mathematical function such as</p>
+<div class="math notranslate nohighlight">
+\[
+x(t)=x_0+v_0t+\frac{1}{2}at^2
+\]</div>
+<p>describes the position of an object continuously throughout its domain.</p>
+<p>A NumPy array, however, contains a finite collection of numerical values representing samples of that mathematical relationship at selected times.</p>
+<p>Increasing the number of sampled values allows us to represent the behavior of the mathematical relationship more densely. It does not change the underlying physical model or automatically improve the accuracy of the model itself.</p>
+<p>This distinction between continuous mathematical functions and discrete computational representations will become increasingly important when we begin investigating numerical methods.</p>
+</div>
+<hr style="height:2px;border-width:0;color:gray;background-color:gray">
+</section>
+</section>
+<section id="d1-10-8-extracting-information-from-numerical-arrays">
+<h2>D1.10.8 Extracting Information from Numerical Arrays<a class="headerlink" href="#d1-10-8-extracting-information-from-numerical-arrays" title="Link to this heading">#</a></h2>
+<p>Once numerical arrays have been generated, we may want to determine particular properties of the collection rather than examining every individual element.</p>
+<p>NumPy provides several convenient functions for extracting information from numerical arrays.</p>
+<p>Consider the following temperature measurements:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="n">T</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">21.2</span><span class="p">,</span> <span class="mf">21.5</span><span class="p">,</span> <span class="mf">21.3</span><span class="p">,</span> <span class="mf">21.8</span><span class="p">,</span> <span class="mf">22.0</span><span class="p">])</span>
+</pre></div>
+</div>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>NumPy Function</p></th>
+<th class="head"><p>Purpose</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">np.min(T)</span></code></p></td>
+<td><p>Determines the minimum value.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">np.max(T)</span></code></p></td>
+<td><p>Determines the maximum value.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">np.sum(T)</span></code></p></td>
+<td><p>Calculates the sum of the elements.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">np.mean(T)</span></code></p></td>
+<td><p>Calculates the arithmetic mean.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">np.argmin(T)</span></code></p></td>
+<td><p>Determines the index of the first minimum value.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">np.argmax(T)</span></code></p></td>
+<td><p>Determines the index of the first maximum value.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">np.diff(T)</span></code></p></td>
+<td><p>Calculates differences between consecutive elements.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>For example:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Minimum temperature = </span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">min</span><span class="p">(</span><span class="n">T</span><span class="p">)</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> °C&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Maximum temperature = </span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">T</span><span class="p">)</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> °C&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Mean temperature = </span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">T</span><span class="p">)</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> °C&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Output:</p>
+<pre><code>Minimum temperature = 21.2 °C
+Maximum temperature = 22.0 °C
+Mean temperature = 21.56 °C</code></pre>
+<p>We will investigate statistical quantities and their physical interpretation in considerably more detail in Module D2. For now, these functions illustrate how NumPy allows us to extract useful information directly from collections of numerical values.</p>
+<section id="identifying-corresponding-independent-variables">
+<h3>Identifying Corresponding Independent Variables<a class="headerlink" href="#identifying-corresponding-independent-variables" title="Link to this heading">#</a></h3>
+<p>Suppose we have measured the temperature of a system at several different times and want to determine when the maximum measured temperature occurred.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="n">t</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">40</span><span class="p">])</span>
+<span class="n">T</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">21.2</span><span class="p">,</span> <span class="mf">21.5</span><span class="p">,</span> <span class="mf">21.3</span><span class="p">,</span> <span class="mf">21.8</span><span class="p">,</span> <span class="mf">22.0</span><span class="p">])</span>
+
+<span class="c1"># Identify index of maximum temperature</span>
+<span class="n">index_max</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">argmax</span><span class="p">(</span><span class="n">T</span><span class="p">)</span>
+
+<span class="c1"># Extract corresponding physical quantities</span>
+<span class="n">T_max</span> <span class="o">=</span> <span class="n">T</span><span class="p">[</span><span class="n">index_max</span><span class="p">]</span>
+<span class="n">t_max</span> <span class="o">=</span> <span class="n">t</span><span class="p">[</span><span class="n">index_max</span><span class="p">]</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Maximum temperature = </span><span class="si">{</span><span class="n">T_max</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> °C&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Corresponding time = </span><span class="si">{</span><span class="n">t_max</span><span class="si">}</span><span class="s2"> s&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Output:</p>
+<pre><code>Maximum temperature = 22.0 °C
+Corresponding time = 40 s</code></pre>
+<p>By identifying the index associated with the maximum temperature, we can access the corresponding element in the time array. This ability to extract related physical quantities using their shared index is particularly useful when analyzing measurements and computational results.</p>
+<hr style="height:2px;border-width:0;color:gray;background-color:gray">
+</section>
+</section>
+<section id="d1-10-9-connecting-symbolic-mathematics-with-numerical-arrays">
+<h2>D1.10.9 Connecting Symbolic Mathematics with Numerical Arrays<a class="headerlink" href="#d1-10-9-connecting-symbolic-mathematics-with-numerical-arrays" title="Link to this heading">#</a></h2>
+<p>In the previous sections, we used SymPy to construct mathematical expressions, solve equations, and perform symbolic differentiation and integration. NumPy, on the other hand, allows us to evaluate mathematical relationships over collections of numerical values efficiently.</p>
+<p>It is therefore useful to establish a computational bridge between symbolic and numerical representations of mathematical functions.</p>
+<p>SymPy provides the function <code class="docutils literal notranslate"><span class="pre">sp.lambdify()</span></code>, which converts a symbolic mathematical expression into a callable numerical function.</p>
+<p>The general computational structure is:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">numerical_function</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">lambdify</span><span class="p">(</span><span class="n">variable</span><span class="p">,</span> <span class="n">expression</span><span class="p">,</span> <span class="s2">&quot;numpy&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The resulting numerical function can subsequently be evaluated using individual numerical values or NumPy arrays.</p>
+<div style="background-color:#e0f2f1; border-left:6px solid #00695c; padding:14px; border-radius:4px;">
+<h3 style="margin-top:0;">Example — From Symbolic Calculus to Numerical Arrays</h3>
+<p>Consider the position of an object described by</p>
+<div class="math notranslate nohighlight">
+\[
+x(t)=2t^3+3t^2+4t+1.
+\]</div>
+<p>Using symbolic differentiation, we obtain the velocity and acceleration relationships:</p>
+<div class="math notranslate nohighlight">
+\[
+v(t)=6t^2+6t+4
+\]</div>
+<p>and</p>
+<div class="math notranslate nohighlight">
+\[
+a(t)=12t+6.
+\]</div>
+<p>Our objective is to determine the position, velocity, and acceleration at several different times without manually rewriting the symbolic derivatives as NumPy expressions.</p>
+<p><strong>Step 1 — Construct the Symbolic Mathematical Model</strong></p>
+<pre style="background-color:#f5f5f5; padding:12px; border-radius:4px;"><code>import sympy as sp
+import numpy as np
+
+# Define symbolic time
+t_sym = sp.symbols('t')
+
+# Define symbolic position
+x_sym = 2*t_sym**3 + 3*t_sym**2 + 4*t_sym + 1
+
+# Determine symbolic velocity and acceleration
+v_sym = sp.diff(x_sym, t_sym)
+a_sym = sp.diff(v_sym, t_sym)</code></pre>
+<p><strong>Step 2 — Convert to Numerical Functions</strong></p>
+<pre><code>x_func = sp.lambdify(t_sym, x_sym, "numpy")
+v_func = sp.lambdify(t_sym, v_sym, "numpy")
+a_func = sp.lambdify(t_sym, a_sym, "numpy")</code></pre>
+<p><strong>Step 3 — Generate Numerical Time Values</strong></p>
+<pre><code>t = np.linspace(0, 4, 5)</code></pre>
+<p><strong>Step 4 — Evaluate the Numerical Functions</strong></p>
+<pre><code>x = x_func(t)
+v = v_func(t)
+a = a_func(t)
+
+print("Time:", t)
+print("Position:", x)
+print("Velocity:", v)
+print("Acceleration:", a)</code></pre>
+<p>The resulting numerical arrays are:</p>
+<pre><code>Time: [0. 1. 2. 3. 4.]
+Position: [  1.  10.  37.  94. 193.]
+Velocity: [  4.  16.  40.  76. 124.]
+Acceleration: [ 6. 18. 30. 42. 54.]</code></pre>
+<p>This computational approach combines the analytical capabilities of SymPy with the numerical efficiency of NumPy. The physical model is initially constructed symbolically, differentiated analytically, and subsequently evaluated over an entire collection of numerical values.</p>
+</div>
+<div style="background-color:#e6f0ff; border-left:6px solid #003366; padding:12px; border-radius:4px; margin-top:16px;">
+<h3 style="margin-top:0;">Our Symbolic-to-Numerical Computational Workflow</h3>
+<p>A particularly powerful computational strategy in physics is to combine several mathematical and computational tools within the same investigation.</p>
+<ol class="arabic simple">
+<li><p>Establish the mathematical model.</p></li>
+<li><p>Define symbolic variables and expressions using SymPy.</p></li>
+<li><p>Perform symbolic differentiation, integration, or equation solving.</p></li>
+<li><p>Convert the resulting expressions into numerical functions.</p></li>
+<li><p>Generate arrays of numerical values using NumPy.</p></li>
+<li><p>Evaluate the numerical functions over the desired interval.</p></li>
+<li><p>Analyze and visualize the resulting numerical arrays.</p></li>
+</ol>
+<p>This approach allows us to preserve the mathematical structure of a physical model while taking advantage of efficient numerical computation.</p>
+<p>In the next section, we will extend this workflow by introducing Matplotlib to visualize the resulting mathematical relationships.</p>
+</div>
+<hr style="height:2px;border-width:0;color:gray;background-color:gray">
+</section>
+<section id="d1-10-10-computational-exploration-using-numpy-arrays">
+<h2>D1.10.10 Computational Exploration Using NumPy Arrays<a class="headerlink" href="#d1-10-10-computational-exploration-using-numpy-arrays" title="Link to this heading">#</a></h2>
+<div style="background-color:#e8f5e9; border-left:5px solid #006633; padding:12px; border-radius:4px;">
+<h3 style="margin-top:0;">Box Activity 2 — Investigating an Oscillating Object</h3>
+<p>Consider an object undergoing oscillatory motion along a single coordinate axis. Its position is described by</p>
+<div class="math notranslate nohighlight">
+\[
+x(t)=A\cos(\omega t),
+\]</div>
+<p>where the amplitude is</p>
+<div class="math notranslate nohighlight">
+\[
+A=0.25\;\text{m}
+\]</div>
+<p>and the angular frequency is</p>
+<div class="math notranslate nohighlight">
+\[
+\omega=2\pi\;\text{rad/s}.
+\]</div>
+<p>Our objective is to determine the position, velocity, and acceleration of the object over a complete oscillation.</p>
+<p><strong>Step 1 — Develop the Computational Strategy</strong></p>
+<p>Write pseudocode describing how you will use symbolic differentiation to determine the velocity and acceleration from the position function.</p>
+<p><strong>Step 2 — Determine the Symbolic Relationships</strong></p>
+<p>Use SymPy to determine symbolic expressions for</p>
+<div class="math notranslate nohighlight">
+\[
+v(t)=\frac{dx}{dt}
+\]</div>
+<p>and</p>
+<div class="math notranslate nohighlight">
+\[
+a(t)=\frac{d^2x}{dt^2}.
+\]</div>
+<p><strong>Step 3 — Generate a Time Array</strong></p>
+<p>Generate an array of nine equally spaced time values between <span class="math notranslate nohighlight">\(t=0\)</span> and <span class="math notranslate nohighlight">\(t=1.0\)</span> s.</p>
+<p><strong>Step 4 — Evaluate the Mathematical Relationships</strong></p>
+<p>Use <code class="docutils literal notranslate"><span class="pre">sp.lambdify()</span></code> to convert the symbolic expressions into numerical functions. Evaluate the position, velocity, and acceleration functions over the time array.</p>
+<p><strong>Step 5 — Extract Information from the Arrays</strong></p>
+<p>Determine the following quantities:</p>
+<ul class="simple">
+<li><p>Maximum position.</p></li>
+<li><p>Minimum position.</p></li>
+<li><p>Maximum speed.</p></li>
+<li><p>Maximum magnitude of acceleration.</p></li>
+</ul>
+<p><strong>Step 6 — Explore the Physical Model</strong></p>
+<p>Double the amplitude while keeping the angular frequency constant. Predict how the maximum position, maximum speed, and maximum magnitude of acceleration will change before executing the modified calculation.</p>
+<details>
+<summary style="background-color:#006633; color:white; padding:8px; border-radius:4px; cursor:pointer;">
+Solution — Investigating an Oscillating Object
+</summary>
+<div style="background-color:#e8f5e9; padding:12px; border-radius:4px; margin-top:6px;">
+<p><strong>Step 1 — Symbolic Mathematical Relationships</strong></p>
+<p>Starting with the position function</p>
+<div class="math notranslate nohighlight">
+\[
+x(t)=A\cos(\omega t),
+\]</div>
+<p>we obtain the velocity by differentiation:</p>
+<div class="math notranslate nohighlight">
+\[
+v(t)=-A\omega\sin(\omega t).
+\]</div>
+<p>Differentiating again gives the acceleration:</p>
+<div class="math notranslate nohighlight">
+\[
+a(t)=-A\omega^2\cos(\omega t).
+\]</div>
+<p><strong>Python Implementation</strong></p>
+<pre style="background-color:#f5f5f5; padding:12px; border-radius:4px;"><code>import sympy as sp
+import numpy as np
+
+from IPython.display import display, Math
+
+# Define symbolic quantities
+t_sym, A, omega = sp.symbols('t A omega')
+
+# Construct symbolic expressions
+x_sym = A*sp.cos(omega*t_sym)
+v_sym = sp.diff(x_sym, t_sym)
+a_sym = sp.diff(v_sym, t_sym)
+
+# Display symbolic relationships
+display(Math("x(t) = " + sp.latex(x_sym)))
+display(Math("v(t) = " + sp.latex(v_sym)))
+display(Math("a(t) = " + sp.latex(a_sym)))
+
+# Convert to numerical functions
+x_func = sp.lambdify((t_sym, A, omega), x_sym, "numpy")
+v_func = sp.lambdify((t_sym, A, omega), v_sym, "numpy")
+a_func = sp.lambdify((t_sym, A, omega), a_sym, "numpy")
+
+# Define numerical physical parameters
+A_value = 0.25
+omega_value = 2*np.pi
+
+# Generate time array
+t = np.linspace(0, 1, 9)
+
+# Evaluate numerical functions
+x = x_func(t, A_value, omega_value)
+v = v_func(t, A_value, omega_value)
+a = a_func(t, A_value, omega_value)
+
+# Display numerical arrays
+print("Time:", t)
+print("Position:", np.round(x, 3))
+print("Velocity:", np.round(v, 3))
+print("Acceleration:", np.round(a, 3))
+
+# Extract maximum and minimum values
+print(f"Maximum position = {np.max(x):.3f} m")
+print(f"Minimum position = {np.min(x):.3f} m")
+print(f"Maximum speed = {np.max(np.abs(v)):.3f} m/s")
+print(f"Maximum acceleration magnitude = {np.max(np.abs(a)):.3f} m/s²")</code></pre>
+<p><strong>Numerical Results</strong></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Physical Quantity</p></th>
+<th class="head text-right"><p>Result</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Maximum position</p></td>
+<td class="text-right"><p>0.250 m</p></td>
+</tr>
+<tr class="row-odd"><td><p>Minimum position</p></td>
+<td class="text-right"><p>-0.250 m</p></td>
+</tr>
+<tr class="row-even"><td><p>Maximum speed</p></td>
+<td class="text-right"><p>1.571 m/s</p></td>
+</tr>
+<tr class="row-odd"><td><p>Maximum acceleration magnitude</p></td>
+<td class="text-right"><p>9.870 m/s²</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>In this particular example, the selected time values include the instants at which the mathematical functions reach their extrema. In general, the maximum of a numerical array is the maximum among the sampled values and may not exactly equal the maximum of the continuous function.</p>
+<p><strong>Physical Interpretation</strong></p>
+<p>From the symbolic relationships, we can identify the maximum magnitudes:</p>
+<div class="math notranslate nohighlight">
+\[
+|x|_{\text{max}}=A,
+\]</div>
+<div class="math notranslate nohighlight">
+\[
+|v|_{\text{max}}=A\omega,
+\]</div>
+<p>and</p>
+<div class="math notranslate nohighlight">
+\[
+|a|_{\text{max}}=A\omega^2.
+\]</div>
+<p>All three quantities are directly proportional to the amplitude when the angular frequency is held constant.</p>
+<p>Doubling the amplitude to 0.50 m therefore produces:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Physical Quantity</p></th>
+<th class="head text-right"><p>Original Amplitude</p></th>
+<th class="head text-right"><p>Doubled Amplitude</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Maximum position (m)</p></td>
+<td class="text-right"><p>0.250</p></td>
+<td class="text-right"><p>0.500</p></td>
+</tr>
+<tr class="row-odd"><td><p>Maximum speed (m/s)</p></td>
+<td class="text-right"><p>1.571</p></td>
+<td class="text-right"><p>3.142</p></td>
+</tr>
+<tr class="row-even"><td><p>Maximum acceleration magnitude (m/s²)</p></td>
+<td class="text-right"><p>9.870</p></td>
+<td class="text-right"><p>19.739</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The computational exploration confirms the prediction obtained from the symbolic mathematical relationships. This illustrates how symbolic mathematics and numerical computation can work together to strengthen our physical understanding.</p>
+</div>
+</details>
+</div>
+<hr style="height:2px;border-width:0;color:gray;background-color:gray">
+</section>
+<section id="d1-10-11-using-the-ai-architect-with-numerical-arrays">
+<h2>D1.10.11 Using the AI Architect with Numerical Arrays<a class="headerlink" href="#d1-10-11-using-the-ai-architect-with-numerical-arrays" title="Link to this heading">#</a></h2>
+<p>As computational investigations become more sophisticated, numerical arrays allow us to generate and process large collections of numerical values with relatively little programming. The AI Architect can assist with implementing these calculations, selecting appropriate NumPy functions, and identifying more efficient computational approaches.</p>
+<p>Consider the following example of a structured computational request:</p>
+<blockquote>
+<div><p>Generate a Python script that creates an array of 101 equally spaced time values between zero and five seconds. Use the constant-acceleration equations to calculate corresponding position and velocity arrays for an object with initial position 2.0 m, initial velocity 3.0 m/s, and acceleration 1.5 m/s². Display the initial and final positions and velocities, including appropriate physical units.</p>
+</div></blockquote>
+<p>Notice that the request identifies the physical model, numerical parameters, desired computational resolution, mathematical task, and required output. This provides the AI Architect with sufficient information to develop an appropriate computational implementation.</p>
+<p>When examining AI-generated scripts involving NumPy arrays, consider the following questions:</p>
+<ul class="simple">
+<li><p>Do the numerical arrays represent the intended physical quantities?</p></li>
+<li><p>Are the starting and ending values correct?</p></li>
+<li><p>Is the spacing between sampled values appropriate?</p></li>
+<li><p>Do corresponding arrays contain compatible numbers of elements?</p></li>
+<li><p>Are mathematical operations performed element by element as intended?</p></li>
+<li><p>Are the underlying mathematical relationships and physical units correct?</p></li>
+<li><p>Can the computational results be verified using individual analytical calculations?</p></li>
+</ul>
+<p>You should also examine whether the generated code is unnecessarily complicated. Many mathematical operations that might otherwise require repetitive instructions or programming loops can be implemented more directly using NumPy array operations.</p>
+<hr style="height:2px;border-width:0;color:gray;background-color:gray">
+</section>
+<section id="d1-10-12-summary">
+<h2>D1.10.12 Summary<a class="headerlink" href="#d1-10-12-summary" title="Link to this heading">#</a></h2>
+<p>In this section, we introduced NumPy arrays as computational representations of collections of numerical values. This allows us to extend individual numerical calculations into computational investigations involving entire intervals, experimental datasets, and mathematical relationships.</p>
+<p>The primary computational concepts introduced include:</p>
+<ul class="simple">
+<li><p>Creating and representing numerical arrays.</p></li>
+<li><p>Distinguishing Python lists from NumPy arrays.</p></li>
+<li><p>Generating arrays using <code class="docutils literal notranslate"><span class="pre">np.array()</span></code>, <code class="docutils literal notranslate"><span class="pre">np.arange()</span></code>, and <code class="docutils literal notranslate"><span class="pre">np.linspace()</span></code>.</p></li>
+<li><p>Creating arrays containing repeated or predetermined values.</p></li>
+<li><p>Determining array size, shape, and dimensionality.</p></li>
+<li><p>Accessing individual elements using indexing.</p></li>
+<li><p>Extracting portions of arrays using slicing and Boolean indexing.</p></li>
+<li><p>Performing element-wise mathematical operations.</p></li>
+<li><p>Applying mathematical functions to entire numerical arrays.</p></li>
+<li><p>Evaluating physical relationships over specified intervals.</p></li>
+<li><p>Extracting numerical information from collections of values.</p></li>
+<li><p>Converting symbolic expressions into numerical functions using <code class="docutils literal notranslate"><span class="pre">sp.lambdify()</span></code>.</p></li>
+<li><p>Combining symbolic mathematics and numerical computation.</p></li>
+<li><p>Using the AI Architect to implement array-based computational investigations.</p></li>
+</ul>
+<p>Numerical arrays provide the foundation for scientific visualization, data analysis, and numerical modeling. Their importance will continue to increase as we investigate more sophisticated physical systems throughout the course.</p>
+<p>In the next section, we will introduce Matplotlib, which allows us to transform these collections of numerical values into scientific graphs. Rather than examining long collections of numerical results directly, we will learn to visualize mathematical relationships and use graphical representations to develop physical insight.</p>
+<hr style="height:2px;border-width:0;color:gray;background-color:gray"></section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "Phys-Prof-Nielsen/modulearn",
+            ref: "main",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./Module-D1"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="calculus.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">D1.9 Computational Calculus with Python</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="problemsD1.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">D1.12 Problems</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d1-10-1-motivation">D1.10.1 Motivation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d1-10-2-what-is-a-numerical-array">D1.10.2 What Is a Numerical Array?</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#arrays-and-physical-quantities">Arrays and Physical Quantities</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d1-10-3-python-lists-versus-numpy-arrays">D1.10.3 Python Lists Versus NumPy Arrays</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d1-10-4-creating-numpy-arrays">D1.10.4 Creating NumPy Arrays</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#method-1-creating-arrays-from-known-values">Method 1 — Creating Arrays from Known Values</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#method-2-generating-arrays-using-arange">Method 2 — Generating Arrays Using arange()</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#method-3-generating-arrays-using-linspace">Method 3 — Generating Arrays Using linspace()</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#comparing-arange-and-linspace">Comparing arange() and linspace()</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#method-4-creating-arrays-of-zeros-ones-or-identical-values">Method 4 — Creating Arrays of Zeros, Ones, or Identical Values</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d1-10-5-array-properties-indexing-and-slicing">D1.10.5 Array Properties, Indexing, and Slicing</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#determining-the-size-of-an-array">Determining the Size of an Array</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#accessing-individual-elements">Accessing Individual Elements</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#modifying-array-elements">Modifying Array Elements</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#extracting-portions-of-arrays-slicing">Extracting Portions of Arrays — Slicing</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#selecting-values-using-a-condition">Selecting Values Using a Condition</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d1-10-6-mathematical-operations-on-numerical-arrays">D1.10.6 Mathematical Operations on Numerical Arrays</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#operations-between-a-scalar-and-an-array">Operations Between a Scalar and an Array</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#operations-between-two-arrays">Operations Between Two Arrays</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#applying-mathematical-functions-to-arrays">Applying Mathematical Functions to Arrays</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d1-10-7-evaluating-physical-relationships-over-a-range-of-values">D1.10.7 Evaluating Physical Relationships over a Range of Values</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#increasing-the-number-of-sampled-values">Increasing the Number of Sampled Values</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d1-10-8-extracting-information-from-numerical-arrays">D1.10.8 Extracting Information from Numerical Arrays</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#identifying-corresponding-independent-variables">Identifying Corresponding Independent Variables</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d1-10-9-connecting-symbolic-mathematics-with-numerical-arrays">D1.10.9 Connecting Symbolic Mathematics with Numerical Arrays</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d1-10-10-computational-exploration-using-numpy-arrays">D1.10.10 Computational Exploration Using NumPy Arrays</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d1-10-11-using-the-ai-architect-with-numerical-arrays">D1.10.11 Using the AI Architect with Numerical Arrays</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d1-10-12-summary">D1.10.12 Summary</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Kim Nielsen
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2023.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

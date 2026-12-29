@@ -1,0 +1,1752 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>D1.8 Symbolic Mathematics with SymPy and Mathematical Output &#8212; A Competency Approach to Introductory Physics</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+  
+  <link href="../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.8ecb98da25f57f5357bf6f572d296f466b2cfe2517ffebfabe82451661e28f02.css?v=6644e6bb" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Vibur" />
+    <link rel="stylesheet" type="text/css" href="../_static/jupyterlite_sphinx.css?v=f676e775" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../_static/save_cell.css?v=43dd4451" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script src="../_static/jupyterlite_sphinx.js?v=96e329c5"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=4a39c7ea"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'Module-D1/symbolic-math';</script>
+    <script src="../_static/save_cell.js?v=d135a7b8"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="D1.9 Computational Calculus with Python" href="calculus.html" />
+    <link rel="prev" title="D1.7 Importing Libraries and Functions in Python" href="importing.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../intro.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/logo-D.png" class="logo__image only-light" alt="A Competency Approach to Introductory Physics - Home"/>
+    <script>document.write(`<img src="../_static/logo-D.png" class="logo__image only-dark" alt="A Competency Approach to Introductory Physics - Home"/>`);</script>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../intro.html">
+                    A Competency Approach to University Physics I: A Compendium to the D Exam
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Course Home</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference external" href="https://phys-prof-nielsen.github.io/modulearn/spheres/physics/university-physics-I/university-physics-I.html">University Physics I Main Page</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module D1 - Introduction to Python for Physics</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="LOC-D1.html">D1.0 Learning Outcomes – Introduction to Python for Physics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="intro-python.html">D1.1 Introduction to Python in Physics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="why-python.html">D1.2 Why We Use Python in Physics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="colab.html">D1.3 Getting Started with Google Colab</a></li>
+<li class="toctree-l1"><a class="reference internal" href="options.html">D1.4 Alternative Computational and Scientific Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pseudo-code.html">D1.5 Pseudocode: Planning Before Coding</a></li>
+<li class="toctree-l1"><a class="reference internal" href="python-calculator.html">D1.6 Using Python as a Scientific Calculator</a></li>
+<li class="toctree-l1"><a class="reference internal" href="importing.html">D1.7 Importing Libraries and Functions in Python</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">D1.8 Symbolic Mathematics with SymPy and Mathematical Output</a></li>
+<li class="toctree-l1"><a class="reference internal" href="calculus.html">D1.9 Computational Calculus with Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="numpy-arrays.html">D1.10 Working with NumPy Arrays</a></li>
+<li class="toctree-l1"><a class="reference internal" href="problemsD1.html">D1.12 Problems</a></li>
+<li class="toctree-l1"><a class="reference internal" href="quiz-D1.html">D1.13 Interactive Self-Assessment Quiz</a></li>
+<li class="toctree-l1"><a class="reference internal" href="loc-assessment-D1.html">D1.14 Assessment – Introduction to Python for Physics</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module D2 - Foundation of Scientific Quantification</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../Module-D2/LOC-D2.html">D2.0 Learning Outcomes - Foundations of Scientific Quantification</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D2/Scientific_Method.html">D2.1 The Scientific Method</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D2/Unit_Conversion.html">D2.2 Units and Conversion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D2/Scientific_Notation.html">D2.3 Scientific Notation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D2/orders-magnitude-calculations.html">D2.4 Orders of Magnitude Calculations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D2/Significant_Figures.html">D2.5 Significant Figures</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D2/statistics.html">D2.6 Basic Statistics for Scientific Measurements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D2/basic-plots.html">D2.7 Basic Scientific Graphing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D2/problemsD2.html">D2.8 Problems</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D2/quiz-D2.html">D2.9 Interactive Self-Assessment Quiz</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D2/loc-assessment-D2.html">D2.10 Assessment - Foundation of Scientific Quantification</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module D3 - Impulse-Momentum Framework</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../Module-D3/LOC-D3.html">D3.0 Learning Outcomes - Impulse-Momentum Framework</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D3/point-particle.html">D3.1 Point Particle</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D3/momentum.html">D3.2 Linear Momentum</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D3/impulse.html">D3.3 Impulse — Momentum Change as the Fundamental Quantity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D3/impulse-momentum.html">D3.4 Impulse from Force Acting Through Time</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D3/conservation-momentum.html">D3.5 Conservation of Momentum</a></li>
+
+
+
+
+
+
+
+<li class="toctree-l1"><a class="reference internal" href="../Module-D3/problemsD3.html">D3.6 Problems</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D3/quiz-D3.html">D3.7 Interactive Self-Assessment Quiz</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D3/loc-assessment-D3.html">D3.8 Assessment - Impulse-Momentum</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module D4 - Work-Energy Framework</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../Module-D4/LOC-D4.html">D4.0 Learning Outcomes — Work–Energy Framework</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D4/kinetic-energy.html">D4.1 Kinetic Energy</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D4/work.html">D4.2 Work</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D4/work-energy.html">D4.3 Work–Energy: Force Acting Through Displacement</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D4/work-energy-graph.html">D4.4 Force–Displacement Graphs and Work</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D4/conservation-kinetic-energy.html">D4.5 Conservation of Kinetic Energy (Two-Particle Systems)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D4/grav-potential-energy.html">D4.6 Gravitational Potential Energy</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D4/mechanical-energy.html">D4.7 Mechanical Energy and the Work–Energy Theorem</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D4/power.html">D4.8 Power: Rate of Energy Transfer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D4/problemsD4.html">D4.9 Problems</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D4/quiz-D4.html">D4.10 Interactive Self-Assessment Quiz</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D4/loc-assessment-D4.html">D4.11 Assessment - Work-Energy</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module D5 - Kinematics and Emergence of Newtons Second Law</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../Module-D5/LOC-D5.html">D5.0 Learning Outcomes — Kinematics and the Emergence of Newton’s Second Law</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D5/basics-kinematics.html">D5.1 Kinematics in One Dimension</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D5/derived-equations.html">D5.2 Derived Kinematic Equations (Constant Acceleration)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D5/newtons-second-law.html">D5.3 Newton’s Second Law as a Special Case of the Impulse–Momentum Theorem</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D5/problemsD5.html">D5.4 Problems</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D5/quiz-D5.html">D5.5 Interactive Self-Assessment Quiz</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D5/loc-assessment-D5.html">D5.6 Assessment - Kinematics and Newton’s 2nd Law</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module D6 - Basic Oscillations and Waves</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../Module-D6/LOC-D6.html"><strong>D6.0 Learning Outcomes — Oscillations and Traveling Waves</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D6/basic-oscillations.html">D6.1 Basic Oscillations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D6/basic-waves.html">D6.2 Basic Waves</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D6/problemsD6.html">D6.3 Problems</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D6/quiz-D6.html">D6.4 Interactive Self-Assessment Quiz</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D6/loc-assessment-D6.html">D6.5 Assessment - Oscillations and Traveling Waves</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module D7 - Foundations of Thermodynamics</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../Module-D7/LOC-D7.html">D7.0 Learning Outcomes — Foundations of Thermodynamics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D7/temperature.html">D7.1 Temperature</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D7/thermal-expansion.html">D7.2 Thermal Expansion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D7/heat.html">D7.3 Heat</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D7/heat-transfer.html">D7.4 Methods of Heat Transfer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D7/first-law-thermo.html">D7.5 The First Law of Thermodynamics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D7/problemsD7.html">D7.6 Problems</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D7/quiz-D7.html">D7.7 Interactive Self-Assessment Quiz</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D7/loc-assessment-D7.html">D7.8 Assessment - Foundations of Thermodynamics</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module D8 - Advanced Topics (Optional)</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../Module-D8/taylor-series.html">D8.1 Advanced Topic A — Taylor Expansions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D8/complex.html">D8.2 Advanced Topic A — Complex Numbers as a Physics Tool</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-launch-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Launch interactive content">
+    <i class="fas fa-rocket"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://colab.research.google.com/github/Phys-Prof-Nielsen/modulearn/blob/main/books/university-physics-I-D/Module-D1/symbolic-math.ipynb" target="_blank"
+   class="btn btn-sm dropdown-item"
+   title="Launch on Colab"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  
+    <img alt="Colab logo" src="../_static/images/logo_colab.png">
+  </span>
+<span class="btn__text-container">Colab</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="initThebeSBT()"
+  class="btn btn-sm btn-launch-thebe dropdown-item"
+  title="Launch Thebe"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-play"></i>
+  </span>
+<span class="btn__text-container">Live Code</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/Module-D1/symbolic-math.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>D1.8 Symbolic Mathematics with SymPy and Mathematical Output</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d1-8-1-motivation">D1.8.1 Motivation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d1-8-2-getting-started-with-sympy">D1.8.2 Getting Started with SymPy</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#defining-symbolic-variables">Defining Symbolic Variables</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#symbolic-expressions">Symbolic Expressions</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#symbolic-constants-and-exact-fractions">Symbolic Constants and Exact Fractions</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d1-8-3-solving-a-single-equation">D1.8.3 Solving a Single Equation</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mathematical-equality-versus-python-assignment">Mathematical Equality Versus Python Assignment</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#accessing-individual-solutions">Accessing Individual Solutions</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d1-8-4-displaying-mathematical-expressions">D1.8.4 Displaying Mathematical Expressions</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#method-1-raw-python-output">Method 1 — Raw Python Output</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#method-2-sympy-pretty-printing">Method 2 — SymPy Pretty Printing</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#method-3-generating-latex-code">Method 3 — Generating LaTeX Code</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#method-4-rendered-latex-output">Method 4 — Rendered LaTeX Output</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#method-5-automatic-notebook-formatting">Method 5 — Automatic Notebook Formatting</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#comparing-mathematical-output-formats">Comparing Mathematical Output Formats</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d1-8-5-solving-systems-of-simultaneous-equations">D1.8.5 Solving Systems of Simultaneous Equations</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d1-8-6-substituting-values-and-evaluating-symbolic-expressions-numerically">D1.8.6 Substituting Values and Evaluating Symbolic Expressions Numerically</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#numerical-evaluation-of-exact-expressions">Numerical Evaluation of Exact Expressions</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#substituting-numerical-values">Substituting Numerical Values</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exact-substitution-versus-floating-point-substitution">Exact Substitution Versus Floating-Point Substitution</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d1-8-7-practice-with-symbolic-mathematics">D1.8.7 Practice with Symbolic Mathematics</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d1-8-8-using-the-ai-architect-for-symbolic-mathematics">D1.8.8 Using the AI Architect for Symbolic Mathematics</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d1-8-9-looking-ahead-symbolic-calculus">D1.8.9 Looking Ahead — Symbolic Calculus</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d1-8-10-summary">D1.8.10 Summary</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="d1-8-symbolic-mathematics-with-sympy-and-mathematical-output">
+<h1>D1.8 Symbolic Mathematics with SymPy and Mathematical Output<a class="headerlink" href="#d1-8-symbolic-mathematics-with-sympy-and-mathematical-output" title="Link to this heading">#</a></h1>
+<hr style="height:2px;border-width:0;color:gray;background-color:gray">
+<section id="d1-8-1-motivation">
+<h2>D1.8.1 Motivation<a class="headerlink" href="#d1-8-1-motivation" title="Link to this heading">#</a></h2>
+<p>So far, we have primarily used Python to evaluate mathematical expressions involving numerical values. However, many physics problems require us to manipulate mathematical relationships, rearrange equations, or determine general solutions before substituting numerical values.</p>
+<p>Consider Newton’s second law,</p>
+<div class="math notranslate nohighlight">
+\[
+F_{\text{net}} = ma.
+\]</div>
+<p>Rather than immediately substituting numerical values for the net force and mass, we can rearrange the equation symbolically to obtain</p>
+<div class="math notranslate nohighlight">
+\[
+a = \frac{F_{\text{net}}}{m}.
+\]</div>
+<p>This expression represents a general solution that can subsequently be applied to a wide range of physical situations. It also reveals how the acceleration depends on the net force and mass, providing information that would not necessarily be apparent from an individual numerical calculation.</p>
+<p>Python supports this type of mathematical reasoning through the <strong>SymPy</strong> library, which provides tools for symbolic mathematics. Unlike numerical libraries such as NumPy, SymPy can manipulate algebraic expressions without requiring specific numerical values for every variable.</p>
+<p>Some applications of symbolic mathematics include:</p>
+<ul class="simple">
+<li><p>Rearranging mathematical equations.</p></li>
+<li><p>Solving equations containing one or more unknowns.</p></li>
+<li><p>Simplifying and expanding mathematical expressions.</p></li>
+<li><p>Solving systems of simultaneous equations.</p></li>
+<li><p>Evaluating derivatives and integrals.</p></li>
+<li><p>Substituting numerical values into general mathematical solutions.</p></li>
+<li><p>Generating professionally formatted mathematical expressions.</p></li>
+</ul>
+<p>Symbolic computation provides a bridge between analytical mathematics and computational physics. Throughout this course, we will use symbolic and numerical approaches together, selecting the most appropriate mathematical tools for the physical system under investigation.</p>
+<hr style="height:2px;border-width:0;color:gray;background-color:gray">
+</section>
+<section id="d1-8-2-getting-started-with-sympy">
+<h2>D1.8.2 Getting Started with SymPy<a class="headerlink" href="#d1-8-2-getting-started-with-sympy" title="Link to this heading">#</a></h2>
+<p>We begin by importing SymPy using its conventional alias <code class="docutils literal notranslate"><span class="pre">sp</span></code>. This gives us access to the symbolic mathematical functions provided by the library and allows us to distinguish SymPy functions from those available in other scientific libraries.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">sympy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sp</span>
+</pre></div>
+</div>
+<section id="defining-symbolic-variables">
+<h3>Defining Symbolic Variables<a class="headerlink" href="#defining-symbolic-variables" title="Link to this heading">#</a></h3>
+<p>In numerical Python, a variable is often assigned a specific numerical value. For example:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">x</span> <span class="o">=</span> <span class="mi">5</span>
+</pre></div>
+</div>
+<p>Here, the Python variable <code class="docutils literal notranslate"><span class="pre">x</span></code> contains the numerical value 5. In symbolic mathematics, however, we may want to represent <span class="math notranslate nohighlight">\(x\)</span> as an unspecified mathematical quantity that can be manipulated algebraically.</p>
+<p>SymPy allows us to define such quantities using the <code class="docutils literal notranslate"><span class="pre">symbols()</span></code> function.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">x</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">symbols</span><span class="p">(</span><span class="s1">&#39;x&#39;</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>We can also define several symbolic variables simultaneously.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">symbols</span><span class="p">(</span><span class="s1">&#39;x y&#39;</span><span class="p">)</span>
+
+<span class="n">m</span><span class="p">,</span> <span class="n">v</span><span class="p">,</span> <span class="n">K</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">symbols</span><span class="p">(</span><span class="s1">&#39;m v K&#39;</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>These variables can subsequently be used to construct symbolic mathematical expressions without assigning specific numerical values to them.</p>
+</section>
+<section id="symbolic-expressions">
+<h3>Symbolic Expressions<a class="headerlink" href="#symbolic-expressions" title="Link to this heading">#</a></h3>
+<p>Consider the mathematical expression for the kinetic energy of an object:</p>
+<div class="math notranslate nohighlight">
+\[
+K = \frac{1}{2}mv^2.
+\]</div>
+<p>Using SymPy, we can construct the corresponding symbolic expression.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">sympy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sp</span>
+
+<span class="n">m</span><span class="p">,</span> <span class="n">v</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">symbols</span><span class="p">(</span><span class="s1">&#39;m v&#39;</span><span class="p">)</span>
+
+<span class="n">K</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">Rational</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span><span class="o">*</span><span class="n">m</span><span class="o">*</span><span class="n">v</span><span class="o">**</span><span class="mi">2</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">K</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Output:</p>
+<pre><code>m*v**2/2</code></pre>
+<p>Rather than evaluating the expression numerically, SymPy retains its mathematical structure. This allows us to manipulate the expression, substitute values, determine mathematical relationships, and perform other symbolic operations.</p>
+</section>
+<section id="symbolic-constants-and-exact-fractions">
+<h3>Symbolic Constants and Exact Fractions<a class="headerlink" href="#symbolic-constants-and-exact-fractions" title="Link to this heading">#</a></h3>
+<p>SymPy distinguishes between exact symbolic quantities and floating-point approximations. This distinction becomes important when we want to preserve the exact mathematical form of an expression.</p>
+<p>Consider the fraction</p>
+<div class="math notranslate nohighlight">
+\[
+\frac{1}{3}.
+\]</div>
+<p>Using ordinary Python division:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="mi">1</span><span class="o">/</span><span class="mi">3</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Output:</p>
+<pre><code>0.3333333333333333</code></pre>
+<p>Using SymPy:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">sympy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sp</span>
+
+<span class="n">value</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">Rational</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Output:</p>
+<pre><code>1/3</code></pre>
+<p>SymPy can also represent common mathematical constants and irrational numbers exactly.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Mathematical Quantity</p></th>
+<th class="head"><p>SymPy Representation</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(\frac{1}{2}\)</span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">sp.Rational(1,</span> <span class="pre">2)</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(\frac{2}{3}\)</span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">sp.Rational(2,</span> <span class="pre">3)</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(\sqrt{2}\)</span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">sp.sqrt(2)</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(\pi\)</span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">sp.pi</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(e\)</span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">sp.E</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div style="background-color:#e6f0ff; border-left:6px solid #003366; padding:12px; border-radius:4px;">
+<h3 style="margin-top:0;">Numerical Versus Symbolic Computation</h3>
+<p>Although NumPy and SymPy provide many functions with similar names, they are designed for different mathematical purposes.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Operation</p></th>
+<th class="head"><p>NumPy</p></th>
+<th class="head"><p>SymPy</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Square root of 2</p></td>
+<td><p>Numerical approximation</p></td>
+<td><p>Exact expression <span class="math notranslate nohighlight">\(\sqrt{2}\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>Mathematical constant <span class="math notranslate nohighlight">\(\pi\)</span></p></td>
+<td><p>Floating-point approximation</p></td>
+<td><p>Exact symbolic constant</p></td>
+</tr>
+<tr class="row-even"><td><p>Equation solving</p></td>
+<td><p>Primarily numerical methods</p></td>
+<td><p>Symbolic and numerical methods</p></td>
+</tr>
+<tr class="row-odd"><td><p>Algebraic manipulation</p></td>
+<td><p>Limited</p></td>
+<td><p>Extensive</p></td>
+</tr>
+<tr class="row-even"><td><p>Numerical array calculations</p></td>
+<td><p>Extensive</p></td>
+<td><p>Not its primary purpose</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>NumPy is particularly useful when performing numerical calculations involving large collections of numerical values. SymPy is particularly useful when investigating mathematical relationships and preserving their algebraic structure.</p>
+<p>In computational physics, these approaches complement one another rather than compete with one another.</p>
+</div>
+<hr style="height:2px;border-width:0;color:gray;background-color:gray">
+</section>
+</section>
+<section id="d1-8-3-solving-a-single-equation">
+<h2>D1.8.3 Solving a Single Equation<a class="headerlink" href="#d1-8-3-solving-a-single-equation" title="Link to this heading">#</a></h2>
+<p>Many physics problems involve determining an unknown physical quantity from a known mathematical relationship. SymPy allows us to represent an equation symbolically and specify the variable for which we want to solve.</p>
+<p>Two particularly useful SymPy functions are:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Function</p></th>
+<th class="head"><p>Purpose</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">sp.Eq(left,</span> <span class="pre">right)</span></code></p></td>
+<td><p>Constructs a symbolic equation representing an equality.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">sp.solve(equation,</span> <span class="pre">variable)</span></code></p></td>
+<td><p>Attempts to solve an equation for a specified variable.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<section id="mathematical-equality-versus-python-assignment">
+<h3>Mathematical Equality Versus Python Assignment<a class="headerlink" href="#mathematical-equality-versus-python-assignment" title="Link to this heading">#</a></h3>
+<p>Consider the mathematical equation</p>
+<div class="math notranslate nohighlight">
+\[
+x^2-5x+6=0.
+\]</div>
+<p>In SymPy, we construct this equation using the <code class="docutils literal notranslate"><span class="pre">Eq()</span></code> function.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">sympy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sp</span>
+
+<span class="n">x</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">symbols</span><span class="p">(</span><span class="s1">&#39;x&#39;</span><span class="p">)</span>
+
+<span class="n">equation</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">Eq</span><span class="p">(</span><span class="n">x</span><span class="o">**</span><span class="mi">2</span> <span class="o">-</span> <span class="mi">5</span><span class="o">*</span><span class="n">x</span> <span class="o">+</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The Python equal sign <code class="docutils literal notranslate"><span class="pre">=</span></code> assigns the symbolic equation to the variable <code class="docutils literal notranslate"><span class="pre">equation</span></code>, whereas <code class="docutils literal notranslate"><span class="pre">sp.Eq()</span></code> represents the mathematical equality itself.</p>
+<p>We can then ask SymPy to determine the values of <span class="math notranslate nohighlight">\(x\)</span> that satisfy the equation.</p>
+<div style="background-color:#e0f2f1; border-left:6px solid #00695c; padding:14px; border-radius:4px;">
+<h3 style="margin-top:0;">Example 1 — Solving a Quadratic Equation</h3>
+<p>Determine the solutions of the equation</p>
+<div class="math notranslate nohighlight">
+\[
+x^2-5x+6=0.
+\]</div>
+<p><strong>Step 1 — Define the Symbolic Variable</strong></p>
+<pre><code>import sympy as sp
+
+x = sp.symbols('x')</code></pre>
+<p><strong>Step 2 — Define the Equation</strong></p>
+<pre><code>equation = sp.Eq(x**2 - 5*x + 6, 0)</code></pre>
+<p><strong>Step 3 — Solve for the Unknown</strong></p>
+<pre><code>solutions = sp.solve(equation, x)
+
+print(solutions)</code></pre>
+<p>The output is:</p>
+<pre><code>[2, 3]</code></pre>
+<p>SymPy returns a Python list containing the two mathematical solutions:</p>
+<div class="math notranslate nohighlight">
+\[
+x_1 = 2
+\]</div>
+<p>and</p>
+<div class="math notranslate nohighlight">
+\[
+x_2 = 3.
+\]</div>
+<p><strong>Step 4 — Verify the Solutions</strong></p>
+<p>Substituting the first solution into the original equation gives</p>
+<div class="math notranslate nohighlight">
+\[
+2^2-5(2)+6=0.
+\]</div>
+<p>Substituting the second solution gives</p>
+<div class="math notranslate nohighlight">
+\[
+3^2-5(3)+6=0.
+\]</div>
+<p>Both values satisfy the original mathematical equation.</p>
+</div>
+</section>
+<section id="accessing-individual-solutions">
+<h3>Accessing Individual Solutions<a class="headerlink" href="#accessing-individual-solutions" title="Link to this heading">#</a></h3>
+<p>When SymPy returns multiple solutions as a Python list, we can access individual elements using their index. Python indexing begins at zero rather than one, meaning that the first element has index <code class="docutils literal notranslate"><span class="pre">0</span></code>, the second element has index <code class="docutils literal notranslate"><span class="pre">1</span></code>, and so forth.</p>
+<p>For example:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="n">solutions</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">solutions</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+</pre></div>
+</div>
+<p>Output:</p>
+<pre><code>2
+3</code></pre>
+<p>Although indexing allows us to access individual solutions, we should not assume that a particular index will always correspond to the physically meaningful solution. The appropriate solution must be identified from its mathematical value and the physical conditions of the problem.</p>
+<br>
+<div style="background-color:#e0f2f1; border-left:6px solid #00695c; padding:14px; border-radius:4px;">
+<h3 style="margin-top:0;">Example 2 — Rearranging a Kinematic Equation Symbolically</h3>
+<p>Consider the constant-acceleration relationship</p>
+<div class="math notranslate nohighlight">
+\[
+v = v_0+at.
+\]</div>
+<p>Determine a general symbolic expression for the elapsed time <span class="math notranslate nohighlight">\(t\)</span>.</p>
+<p><strong>Step 1 — Define the Symbolic Variables</strong></p>
+<pre><code>import sympy as sp
+
+v, v0, a, t = sp.symbols('v v_0 a t')</code></pre>
+<p><strong>Step 2 — Define the Mathematical Equation</strong></p>
+<pre><code>equation = sp.Eq(v, v0 + a*t)</code></pre>
+<p><strong>Step 3 — Solve for the Elapsed Time</strong></p>
+<pre><code>solutions = sp.solve(equation, t)
+
+print(solutions)</code></pre>
+<p>Output:</p>
+<pre><code>[(v - v_0)/a]</code></pre>
+<p>The corresponding mathematical solution is</p>
+<div class="math notranslate nohighlight">
+\[
+t = \frac{v-v_0}{a}.
+\]</div>
+<p>This solution is valid for nonzero acceleration. If <span class="math notranslate nohighlight">\(a=0\)</span>, the original equation must be considered separately because division by zero is not mathematically defined.</p>
+<p>Notice that no numerical values have been assigned to the physical quantities. The resulting symbolic expression therefore represents a general mathematical relationship that can be applied to many different physical situations.</p>
+</div>
+<hr style="height:2px;border-width:0;color:gray;background-color:gray">
+</section>
+</section>
+<section id="d1-8-4-displaying-mathematical-expressions">
+<h2>D1.8.4 Displaying Mathematical Expressions<a class="headerlink" href="#d1-8-4-displaying-mathematical-expressions" title="Link to this heading">#</a></h2>
+<p>When working with symbolic mathematics, it is often desirable to display mathematical expressions using conventional mathematical notation rather than Python syntax. SymPy provides several approaches for presenting mathematical expressions, ranging from simple text output to professionally typeset mathematical expressions.</p>
+<p>Throughout this section, we will use the same symbolic expression:</p>
+<div class="math notranslate nohighlight">
+\[
+f(x) = (x+1)^3.
+\]</div>
+<p>We begin by defining and expanding the expression using SymPy.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">sympy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sp</span>
+
+<span class="n">x</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">symbols</span><span class="p">(</span><span class="s1">&#39;x&#39;</span><span class="p">)</span>
+
+<span class="n">f</span> <span class="o">=</span> <span class="p">(</span><span class="n">x</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span><span class="o">**</span><span class="mi">3</span>
+
+<span class="n">expanded</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">expand</span><span class="p">(</span><span class="n">f</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The function <code class="docutils literal notranslate"><span class="pre">sp.expand()</span></code> performs the algebraic expansion of the expression, producing</p>
+<div class="math notranslate nohighlight">
+\[
+f(x)=x^3+3x^2+3x+1.
+\]</div>
+<section id="method-1-raw-python-output">
+<h3>Method 1 — Raw Python Output<a class="headerlink" href="#method-1-raw-python-output" title="Link to this heading">#</a></h3>
+<p>The ordinary <code class="docutils literal notranslate"><span class="pre">print()</span></code> function displays a textual representation of the symbolic mathematical expression. This format is particularly useful when examining the result as a Python expression or debugging a computational script.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="n">expanded</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Output:</p>
+<pre><code>x**3 + 3*x**2 + 3*x + 1</code></pre>
+<p>Although the mathematical relationship is represented correctly, the output uses Python conventions for multiplication and exponentiation.</p>
+</section>
+<section id="method-2-sympy-pretty-printing">
+<h3>Method 2 — SymPy Pretty Printing<a class="headerlink" href="#method-2-sympy-pretty-printing" title="Link to this heading">#</a></h3>
+<p>The function <code class="docutils literal notranslate"><span class="pre">sp.pprint()</span></code> provides a more mathematical-looking representation using text characters. It attempts to visually organize fractions, exponents, and other mathematical structures without requiring a graphical mathematical rendering environment.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">sp</span><span class="o">.</span><span class="n">pprint</span><span class="p">(</span><span class="n">expanded</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The output resembles:</p>
+<pre><code> 3      2
+x  + 3⋅x  + 3⋅x + 1</code></pre>
+<p>The exact visual appearance may depend on the computational environment and the available text fonts. Pretty printing is particularly useful when working in environments that do not support rendered mathematical expressions.</p>
+</section>
+<section id="method-3-generating-latex-code">
+<h3>Method 3 — Generating LaTeX Code<a class="headerlink" href="#method-3-generating-latex-code" title="Link to this heading">#</a></h3>
+<p>LaTeX is a mathematical typesetting system widely used in scientific publications, textbooks, technical reports, and computational notebooks.</p>
+<p>SymPy can convert symbolic mathematical expressions into LaTeX syntax using the <code class="docutils literal notranslate"><span class="pre">sp.latex()</span></code> function.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">latex_expression</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">latex</span><span class="p">(</span><span class="n">expanded</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">latex_expression</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Output:</p>
+<pre><code>x^{3} + 3 x^{2} + 3 x + 1</code></pre>
+<p>The resulting value is a text string containing LaTeX code. It can be copied into a Markdown text cell, a mathematical document, or another environment that supports LaTeX mathematical rendering.</p>
+<p>For example, placing the generated expression between pairs of dollar signs in a Markdown cell produces</p>
+<div class="math notranslate nohighlight">
+\[
+x^{3}+3x^{2}+3x+1.
+\]</div>
+</section>
+<section id="method-4-rendered-latex-output">
+<h3>Method 4 — Rendered LaTeX Output<a class="headerlink" href="#method-4-rendered-latex-output" title="Link to this heading">#</a></h3>
+<p>Within Google Colab and other Jupyter environments, we can use the mathematical display tools provided by IPython to render the LaTeX expression directly as typeset mathematics.</p>
+<p>We first import the required display functions:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">IPython.display</span><span class="w"> </span><span class="kn">import</span> <span class="n">display</span><span class="p">,</span> <span class="n">Math</span>
+</pre></div>
+</div>
+<p>The mathematical expression can then be rendered using:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">display</span><span class="p">(</span><span class="n">Math</span><span class="p">(</span><span class="n">sp</span><span class="o">.</span><span class="n">latex</span><span class="p">(</span><span class="n">expanded</span><span class="p">)))</span>
+</pre></div>
+</div>
+<p>The displayed result is</p>
+<div class="math notranslate nohighlight">
+\[
+x^3+3x^2+3x+1.
+\]</div>
+<p>This approach is particularly useful when presenting mathematical expressions alongside computational results. Unlike the ordinary <code class="docutils literal notranslate"><span class="pre">print()</span></code> function, it displays the mathematical structure using conventional scientific notation.</p>
+</section>
+<section id="method-5-automatic-notebook-formatting">
+<h3>Method 5 — Automatic Notebook Formatting<a class="headerlink" href="#method-5-automatic-notebook-formatting" title="Link to this heading">#</a></h3>
+<p>SymPy can also configure the notebook to automatically format symbolic expressions using the <code class="docutils literal notranslate"><span class="pre">sp.init_printing()</span></code> function.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">sp</span><span class="o">.</span><span class="n">init_printing</span><span class="p">()</span>
+
+<span class="n">expanded</span>
+</pre></div>
+</div>
+<p>When a symbolic expression appears on the final line of a notebook code cell, the notebook can automatically display it using mathematical notation rather than ordinary Python syntax.</p>
+<p>Explicitly using <code class="docutils literal notranslate"><span class="pre">display()</span></code> is useful when you want to display multiple mathematical expressions from the same cell.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">sympy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sp</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">IPython.display</span><span class="w"> </span><span class="kn">import</span> <span class="n">display</span>
+
+<span class="n">sp</span><span class="o">.</span><span class="n">init_printing</span><span class="p">()</span>
+
+<span class="n">x</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">symbols</span><span class="p">(</span><span class="s1">&#39;x&#39;</span><span class="p">)</span>
+
+<span class="n">f</span> <span class="o">=</span> <span class="p">(</span><span class="n">x</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span><span class="o">**</span><span class="mi">3</span>
+
+<span class="n">display</span><span class="p">(</span><span class="n">f</span><span class="p">)</span>
+<span class="n">display</span><span class="p">(</span><span class="n">sp</span><span class="o">.</span><span class="n">expand</span><span class="p">(</span><span class="n">f</span><span class="p">))</span>
+</pre></div>
+</div>
+<p>The corresponding mathematical expressions are</p>
+<div class="math notranslate nohighlight">
+\[
+(x+1)^3
+\]</div>
+<p>and</p>
+<div class="math notranslate nohighlight">
+\[
+x^3+3x^2+3x+1.
+\]</div>
+</section>
+<section id="comparing-mathematical-output-formats">
+<h3>Comparing Mathematical Output Formats<a class="headerlink" href="#comparing-mathematical-output-formats" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Output Method</p></th>
+<th class="head"><p>Python Instruction</p></th>
+<th class="head"><p>Primary Purpose</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Raw output</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">print(expr)</span></code></p></td>
+<td><p>Examining Python-compatible symbolic expressions.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Pretty text</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">sp.pprint(expr)</span></code></p></td>
+<td><p>Displaying readable mathematics in plain text.</p></td>
+</tr>
+<tr class="row-even"><td><p>LaTeX source</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">sp.latex(expr)</span></code></p></td>
+<td><p>Generating mathematical typesetting code.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Rendered LaTeX</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">display(Math(sp.latex(expr)))</span></code></p></td>
+<td><p>Presenting professionally formatted mathematics.</p></td>
+</tr>
+<tr class="row-even"><td><p>Automatic notebook output</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">sp.init_printing()</span></code></p></td>
+<td><p>Convenient mathematical formatting in notebooks.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div style="background-color:#e8f5e9; border-left:5px solid #006633; padding:12px; border-radius:4px;">
+<h3 style="margin-top:0;">Box Activity — Exploring Mathematical Output Formats</h3>
+<p>Consider the symbolic mathematical expression</p>
+<div class="math notranslate nohighlight">
+\[
+f(x) = (x-1)^3.
+\]</div>
+<p>Our objective is to expand the expression symbolically and investigate several different ways of presenting the mathematical result.</p>
+<p><strong>Step 1 — Define and Expand the Expression</strong></p>
+<p>Create a new code cell in Google Colab, import SymPy, define the symbolic variable <span class="math notranslate nohighlight">\(x\)</span>, and use <code class="docutils literal notranslate"><span class="pre">sp.expand()</span></code> to expand the expression.</p>
+<p><strong>Step 2 — Generate Different Output Formats</strong></p>
+<p>Display the expanded expression using:</p>
+<ol class="arabic simple">
+<li><p>Ordinary Python printing.</p></li>
+<li><p>SymPy pretty printing.</p></li>
+<li><p>LaTeX source code.</p></li>
+<li><p>Rendered LaTeX output.</p></li>
+</ol>
+<p><strong>Step 3 — Compare the Output Formats</strong></p>
+<p>Consider which approach is most useful when debugging a computational script, examining the mathematical structure of an expression, or communicating mathematical results in a scientific report.</p>
+<details>
+<summary style="background-color:#006633; color:white; padding:8px; border-radius:4px; cursor:pointer;">
+Solution — Mathematical Output Formats
+</summary>
+<div style="background-color:#e8f5e9; padding:12px; border-radius:4px; margin-top:6px;">
+<p><strong>Python Implementation</strong></p>
+<pre style="background-color:#f5f5f5; padding:12px; border-radius:4px;"><code>import sympy as sp
+
+from IPython.display import display, Math
+
+# Define and expand the expression
+x = sp.symbols('x')
+f = sp.expand((x - 1)**3)
+
+# Raw output
+print("Raw output:")
+print(f)
+
+# Pretty text output
+print("Pretty text output:")
+sp.pprint(f)
+
+# LaTeX source code
+print("LaTeX source:")
+print(sp.latex(f))
+
+# Rendered mathematical output
+print("Rendered mathematics:")
+display(Math(sp.latex(f)))</code></pre>
+<p>The raw Python representation is:</p>
+<pre><code>x**3 - 3*x**2 + 3*x - 1</code></pre>
+<p>The LaTeX source code is:</p>
+<pre><code>x^{3} - 3 x^{2} + 3 x - 1</code></pre>
+<p>The rendered mathematical expression is</p>
+<div class="math notranslate nohighlight">
+\[
+x^3-3x^2+3x-1.
+\]</div>
+<p>All three representations describe the same mathematical expression. The most appropriate output format depends on how the mathematical result will be used.</p>
+<p>Ordinary Python output is convenient for debugging, LaTeX source code is useful when preparing mathematical documents, and rendered LaTeX provides a readable representation for communicating scientific results.</p>
+</div>
+</details>
+</div>
+<hr style="height:2px;border-width:0;color:gray;background-color:gray">
+</section>
+</section>
+<section id="d1-8-5-solving-systems-of-simultaneous-equations">
+<h2>D1.8.5 Solving Systems of Simultaneous Equations<a class="headerlink" href="#d1-8-5-solving-systems-of-simultaneous-equations" title="Link to this heading">#</a></h2>
+<p>Many physical systems involve several unknown quantities that are related through multiple mathematical equations. Examples include systems of interacting objects, constraints on motion, conservation laws, and electrical circuits.</p>
+<p>A system of equations must generally be solved collectively because the unknown quantities appear in more than one equation. SymPy allows us to provide a collection of equations together with the unknown quantities for which we want to solve.</p>
+<div style="background-color:#e0f2f1; border-left:6px solid #00695c; padding:14px; border-radius:4px;">
+<h3 style="margin-top:0;">Example — Two Equations with Two Unknowns</h3>
+<p>Consider the following system of mathematical equations:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{cases}
+x+y=5,\\
+2x-y=1.
+\end{cases}
+\end{split}\]</div>
+<p><strong>Step 1 — Define the Symbolic Variables</strong></p>
+<pre><code>import sympy as sp
+
+x, y = sp.symbols('x y')</code></pre>
+<p><strong>Step 2 — Define the Mathematical Equations</strong></p>
+<pre><code>eq1 = sp.Eq(x + y, 5)
+eq2 = sp.Eq(2*x - y, 1)</code></pre>
+<p><strong>Step 3 — Solve the System</strong></p>
+<pre><code>solutions = sp.solve((eq1, eq2), (x, y), dict=True)
+
+print(solutions)</code></pre>
+<p>Output:</p>
+<pre><code>[{x: 2, y: 3}]</code></pre>
+<p>The instruction <code class="docutils literal notranslate"><span class="pre">dict=True</span></code> requests that SymPy return its solutions as a list of dictionaries. Each dictionary associates an unknown symbolic variable with its corresponding mathematical solution.</p>
+<p>In this example, the single solution set is</p>
+<div class="math notranslate nohighlight">
+\[
+x=2,\qquad y=3.
+\]</div>
+<p><strong>Step 4 — Access the Individual Results</strong></p>
+<pre><code>solution = solutions[0]
+
+print("x =", solution[x])
+print("y =", solution[y])</code></pre>
+<p>Output:</p>
+<pre><code>x = 2
+y = 3</code></pre>
+<p><strong>Step 5 — Display the Solutions Mathematically</strong></p>
+<pre><code>from IPython.display import display, Math
+
+display(Math(sp.latex(sp.Eq(x, solution[x]))))
+display(Math(sp.latex(sp.Eq(y, solution[y]))))</code></pre>
+<p>This displays the solutions as mathematical equations:</p>
+<div class="math notranslate nohighlight">
+\[
+x=2
+\]</div>
+<div class="math notranslate nohighlight">
+\[
+y=3.
+\]</div>
+</div>
+<div style="background-color:#fde8e7; border-left:6px solid #b71c1c; padding:12px; border-radius:4px; margin-top:16px;">
+<h3 style="margin-top:0;">Danger — A Mathematical Solution Is Not Necessarily a Physical Solution</h3>
+<p>A symbolic equation solver determines mathematical solutions based on the supplied equations. It does not automatically know the physical meaning of the quantities, the assumptions behind the mathematical model, or the constraints associated with the physical system.</p>
+<p>For example, an equation describing the time at which an event occurs may have both positive and negative mathematical solutions. Depending on the physical situation, both solutions may be meaningful, or only one may satisfy the intended conditions.</p>
+<p>Similarly, an equation may produce solutions involving negative masses, complex numbers, or quantities outside the physically accessible range.</p>
+<p>It is your responsibility to identify which mathematical solutions are consistent with the physical system under investigation.</p>
+</div>
+<hr style="height:2px;border-width:0;color:gray;background-color:gray">
+</section>
+<section id="d1-8-6-substituting-values-and-evaluating-symbolic-expressions-numerically">
+<h2>D1.8.6 Substituting Values and Evaluating Symbolic Expressions Numerically<a class="headerlink" href="#d1-8-6-substituting-values-and-evaluating-symbolic-expressions-numerically" title="Link to this heading">#</a></h2>
+<p>One of the major advantages of symbolic computation is that we can preserve a general mathematical relationship until specific physical quantities become available. This allows us to reuse the same mathematical solution when investigating different physical situations.</p>
+<p>SymPy provides two particularly useful methods for transitioning from symbolic expressions to numerical results.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Method</p></th>
+<th class="head"><p>Purpose</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">.subs()</span></code></p></td>
+<td><p>Substitutes symbols or mathematical expressions with specified replacements.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">.evalf()</span></code></p></td>
+<td><p>Evaluates mathematical expressions numerically to a specified precision when possible.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Although these methods are frequently used together, they perform different mathematical operations.</p>
+<section id="numerical-evaluation-of-exact-expressions">
+<h3>Numerical Evaluation of Exact Expressions<a class="headerlink" href="#numerical-evaluation-of-exact-expressions" title="Link to this heading">#</a></h3>
+<p>Consider the mathematical equation</p>
+<div class="math notranslate nohighlight">
+\[
+x^2-2=0.
+\]</div>
+<p>The exact mathematical solutions are</p>
+<div class="math notranslate nohighlight">
+\[
+x=\pm\sqrt{2}.
+\]</div>
+<p>Using SymPy:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">sympy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sp</span>
+
+<span class="n">x</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">symbols</span><span class="p">(</span><span class="s1">&#39;x&#39;</span><span class="p">)</span>
+
+<span class="n">solutions</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">sp</span><span class="o">.</span><span class="n">Eq</span><span class="p">(</span><span class="n">x</span><span class="o">**</span><span class="mi">2</span> <span class="o">-</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="n">x</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">solutions</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Output:</p>
+<pre><code>[-sqrt(2), sqrt(2)]</code></pre>
+<p>These solutions contain exact symbolic representations of the square root of two. To obtain numerical approximations, we can apply the <code class="docutils literal notranslate"><span class="pre">.evalf()</span></code> method to each symbolic solution.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="n">solutions</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">evalf</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">solutions</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">evalf</span><span class="p">())</span>
+</pre></div>
+</div>
+<p>Output:</p>
+<pre><code>-1.41421356237310
+1.41421356237310</code></pre>
+<p>We can also specify the desired number of significant decimal digits in the numerical evaluation.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">value</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">value</span><span class="o">.</span><span class="n">evalf</span><span class="p">(</span><span class="mi">5</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">value</span><span class="o">.</span><span class="n">evalf</span><span class="p">(</span><span class="mi">10</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">value</span><span class="o">.</span><span class="n">evalf</span><span class="p">(</span><span class="mi">20</span><span class="p">))</span>
+</pre></div>
+</div>
+<p>Output:</p>
+<pre><code>1.4142
+1.414213562
+1.4142135623730950488</code></pre>
+<p>Increasing the numerical evaluation precision is particularly useful when the original expression is represented exactly.</p>
+</section>
+<section id="substituting-numerical-values">
+<h3>Substituting Numerical Values<a class="headerlink" href="#substituting-numerical-values" title="Link to this heading">#</a></h3>
+<p>Consider the gravitational potential energy of an object relative to a chosen reference height:</p>
+<div class="math notranslate nohighlight">
+\[
+U=mgh.
+\]</div>
+<p>We can define the mathematical expression symbolically and subsequently substitute numerical values for its physical quantities.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">sympy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sp</span>
+
+<span class="n">m</span><span class="p">,</span> <span class="n">g</span><span class="p">,</span> <span class="n">h</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">symbols</span><span class="p">(</span><span class="s1">&#39;m g h&#39;</span><span class="p">)</span>
+
+<span class="n">U</span> <span class="o">=</span> <span class="n">m</span><span class="o">*</span><span class="n">g</span><span class="o">*</span><span class="n">h</span>
+
+<span class="n">U_sub</span> <span class="o">=</span> <span class="n">U</span><span class="o">.</span><span class="n">subs</span><span class="p">({</span><span class="n">m</span><span class="p">:</span> <span class="mf">2.5</span><span class="p">,</span> <span class="n">g</span><span class="p">:</span> <span class="mf">9.81</span><span class="p">,</span> <span class="n">h</span><span class="p">:</span> <span class="mf">3.2</span><span class="p">})</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">U</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">U_sub</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Output:</p>
+<pre><code>g*h*m
+78.4800000000000</code></pre>
+<p>The dictionary provided to <code class="docutils literal notranslate"><span class="pre">.subs()</span></code> identifies the symbolic variables and the numerical values that should replace them.</p>
+<p>Since the substituted values are floating-point numbers and all symbolic variables have been assigned numerical values, SymPy automatically evaluates the resulting product numerically.</p>
+<p>Applying <code class="docutils literal notranslate"><span class="pre">.evalf()</span></code> afterward does not significantly change the result at the default precision.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">U_num</span> <span class="o">=</span> <span class="n">U_sub</span><span class="o">.</span><span class="n">evalf</span><span class="p">()</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Potential energy = </span><span class="si">{</span><span class="n">U_num</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> J&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Output:</p>
+<pre><code>Potential energy = 78.48 J</code></pre>
+</section>
+<section id="exact-substitution-versus-floating-point-substitution">
+<h3>Exact Substitution Versus Floating-Point Substitution<a class="headerlink" href="#exact-substitution-versus-floating-point-substitution" title="Link to this heading">#</a></h3>
+<p>Consider an object released from rest and falling through a vertical distance <span class="math notranslate nohighlight">\(h\)</span> under constant gravitational acceleration. Neglecting air resistance, its speed is given by</p>
+<div class="math notranslate nohighlight">
+\[
+v=\sqrt{2gh}.
+\]</div>
+<p>We can define this expression symbolically using SymPy.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">sympy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sp</span>
+
+<span class="n">g</span><span class="p">,</span> <span class="n">h</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">symbols</span><span class="p">(</span><span class="s1">&#39;g h&#39;</span><span class="p">,</span> <span class="n">positive</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+<span class="n">v</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">2</span><span class="o">*</span><span class="n">g</span><span class="o">*</span><span class="n">h</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The argument <code class="docutils literal notranslate"><span class="pre">positive=True</span></code> specifies that the symbolic quantities are positive. Providing mathematical assumptions can help SymPy simplify expressions in ways consistent with the intended mathematical or physical conditions.</p>
+<p>If we substitute ordinary decimal numbers,</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">v_decimal</span> <span class="o">=</span> <span class="n">v</span><span class="o">.</span><span class="n">subs</span><span class="p">({</span><span class="n">g</span><span class="p">:</span> <span class="mf">9.81</span><span class="p">,</span> <span class="n">h</span><span class="p">:</span> <span class="mf">7.5</span><span class="p">})</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">v_decimal</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>SymPy automatically evaluates the square root numerically because the substituted expression contains floating-point values.</p>
+<p>Alternatively, we can preserve the exact mathematical representation of the specified numbers by using rational values.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">v_exact</span> <span class="o">=</span> <span class="n">v</span><span class="o">.</span><span class="n">subs</span><span class="p">({</span>
+    <span class="n">g</span><span class="p">:</span> <span class="n">sp</span><span class="o">.</span><span class="n">Rational</span><span class="p">(</span><span class="mi">981</span><span class="p">,</span> <span class="mi">100</span><span class="p">),</span>
+    <span class="n">h</span><span class="p">:</span> <span class="n">sp</span><span class="o">.</span><span class="n">Rational</span><span class="p">(</span><span class="mi">15</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+<span class="p">})</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">v_exact</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The resulting expression is equivalent to</p>
+<div class="math notranslate nohighlight">
+\[
+v=\sqrt{\frac{2943}{20}},
+\]</div>
+<p>which SymPy may display in a simplified radical form.</p>
+<p>To obtain a numerical value, we can now use:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">v_numeric</span> <span class="o">=</span> <span class="n">v_exact</span><span class="o">.</span><span class="n">evalf</span><span class="p">()</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Speed = </span><span class="si">{</span><span class="n">v_numeric</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2"> m/s&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Output:</p>
+<pre><code>Speed = 12.131 m/s</code></pre>
+<div style="background-color:#e6f0ff; border-left:6px solid #003366; padding:12px; border-radius:4px;">
+<h3 style="margin-top:0;">When Should You Use subs() and evalf()?</h3>
+<p>The <code class="docutils literal notranslate"><span class="pre">.subs()</span></code> method performs substitution, while the <code class="docutils literal notranslate"><span class="pre">.evalf()</span></code> method requests numerical evaluation. Substitution may automatically trigger simplification or numerical evaluation, depending on the mathematical expression and the type of values being substituted.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Situation</p></th>
+<th class="head"><p>Recommended Approach</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Replace a symbol with a numerical value</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">.subs()</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Replace several symbolic variables</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">.subs({...})</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Convert an exact expression such as <span class="math notranslate nohighlight">\(\sqrt{2}\)</span> into a decimal</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">.evalf()</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Obtain a numerical approximation of an expression containing <span class="math notranslate nohighlight">\(\pi\)</span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">.evalf()</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Control numerical evaluation precision</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">.evalf(n)</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Preserve an exact fraction during substitution</p></td>
+<td><p>Use <code class="docutils literal notranslate"><span class="pre">sp.Rational()</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>If an expression still contains unspecified symbolic variables, applying <code class="docutils literal notranslate"><span class="pre">.evalf()</span></code> cannot determine a complete numerical result. The necessary quantities must first be assigned values or otherwise eliminated from the expression.</p>
+</div>
+<div style="background-color:#fde8e7; border-left:6px solid #b71c1c; padding:12px; border-radius:4px; margin-top:16px;">
+<h3 style="margin-top:0;">Danger — Mathematical Exactness Does Not Imply Physical Exactness</h3>
+<p>Representing a measured physical quantity such as gravitational acceleration using an exact rational number,</p>
+<div class="math notranslate nohighlight">
+\[
+g=\frac{981}{100}\;\text{m/s}^2,
+\]</div>
+<p>preserves its mathematical representation within the symbolic calculation. However, this does not imply that gravitational acceleration has been measured exactly or is universally equal to that value.</p>
+<p>Similarly, requesting 30 significant digits from SymPy does not create additional information about the precision of an experimental measurement.</p>
+<p>Mathematical precision, numerical precision, and experimental uncertainty are different concepts. We will investigate these distinctions in greater detail in Module D2.</p>
+</div>
+<hr style="height:2px;border-width:0;color:gray;background-color:gray">
+</section>
+</section>
+<section id="d1-8-7-practice-with-symbolic-mathematics">
+<h2>D1.8.7 Practice with Symbolic Mathematics<a class="headerlink" href="#d1-8-7-practice-with-symbolic-mathematics" title="Link to this heading">#</a></h2>
+<div style="background-color:#e8f5e9; border-left:5px solid #006633; padding:12px; border-radius:4px;">
+<h3 style="margin-top:0;">Box Activity 1 — One Equation, One Unknown</h3>
+<p>Determine the solutions of the quadratic equation</p>
+<div class="math notranslate nohighlight">
+\[
+x^2-4x-5=0.
+\]</div>
+<p><strong>Step 1 — Develop the Computational Strategy</strong></p>
+<p>Write pseudocode identifying the symbolic variable, mathematical equation, desired solution, and method of displaying the result.</p>
+<p><strong>Step 2 — Solve the Equation</strong></p>
+<p>Use SymPy to determine the mathematical solutions and display the raw Python output.</p>
+<p><strong>Step 3 — Display the Mathematical Solutions</strong></p>
+<p>Use the IPython mathematical display tools to present each solution as a mathematical equation.</p>
+<p><strong>Step 4 — Verify the Solutions</strong></p>
+<p>Substitute each solution into the original mathematical expression to verify that it equals zero.</p>
+<details>
+<summary style="background-color:#006633; color:white; padding:8px; border-radius:4px; cursor:pointer;">
+Solution — One Equation, One Unknown
+</summary>
+<div style="background-color:#e8f5e9; padding:12px; border-radius:4px; margin-top:6px;">
+<pre style="background-color:#f5f5f5; padding:12px; border-radius:4px;"><code>import sympy as sp
+
+from IPython.display import display, Math
+
+# Define symbolic variable
+x = sp.symbols('x')
+
+# Define expression and equation
+expr = x**2 - 4*x - 5
+equation = sp.Eq(expr, 0)
+
+# Solve the equation
+solutions = sp.solve(equation, x)
+
+# Display raw solutions
+print(solutions)
+
+# Display mathematical solutions
+display(Math(sp.latex(sp.Eq(x, solutions[0]))))
+display(Math(sp.latex(sp.Eq(x, solutions[1]))))
+
+# Verify solutions
+print("Verification 1:", expr.subs(x, solutions[0]))
+print("Verification 2:", expr.subs(x, solutions[1]))</code></pre>
+<p>The raw computational output is:</p>
+<pre><code>[-1, 5]</code></pre>
+<p>The mathematical solutions are</p>
+<div class="math notranslate nohighlight">
+\[
+x=-1
+\]</div>
+<p>and</p>
+<div class="math notranslate nohighlight">
+\[
+x=5.
+\]</div>
+<p>Substituting either solution into the original expression produces zero, thereby verifying that both values satisfy the equation.</p>
+</div>
+</details>
+</div>
+<br>
+<div style="background-color:#e8f5e9; border-left:5px solid #006633; padding:12px; border-radius:4px;">
+<h3 style="margin-top:0;">Box Activity 2 — Two Equations, Two Unknowns</h3>
+<p>Consider the system of equations</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{cases}
+3x+2y=12,\\
+x-4y=-10.
+\end{cases}
+\end{split}\]</div>
+<p><strong>Step 1 — Define the Mathematical System</strong></p>
+<p>Define the symbolic variables <span class="math notranslate nohighlight">\(x\)</span> and <span class="math notranslate nohighlight">\(y\)</span>, and represent both mathematical equations using <code class="docutils literal notranslate"><span class="pre">sp.Eq()</span></code>.</p>
+<p><strong>Step 2 — Determine the Solutions</strong></p>
+<p>Use SymPy to solve the system simultaneously for both unknown quantities.</p>
+<p><strong>Step 3 — Present the Results</strong></p>
+<p>Display the raw computational output and use rendered LaTeX to present the individual mathematical solutions.</p>
+<p><strong>Step 4 — Verify the Solution</strong></p>
+<p>Substitute the calculated values into both original equations and verify that the two mathematical equalities are satisfied.</p>
+<details>
+<summary style="background-color:#006633; color:white; padding:8px; border-radius:4px; cursor:pointer;">
+Solution — Two Equations, Two Unknowns
+</summary>
+<div style="background-color:#e8f5e9; padding:12px; border-radius:4px; margin-top:6px;">
+<pre style="background-color:#f5f5f5; padding:12px; border-radius:4px;"><code>import sympy as sp
+
+from IPython.display import display, Math
+
+# Define symbolic variables
+x, y = sp.symbols('x y')
+
+# Define equations
+eq1 = sp.Eq(3*x + 2*y, 12)
+eq2 = sp.Eq(x - 4*y, -10)
+
+# Solve the system
+solutions = sp.solve((eq1, eq2), (x, y), dict=True)
+
+solution = solutions[0]
+
+# Display raw output
+print(solution)
+
+# Display mathematical output
+display(Math(sp.latex(sp.Eq(x, solution[x]))))
+display(Math(sp.latex(sp.Eq(y, solution[y]))))
+
+# Verify both equations
+print(eq1.subs(solution))
+print(eq2.subs(solution))</code></pre>
+<p>The computational solution is</p>
+<div class="math notranslate nohighlight">
+\[
+x=2,\qquad y=3.
+\]</div>
+<p>Substitution into the first equation gives</p>
+<div class="math notranslate nohighlight">
+\[
+3(2)+2(3)=12,
+\]</div>
+<p>while substitution into the second equation gives</p>
+<div class="math notranslate nohighlight">
+\[
+2-4(3)=-10.
+\]</div>
+<p>The solution satisfies both equations simultaneously. The two verification statements in the Python script therefore return <code class="docutils literal notranslate"><span class="pre">True</span></code>.</p>
+</div>
+</details>
+</div>
+<br>
+<div style="background-color:#e8f5e9; border-left:5px solid #006633; padding:12px; border-radius:4px;">
+<h3 style="margin-top:0;">Box Activity 3 — Symbolic First, Numerical Second</h3>
+<p>For an ideal simple pendulum undergoing small-amplitude oscillations, the period is given by</p>
+<div class="math notranslate nohighlight">
+\[
+T=2\pi\sqrt{\frac{L}{g}},
+\]</div>
+<p>where <span class="math notranslate nohighlight">\(L\)</span> is the pendulum length and <span class="math notranslate nohighlight">\(g\)</span> is the magnitude of gravitational acceleration.</p>
+<p>Consider a pendulum with</p>
+<div class="math notranslate nohighlight">
+\[
+L=0.75\;\text{m}
+\]</div>
+<p>and</p>
+<div class="math notranslate nohighlight">
+\[
+g=9.81\;\text{m/s}^2.
+\]</div>
+<p><strong>Step 1 — Construct the Symbolic Expression</strong></p>
+<p>Define the symbolic variables <span class="math notranslate nohighlight">\(L\)</span> and <span class="math notranslate nohighlight">\(g\)</span>, and construct the mathematical expression for the period.</p>
+<p><strong>Step 2 — Display the General Mathematical Relationship</strong></p>
+<p>Use SymPy and the IPython display tools to render the expression for the period using mathematical notation.</p>
+<p><strong>Step 3 — Substitute Numerical Values</strong></p>
+<p>Substitute the provided numerical values into the symbolic mathematical expression and evaluate the period.</p>
+<p><strong>Step 4 — Explore the Physical Relationship</strong></p>
+<p>Predict how the period will change if the length of the pendulum is increased by a factor of four.</p>
+<p>Modify the numerical substitution and investigate whether the computational result agrees with your prediction.</p>
+<details>
+<summary style="background-color:#006633; color:white; padding:8px; border-radius:4px; cursor:pointer;">
+Solution — Symbolic First, Numerical Second
+</summary>
+<div style="background-color:#e8f5e9; padding:12px; border-radius:4px; margin-top:6px;">
+<p><strong>Symbolic and Numerical Implementation</strong></p>
+<pre style="background-color:#f5f5f5; padding:12px; border-radius:4px;"><code>import sympy as sp
+
+from IPython.display import display, Math
+
+# Define symbolic physical quantities
+L, g = sp.symbols('L g', positive=True)
+
+# Define the general expression
+T = 2*sp.pi*sp.sqrt(L/g)
+
+# Display mathematical relationship
+display(Math("T = " + sp.latex(T)))
+
+# Substitute numerical values
+T1 = T.subs({L: 0.75, g: 9.81}).evalf()
+
+print(f"Initial period = {T1:.3f} s")
+
+# Increase the length by a factor of four
+T2 = T.subs({L: 3.00, g: 9.81}).evalf()
+
+print(f"New period = {T2:.3f} s")
+print(f"Ratio of periods = {T2/T1:.3f}")</code></pre>
+<p>The initial period is approximately</p>
+<div class="math notranslate nohighlight">
+\[
+T_1=1.737\;\text{s}.
+\]</div>
+<p>When the length is increased by a factor of four, the new period is approximately</p>
+<div class="math notranslate nohighlight">
+\[
+T_2=3.475\;\text{s}.
+\]</div>
+<p>The ratio between the two periods is</p>
+<div class="math notranslate nohighlight">
+\[
+\frac{T_2}{T_1}=2.
+\]</div>
+<p>This result is consistent with the mathematical relationship</p>
+<div class="math notranslate nohighlight">
+\[
+T\propto\sqrt{L}.
+\]</div>
+<p>Increasing the pendulum length by a factor of four therefore increases the period by a factor of two.</p>
+<p>Notice that the symbolic expression only needed to be constructed once. We simply substituted different numerical values into the same general mathematical relationship.</p>
+</div>
+</details>
+</div>
+<hr style="height:2px;border-width:0;color:gray;background-color:gray">
+</section>
+<section id="d1-8-8-using-the-ai-architect-for-symbolic-mathematics">
+<h2>D1.8.8 Using the AI Architect for Symbolic Mathematics<a class="headerlink" href="#d1-8-8-using-the-ai-architect-for-symbolic-mathematics" title="Link to this heading">#</a></h2>
+<p>Symbolic mathematics provides another opportunity to use the course-provided AI Architect as a computational assistant. Rather than having to memorize the syntax associated with every symbolic mathematical operation, you can communicate the mathematical relationship and identify the quantities you want to determine.</p>
+<p>For example, you might provide the following instructions:</p>
+<blockquote>
+<div><p>Generate a SymPy script that defines the symbolic variables <span class="math notranslate nohighlight">\(x\)</span>, <span class="math notranslate nohighlight">\(x_0\)</span>, <span class="math notranslate nohighlight">\(v_0\)</span>, <span class="math notranslate nohighlight">\(a\)</span>, and <span class="math notranslate nohighlight">\(t\)</span>. Construct the constant-acceleration equation <span class="math notranslate nohighlight">\(x=x_0+v_0t+\frac{1}{2}at^2\)</span>, solve it symbolically for the acceleration <span class="math notranslate nohighlight">\(a\)</span>, and display the resulting equation using rendered LaTeX.</p>
+</div></blockquote>
+<p>The AI Architect can assist with:</p>
+<ul class="simple">
+<li><p>Translating mathematical relationships into symbolic expressions.</p></li>
+<li><p>Selecting appropriate symbolic mathematical functions.</p></li>
+<li><p>Solving equations and systems of simultaneous equations.</p></li>
+<li><p>Simplifying and expanding mathematical expressions.</p></li>
+<li><p>Substituting numerical values into symbolic solutions.</p></li>
+<li><p>Generating formatted mathematical output.</p></li>
+<li><p>Identifying mathematical assumptions and potential limitations.</p></li>
+</ul>
+<p>When working with AI-generated symbolic code, you should examine the underlying mathematical relationships, verify the obtained solutions when possible, and determine whether the mathematical results are consistent with the physical system.</p>
+<hr style="height:2px;border-width:0;color:gray;background-color:gray">
+</section>
+<section id="d1-8-9-looking-ahead-symbolic-calculus">
+<h2>D1.8.9 Looking Ahead — Symbolic Calculus<a class="headerlink" href="#d1-8-9-looking-ahead-symbolic-calculus" title="Link to this heading">#</a></h2>
+<p>SymPy can perform mathematical operations that extend considerably beyond the algebraic equation solving introduced in this section. Since calculus forms part of the mathematical foundation of this course, we will also use symbolic computation when investigating physical quantities that are related through derivatives and integrals.</p>
+<p>Consider, for example, the position of an object moving along a single coordinate axis:</p>
+<div class="math notranslate nohighlight">
+\[
+x(t)=2t^3+3t^2+4t+1.
+\]</div>
+<p>The corresponding velocity is determined by differentiating position with respect to time:</p>
+<div class="math notranslate nohighlight">
+\[
+v(t)=\frac{dx}{dt}.
+\]</div>
+<p>SymPy can perform this differentiation symbolically.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">sympy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sp</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">IPython.display</span><span class="w"> </span><span class="kn">import</span> <span class="n">display</span><span class="p">,</span> <span class="n">Math</span>
+
+<span class="n">t</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">symbols</span><span class="p">(</span><span class="s1">&#39;t&#39;</span><span class="p">)</span>
+
+<span class="n">x</span> <span class="o">=</span> <span class="mi">2</span><span class="o">*</span><span class="n">t</span><span class="o">**</span><span class="mi">3</span> <span class="o">+</span> <span class="mi">3</span><span class="o">*</span><span class="n">t</span><span class="o">**</span><span class="mi">2</span> <span class="o">+</span> <span class="mi">4</span><span class="o">*</span><span class="n">t</span> <span class="o">+</span> <span class="mi">1</span>
+
+<span class="n">v</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">t</span><span class="p">)</span>
+
+<span class="n">display</span><span class="p">(</span><span class="n">Math</span><span class="p">(</span><span class="s2">&quot;v(t) = &quot;</span> <span class="o">+</span> <span class="n">sp</span><span class="o">.</span><span class="n">latex</span><span class="p">(</span><span class="n">v</span><span class="p">)))</span>
+</pre></div>
+</div>
+<p>The resulting mathematical expression is</p>
+<div class="math notranslate nohighlight">
+\[
+v(t)=6t^2+6t+4.
+\]</div>
+<p>Similarly, differentiating the velocity with respect to time gives the acceleration:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">a</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="n">t</span><span class="p">)</span>
+
+<span class="n">display</span><span class="p">(</span><span class="n">Math</span><span class="p">(</span><span class="s2">&quot;a(t) = &quot;</span> <span class="o">+</span> <span class="n">sp</span><span class="o">.</span><span class="n">latex</span><span class="p">(</span><span class="n">a</span><span class="p">)))</span>
+</pre></div>
+</div>
+<p>The resulting acceleration is</p>
+<div class="math notranslate nohighlight">
+\[
+a(t)=12t+6.
+\]</div>
+<p>We will investigate these relationships in much greater detail when studying one-dimensional motion. For now, notice that symbolic computation allows us to perform mathematical operations directly on general expressions, preserving the relationships between the physical quantities.</p>
+<hr style="height:2px;border-width:0;color:gray;background-color:gray">
+</section>
+<section id="d1-8-10-summary">
+<h2>D1.8.10 Summary<a class="headerlink" href="#d1-8-10-summary" title="Link to this heading">#</a></h2>
+<p>In this section, we introduced symbolic computation as a complementary approach to numerical scientific computing. SymPy allows us to preserve mathematical relationships in their algebraic form, manipulate equations, and obtain general solutions before assigning numerical values.</p>
+<p>The primary computational techniques introduced include:</p>
+<ul class="simple">
+<li><p>Defining symbolic variables using <code class="docutils literal notranslate"><span class="pre">sp.symbols()</span></code>.</p></li>
+<li><p>Representing exact fractions and mathematical constants.</p></li>
+<li><p>Constructing symbolic expressions and equations.</p></li>
+<li><p>Solving equations using <code class="docutils literal notranslate"><span class="pre">sp.solve()</span></code>.</p></li>
+<li><p>Solving systems of simultaneous equations.</p></li>
+<li><p>Accessing individual solutions from computational results.</p></li>
+<li><p>Expanding mathematical expressions using <code class="docutils literal notranslate"><span class="pre">sp.expand()</span></code>.</p></li>
+<li><p>Generating raw, pretty-printed, and rendered mathematical output.</p></li>
+<li><p>Producing LaTeX source code using <code class="docutils literal notranslate"><span class="pre">sp.latex()</span></code>.</p></li>
+<li><p>Substituting values using <code class="docutils literal notranslate"><span class="pre">.subs()</span></code>.</p></li>
+<li><p>Evaluating symbolic expressions numerically using <code class="docutils literal notranslate"><span class="pre">.evalf()</span></code>.</p></li>
+<li><p>Verifying mathematical solutions and identifying physically meaningful results.</p></li>
+<li><p>Using the AI Architect to assist with symbolic computation.</p></li>
+</ul>
+<p>These tools provide a bridge between analytical mathematics and computational physics. As we progress through the course, symbolic mathematics will complement numerical methods, scientific visualization, and computational modeling.</p>
+<p>In the next section, we will investigate NumPy arrays, which allow us to perform numerical calculations involving entire collections of values rather than individual numerical quantities. This will provide the foundation for generating scientific plots and exploring how physical systems behave over a range of conditions.</p>
+<hr style="height:2px;border-width:0;color:gray;background-color:gray"></section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "Phys-Prof-Nielsen/modulearn",
+            ref: "main",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./Module-D1"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="importing.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">D1.7 Importing Libraries and Functions in Python</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="calculus.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">D1.9 Computational Calculus with Python</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d1-8-1-motivation">D1.8.1 Motivation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d1-8-2-getting-started-with-sympy">D1.8.2 Getting Started with SymPy</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#defining-symbolic-variables">Defining Symbolic Variables</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#symbolic-expressions">Symbolic Expressions</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#symbolic-constants-and-exact-fractions">Symbolic Constants and Exact Fractions</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d1-8-3-solving-a-single-equation">D1.8.3 Solving a Single Equation</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mathematical-equality-versus-python-assignment">Mathematical Equality Versus Python Assignment</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#accessing-individual-solutions">Accessing Individual Solutions</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d1-8-4-displaying-mathematical-expressions">D1.8.4 Displaying Mathematical Expressions</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#method-1-raw-python-output">Method 1 — Raw Python Output</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#method-2-sympy-pretty-printing">Method 2 — SymPy Pretty Printing</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#method-3-generating-latex-code">Method 3 — Generating LaTeX Code</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#method-4-rendered-latex-output">Method 4 — Rendered LaTeX Output</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#method-5-automatic-notebook-formatting">Method 5 — Automatic Notebook Formatting</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#comparing-mathematical-output-formats">Comparing Mathematical Output Formats</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d1-8-5-solving-systems-of-simultaneous-equations">D1.8.5 Solving Systems of Simultaneous Equations</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d1-8-6-substituting-values-and-evaluating-symbolic-expressions-numerically">D1.8.6 Substituting Values and Evaluating Symbolic Expressions Numerically</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#numerical-evaluation-of-exact-expressions">Numerical Evaluation of Exact Expressions</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#substituting-numerical-values">Substituting Numerical Values</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exact-substitution-versus-floating-point-substitution">Exact Substitution Versus Floating-Point Substitution</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d1-8-7-practice-with-symbolic-mathematics">D1.8.7 Practice with Symbolic Mathematics</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d1-8-8-using-the-ai-architect-for-symbolic-mathematics">D1.8.8 Using the AI Architect for Symbolic Mathematics</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d1-8-9-looking-ahead-symbolic-calculus">D1.8.9 Looking Ahead — Symbolic Calculus</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d1-8-10-summary">D1.8.10 Summary</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Kim Nielsen
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2023.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>
