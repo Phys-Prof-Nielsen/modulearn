@@ -463,13 +463,18 @@ document.write(`
             </div>
             <nav aria-label="Page">
                 <ul class="visible nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d3-1-1-definition-point-particle">D3.1.1 Definition — Point Particle</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d3-1-2-point-mass">D3.1.2 Point Mass</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#about-mass">About Mass</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#what-do-we-mean-by-a-point-mass">What Do We Mean by a <em>Point Mass</em>?</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#definition-of-mass-newtonian-approach">Definition of Mass — Newtonian Approach</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d3-1-1-definition-point-particle">D3.1.1 Definition — Point Particle</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mathematical-representation-of-a-point-particle">Mathematical Representation of a Point Particle</a></li>
 </ul>
 </li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d3-1-2-point-mass">D3.1.2 Point Mass</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#from-a-point-particle-to-a-point-mass">From a Point Particle to a Point Mass</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#what-is-mass">What Is Mass?</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#inertial-mass-the-newtonian-perspective">Inertial Mass — The Newtonian Perspective</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#inertial-mass-and-gravitational-mass">Inertial Mass and Gravitational Mass</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d3-1-3-the-point-particle-model-in-mechanics">D3.1.3 The Point-Particle Model in Mechanics</a></li>
 </ul>
             </nav>
         </div>
@@ -483,86 +488,239 @@ document.write(`
                   
   <section class="tex2jax_ignore mathjax_ignore" id="d3-1-point-particle">
 <h1>D3.1 Point Particle<a class="headerlink" href="#d3-1-point-particle" title="Link to this heading">#</a></h1>
-<hr style="height:2px;border-width:0;color:gray;background-color:gray"><section id="d3-1-1-definition-point-particle">
-<h2>D3.1.1 Definition — Point Particle<a class="headerlink" href="#d3-1-1-definition-point-particle" title="Link to this heading">#</a></h2>
-<p>Many core ideas in Newtonian physics—such as force, momentum, and energy—can become quite complex when applied to real objects and interactions. To build intuition and develop foundational reasoning skills, we begin with an idealized model known as a <strong>point particle</strong>.</p>
-<p>This model allows us to focus on <em>how motion changes</em> without being distracted by details that are not yet important.</p>
-<div style="background-color:#e6f0ff; border-left:6px solid #003366; padding:14px; border-radius:4px;">
-<h3 style="margin-top:0; color:#000000;">Point Particle — Definition</h3>
-<p>A <strong>point particle</strong> is an idealized object that:</p>
-<ul class="simple">
-<li><p>has <strong>mass</strong>, and</p></li>
-<li><p>whose <strong>size and shape do not affect the motion being studied</strong>.</p></li>
-</ul>
-</div>
-<p>The phrase often used in textbooks—<em>“the particle has no spatial extension”</em>—can be misleading. Taken literally, it sounds unphysical and abstract. A more useful interpretation is this:</p>
-<blockquote>
-<div><p>An object may be treated as a point particle <strong>as long as its size and shape play no role in the dynamics of interest</strong>.</p>
-</div></blockquote>
-<p>This perspective allows familiar, real-world objects to be modeled as point particles in appropriate situations. For example, a car, a basketball, or a puck can all be treated as point particles when we are interested only in their overall motion and not in rotation, deformation, or internal structure.</p>
-<p>Later in the course, we will relax this assumption and explicitly account for size, shape, and internal motion. For now, the point-particle model provides a clean and powerful starting point for understanding motion and interactions.</p>
-<p>For a brief external reference, see the<br />
-<a href="https://en.wikipedia.org/wiki/Point_particle">Wikipedia page on point particles</a>.</p>
 <hr style="height:2px;border-width:0;color:gray;background-color:gray">
+<section id="d3-1-1-definition-point-particle">
+<h2>D3.1.1 Definition — Point Particle<a class="headerlink" href="#d3-1-1-definition-point-particle" title="Link to this heading">#</a></h2>
+<p>One of the most powerful approaches in physics is to construct a simplified representation of a physical system, known as a <strong>physical model</strong>. Rather than accounting for every detail of an object, we identify the physical properties that are relevant to the phenomenon being investigated and neglect those that are not. Consider, for example, a car traveling along a straight road. If we are interested in how long it takes the car to travel between two locations, we probably do not need to know the diameter of its wheels, the shape of its engine, or how its individual components move. Instead, we can represent the entire car by a single moving point. This simplified representation is known as the <strong>point-particle model</strong>.</p>
+<figure style="margin: 1rem auto; max-width: 960px;">
+  <img src="D3.1-fig1.png"
+       alt="Physics instructor in a futuristic classroom illustrating how a realistic car is progressively simplified into a wireframe model and then a single point on a coordinate axis."
+       style="display: block; width: 100%; height: auto; margin: 0 auto;">
+  <figcaption>
+    <strong>Figure D3.1-1:</strong> From reality to a physical model.
+    By neglecting the geometric and structural details that are irrelevant 
+    to the motion being investigated, a real object can be represented 
+    mathematically as a point particle.
+  </figcaption>
+</figure>
+<div style="background-color:#e6f0ff; border-left:6px solid #003366; padding:14px; border-radius:4px;">
+<h3 style="margin-top:0;">Point Particle — Definition</h3>
+<p>A <strong>point particle</strong> is an idealized representation of an object in which its spatial extent, shape, orientation, and internal structure are not explicitly considered. The object is represented by a single point describing its location in space.</p>
+</div>
+<p>The expression often used in textbooks — <em>a particle with no spatial extension</em> — should not necessarily be interpreted as a statement about the actual physical size of an object. Rather, it describes how we have chosen to represent the object mathematically.</p>
+<p>Whether an object can be modeled as a point particle depends on the physical question being investigated, not simply on the size of the object itself.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Physical Object</p></th>
+<th class="head"><p>Point-Particle Model Appropriate</p></th>
+<th class="head"><p>Point-Particle Model Insufficient</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Car</p></td>
+<td><p>Traveling between two locations</p></td>
+<td><p>Investigating the rotation of its wheels</p></td>
+</tr>
+<tr class="row-odd"><td><p>Basketball</p></td>
+<td><p>Motion through the air when spin effects are negligible</p></td>
+<td><p>Investigating the effects of its rotation</p></td>
+</tr>
+<tr class="row-even"><td><p>Earth</p></td>
+<td><p>Orbital motion around the Sun</p></td>
+<td><p>Investigating Earth’s rotation</p></td>
+</tr>
+<tr class="row-odd"><td><p>Hockey puck</p></td>
+<td><p>Sliding across the ice without significant rotational effects</p></td>
+<td><p>Investigating its rotation following an off-center impact</p></td>
+</tr>
+<tr class="row-even"><td><p>Pendulum bob</p></td>
+<td><p>Oscillation of a small bob</p></td>
+<td><p>Investigating the rotation of an extended pendulum</p></td>
+</tr>
+<tr class="row-odd"><td><p>Satellite</p></td>
+<td><p>Orbital motion around Earth</p></td>
+<td><p>Investigating its orientation and stability</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Notice that even an object as large as Earth can be modeled as a point particle under appropriate circumstances, while a much smaller object may require a more sophisticated model. The point-particle model is therefore not a statement about what an object <em>is</em>, but rather a statement about how we choose to <em>describe it</em>.</p>
+<section id="mathematical-representation-of-a-point-particle">
+<h3>Mathematical Representation of a Point Particle<a class="headerlink" href="#mathematical-representation-of-a-point-particle" title="Link to this heading">#</a></h3>
+<p>Once an object has been represented as a point particle, its location can be specified relative to a chosen coordinate system. In Phase D, we will primarily investigate motion along a single spatial dimension. The location of a point particle can therefore be described by a single coordinate,</p>
+<div class="math notranslate nohighlight">
+\[
+x
+\]</div>
+<p>If the particle is moving, its position generally changes with time, and we describe its motion mathematically using a function,</p>
+<div class="math notranslate nohighlight">
+\[
+x = x(t).
+\]</div>
+<p>This function provides the foundation for our mathematical description of motion. As we develop our understanding of kinematics, we will use calculus to extract information about velocity and acceleration from the position function. In Phase C, we will extend this description to motion in two and three spatial dimensions using vectors. In Phase B, we will relax the point-particle assumption and investigate extended objects, rotation, and the distribution of mass.</p>
+<hr style="height:2px;border-width:0;color:gray;background-color:gray">
+</section>
 </section>
 <section id="d3-1-2-point-mass">
 <h2>D3.1.2 Point Mass<a class="headerlink" href="#d3-1-2-point-mass" title="Link to this heading">#</a></h2>
-<section id="about-mass">
-<h3>About Mass<a class="headerlink" href="#about-mass" title="Link to this heading">#</a></h3>
-<p><strong>Mass</strong> is one of those concepts that feels familiar in everyday life, yet turns out to be surprisingly subtle in physics. Depending on the physical framework being used, mass can be understood in different ways:</p>
-<ol class="arabic simple">
-<li><p>As a measure of resistance to changes in <strong>linear motion</strong><br />
-(the Newtonian concept of <strong>inertial mass</strong>).</p></li>
-<li><p>As a measure of the <strong>amount of matter</strong> in an object<br />
-(common in chemistry and materials science).</p></li>
-<li><p>Through mass–energy equivalence in relativity, where mass and energy influence the curvature of spacetime.</p></li>
-<li><p>As a parameter arising from interactions between quantum fields (e.g., the Higgs mechanism in particle physics).</p></li>
-</ol>
-<p>In this course, we restrict our discussion to the <strong>first two interpretations</strong>, which are sufficient for introductory mechanics. The remaining perspectives belong to more advanced physics, but they are worth mentioning to emphasize that mass is a deeply fundamental—and fascinating—concept.</p>
-</section>
-<hr class="docutils" />
-<section id="what-do-we-mean-by-a-point-mass">
-<h3>What Do We Mean by a <em>Point Mass</em>?<a class="headerlink" href="#what-do-we-mean-by-a-point-mass" title="Link to this heading">#</a></h3>
-<p>At first glance, the idea of a <em>point mass</em> may seem unphysical. Objects in our everyday world have size and shape, and even fundamental particles are not literally mathematical points.</p>
-<p>In mechanics, however, a <strong>point mass</strong> is not meant to describe physical size. Instead, it is a <strong>modeling assumption</strong> that builds directly on the idea of a point particle introduced earlier.</p>
+<section id="from-a-point-particle-to-a-point-mass">
+<h3>From a Point Particle to a Point Mass<a class="headerlink" href="#from-a-point-particle-to-a-point-mass" title="Link to this heading">#</a></h3>
+<p>The point-particle model provides a geometric description of an object and allows us to specify its location and motion. However, if we also want to investigate how the object responds to physical interactions, we need to introduce an additional physical property: <strong>mass</strong>. By assigning a mass to our idealized point particle, we obtain what is commonly referred to as a <strong>point mass</strong>.</p>
 <div style="background-color:#e6f0ff; border-left:6px solid #003366; padding:14px; border-radius:4px;">
-<h3 style="margin-top:0; color:#000000;">Point Mass — Definition</h3>
-<p>A <strong>point mass</strong> is a point particle to which a mass is assigned, under the assumption that the object’s size and shape do not affect the motion being analyzed.</p>
+<h3 style="margin-top:0;">Point Mass — Definition</h3>
+<p>A <strong>point mass</strong> is an idealized point particle to which the mass of the object being modeled is assigned.</p>
+<p>Although the actual object may occupy an extended region of space, we mathematically represent its mass as being concentrated at a single point.</p>
 </div>
-<p>This means that many real objects—cars, balls, pucks, or even planets—can be treated as point masses <strong>as long as their size, shape, and internal structure do not influence the dynamics of interest</strong>.</p>
-<img src="fig1.png" width="300">
-<p>For more information:<br>
-<a class="reference external" href="https://en.wikipedia.org/wiki/Higgs_mechanism">Wiki</a><br>
-<a class="reference external" href="https://cms.cern/">The CMS experiment at CERN</a><br>
-<a class="reference external" href="https://www.youtube.com/watch?v=gSKzgpt4HBU">The True Nature of Matter and Mass</a><br>
-<a class="reference external" href="https://www.youtube.com/watch?v=kixAljyfdqU">The Higgs Mechanism Explained</a></p>
-<p>Later in the course, we will explicitly account for size, shape, and mass distribution by introducing extended objects and the <strong>center of mass</strong>. For now, the point-mass model allows us to focus on the essential features of motion without unnecessary complication.</p>
-</section>
-<hr class="docutils" />
-<section id="definition-of-mass-newtonian-approach">
-<h3>Definition of Mass — Newtonian Approach<a class="headerlink" href="#definition-of-mass-newtonian-approach" title="Link to this heading">#</a></h3>
-<p>In Newtonian mechanics, mass is defined operationally through how an object responds to interactions. From Newton’s second law (under appropriate assumptions), mass is given by</p>
+<p>For example, a car with a mass of <span class="math notranslate nohighlight">\(1500\;\text{kg}\)</span> may be represented by a mathematical point with an associated mass of</p>
 <div class="math notranslate nohighlight">
 \[
-m = \frac{\sum F}{a}
+m = 1500\;\text{kg}.
 \]</div>
-<p>where <span class="math notranslate nohighlight">\(\sum F\)</span> is the magnitude of the net force acting on the object and <span class="math notranslate nohighlight">\(a\)</span> is the magnitude of the resulting acceleration.</p>
-<p>This definition highlights an important physical interpretation:</p>
-<blockquote>
-<div><p><strong>Mass measures an object’s resistance to changes in motion.</strong></p>
-</div></blockquote>
-<p>For this reason, mass defined in this way is called <strong>inertial mass</strong>.</p>
-<p>To date, no experiment has shown any difference between inertial mass and other notions of mass (such as gravitational mass). While classical physics allows for the possibility of distinct definitions, modern physics—particularly general relativity—shows that these concepts are fundamentally equivalent.</p>
-<p>The standard symbol for the mass of a point particle is the lowercase letter <span class="math notranslate nohighlight">\(m\)</span>.</p>
+<p>We have not removed any mass from the physical system. Instead, we have simplified how that mass is represented in our mathematical model.</p>
+<p>In introductory mechanics, the terms <em>point particle</em> and <em>point mass</em> are often used interchangeably. The distinction is primarily that the term point mass explicitly emphasizes the mass associated with the particle.</p>
+</section>
 <hr class="docutils" />
-<div style="background-color:#fff8e1; border-left:5px solid #ffc20e; padding:12px; border-radius:4px;">
-<p><strong>FUN FACT</strong></p>
-<p>The two interpretations of mass that we do <em>not</em> explore in this course are actually the deepest physical explanations.<br />
-Roughly <strong>1%</strong> of the mass of everyday objects comes from Higgs-field interactions, while about <strong>99%</strong> arises from binding energy among particles.</p>
+<section id="what-is-mass">
+<h3>What Is Mass?<a class="headerlink" href="#what-is-mass" title="Link to this heading">#</a></h3>
+<p>Mass is one of the most familiar physical quantities in everyday life, yet its physical interpretation depends on the context in which it is being discussed.</p>
+<p>Some important perspectives on mass include:</p>
+<ol class="arabic simple">
+<li><p><strong>Inertial mass:</strong> A measure of an object’s resistance to acceleration when subjected to a net force. This is Newton’s definition of mass through his famous <span class="math notranslate nohighlight">\(F = ma\)</span> model.</p></li>
+<li><p><strong>Gravitational mass:</strong> A property that determines how an object participates in gravitational interactions.</p></li>
+<li><p><strong>Mass in relativity:</strong> A physical quantity related to the energy and momentum of a system.</p></li>
+<li><p><strong>Mass in particle physics:</strong> A property arising from fundamental interactions and the internal dynamics of physical systems.</p></li>
+</ol>
+<p>Mass is also commonly described as a measure of the amount of matter in an object. Although this is a useful intuitive interpretation in many everyday situations, it does not capture the full physical meaning of mass.</p>
+<p>In this course, we will primarily approach mass from the perspective of Newtonian mechanics, emphasizing its inertial and gravitational properties.</p>
+<p>The standard symbol for mass is the lowercase letter <span class="math notranslate nohighlight">\(m\)</span>, and its SI unit is the kilogram (<span class="math notranslate nohighlight">\(\text{kg}\)</span>).</p>
+</section>
+<hr class="docutils" />
+<section id="inertial-mass-the-newtonian-perspective">
+<h3>Inertial Mass — The Newtonian Perspective<a class="headerlink" href="#inertial-mass-the-newtonian-perspective" title="Link to this heading">#</a></h3>
+<p>Imagine applying the same net force to two objects with different masses. We would expect the object with the smaller mass to experience a greater acceleration than the object with the larger mass.</p>
+<p>This observation provides the foundation for the Newtonian interpretation of inertial mass.</p>
+<p>For a point particle with constant mass, Newton’s second law relates the magnitude of the net force acting on the particle to the magnitude of its acceleration,</p>
+<div class="math notranslate nohighlight">
+\[
+F_{\text{net}} = ma.
+\]</div>
+<p>For a nonzero acceleration, we can rearrange this equation to obtain</p>
+<div class="math notranslate nohighlight">
+\[
+m = \frac{F_{\text{net}}}{a},
+\]</div>
+<p>where</p>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(m\)</span> is the inertial mass of the particle,</p></li>
+<li><p><span class="math notranslate nohighlight">\(F_{\text{net}}\)</span> is the magnitude of the net force acting on the particle, and</p></li>
+<li><p><span class="math notranslate nohighlight">\(a\)</span> is the magnitude of the resulting acceleration.</p></li>
+</ul>
+<p>Although we have not yet formally introduced forces and Newton’s laws of motion, this relationship provides a useful physical interpretation of mass.</p>
+<div style="background-color:#e6f0ff; border-left:6px solid #003366; padding:14px; border-radius:4px;">
+<h3 style="margin-top:0;">Physical Interpretation of Inertial Mass</h3>
+<p>Inertial mass measures an object’s resistance to acceleration.</p>
+<p>For a given net force:</p>
+<ul class="simple">
+<li><p>A larger mass results in a smaller acceleration.</p></li>
+<li><p>A smaller mass results in a larger acceleration.</p></li>
+</ul>
+<p>Mass does not measure how difficult it is to keep an object moving. Rather, it measures how difficult it is to <strong>change its velocity</strong>.</p>
+</div>
+<p>We will return to this relationship when we formally introduce forces and Newton’s laws of motion.</p>
+</section>
+<hr class="docutils" />
+<section id="inertial-mass-and-gravitational-mass">
+<h3>Inertial Mass and Gravitational Mass<a class="headerlink" href="#inertial-mass-and-gravitational-mass" title="Link to this heading">#</a></h3>
+<p>Interestingly, inertial mass and gravitational mass emerge from two conceptually different physical considerations:</p>
+<ul class="simple">
+<li><p><strong>Inertial mass</strong> describes how an object responds to a net force.</p></li>
+<li><p><strong>Gravitational mass</strong> describes its participation in gravitational interactions.</p></li>
+</ul>
+<p>There is no obvious requirement within Newtonian mechanics that these two quantities should be equivalent. Nevertheless, experiments have found no measurable difference between them.</p>
+<p>This remarkable equivalence is one of the foundations of Einstein’s general theory of relativity and is deeply connected to our modern understanding of gravity.</p>
+<div style="background-color:#fff8e1; border-left:6px solid #ffc20e; padding:14px; border-radius:4px; margin-top:16px;">
+<h3 style="margin-top:0;">Curiosity — Where Does Mass Come From?</h3>
+<p>The origin of mass is one of the most fascinating questions in modern physics.</p>
+<p>You may have heard that elementary particles acquire mass through interactions with the Higgs field. While this is an important part of the explanation, it is not the primary reason why everyday objects have the masses they do.</p>
+<p>Most of the mass of ordinary matter does not originate directly from the Higgs mechanism. Instead, it emerges from the energy associated with the complex dynamics of quarks, antiquarks, and gluon fields confined within protons and neutrons.</p>
+<p>This is a remarkable manifestation of Einstein’s mass–energy equivalence,</p>
+<div class="math notranslate nohighlight">
+\[
+E_0 = mc^2.
+\]</div>
+<p>What we experience as the mass of ordinary matter is, to a large extent, a consequence of the microscopic energy contained within it.</p>
+<p>These deeper questions belong to the fields of relativity, nuclear physics, and particle physics.</p>
+<p><strong>Explore further:</strong></p>
+<ul class="simple">
+<li><p><a href="https://en.wikipedia.org/wiki/Higgs_mechanism">The Higgs Mechanism</a></p></li>
+<li><p><a href="https://cms.cern/">The CMS Experiment at CERN</a></p></li>
+<li><p><a href="https://www.youtube.com/watch?v=gSKzgpt4HBU">The True Nature of Matter and Mass</a></p></li>
+<li><p><a href="https://www.youtube.com/watch?v=kixAljyfdqU">The Higgs Mechanism Explained</a></p></li>
+</ul>
 </div>
 <hr style="height:2px;border-width:0;color:gray;background-color:gray">
 </section>
 </section>
+<section id="d3-1-3-the-point-particle-model-in-mechanics">
+<h2>D3.1.3 The Point-Particle Model in Mechanics<a class="headerlink" href="#d3-1-3-the-point-particle-model-in-mechanics" title="Link to this heading">#</a></h2>
+<p>Throughout the early phases of this course, we will use the point-particle model to investigate several fundamental aspects of mechanics:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Physical Concept</p></th>
+<th class="head"><p>What We Investigate</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Kinematics</p></td>
+<td><p>How the position of a particle changes with time</p></td>
+</tr>
+<tr class="row-odd"><td><p>Dynamics</p></td>
+<td><p>How forces influence the motion of a particle</p></td>
+</tr>
+<tr class="row-even"><td><p>Momentum</p></td>
+<td><p>How motion and mass are related</p></td>
+</tr>
+<tr class="row-odd"><td><p>Energy</p></td>
+<td><p>How energy is associated with motion and physical interactions</p></td>
+</tr>
+<tr class="row-even"><td><p>Systems of particles</p></td>
+<td><p>How multiple particles interact and influence one another</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>By initially neglecting spatial extent and internal structure, we can develop the mathematical and physical reasoning needed to understand these concepts before applying them to more complex systems.</p>
+<p>In later phases, we will systematically extend our model to include mass distributions, centers of mass, rotational motion, and extended physical systems.</p>
+<p>This progression illustrates an important principle in physics: we begin with the simplest model capable of describing a phenomenon and introduce additional complexity when the physical situation requires it.</p>
+<div style="background-color:#e8f5e9; border-left:6px solid #2e7d32; padding:14px; border-radius:4px; margin-top:16px;">
+<h3 style="margin-top:0;">Box Activity — Is the Point-Particle Model Appropriate?</h3>
+<p>Consider the following physical investigations:</p>
+<ol class="arabic simple">
+<li><p>Determining the time it takes a runner to complete a 100-m sprint.</p></li>
+<li><p>Investigating how a figure skater changes their rotational speed by moving their arms.</p></li>
+<li><p>Determining the orbital period of Mars around the Sun.</p></li>
+<li><p>Investigating the balance of a gymnast on a balance beam.</p></li>
+<li><p>Determining the stopping distance of a train.</p></li>
+</ol>
+<p>For each investigation, discuss:</p>
+<ul class="simple">
+<li><p>Whether the point-particle model is an appropriate starting point.</p></li>
+<li><p>Which physical properties are relevant to the investigation.</p></li>
+<li><p>Which physical details can reasonably be neglected.</p></li>
+</ul>
+<details>
+<summary><strong>Discussion and Solution</strong></summary>
+<ol class="arabic simple">
+<li><p><strong>100-m sprint:</strong> The point-particle model is appropriate if we are primarily interested in the overall motion of the runner and the time required to complete the distance.</p></li>
+<li><p><strong>Figure skater:</strong> The point-particle model is insufficient because the distribution of mass relative to the axis of rotation is essential to understanding the motion.</p></li>
+<li><p><strong>Mars:</strong> The point-particle model is an excellent approximation for investigating orbital motion because the size of Mars is small compared with the characteristic dimensions of its orbit.</p></li>
+<li><p><strong>Gymnast:</strong> The point-particle model is generally insufficient because the gymnast’s orientation, mass distribution, and rotational stability are important.</p></li>
+<li><p><strong>Train:</strong> The point-particle model may be appropriate for estimating its stopping distance, provided that the dynamics of individual carriages and the details of the braking system do not need to be resolved.</p></li>
+</ol>
+<p>The important observation is that the appropriateness of a physical model depends on the question being investigated.</p>
+</details>
+</div>
+<hr style="height:2px;border-width:0;color:gray;background-color:gray"></section>
 </section>
 
     <script type="text/x-thebe-config">
@@ -629,13 +787,18 @@ Roughly <strong>1%</strong> of the mass of everyday objects comes from Higgs-fie
   </div>
   <nav class="bd-toc-nav page-toc">
     <ul class="visible nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d3-1-1-definition-point-particle">D3.1.1 Definition — Point Particle</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d3-1-2-point-mass">D3.1.2 Point Mass</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#about-mass">About Mass</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#what-do-we-mean-by-a-point-mass">What Do We Mean by a <em>Point Mass</em>?</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#definition-of-mass-newtonian-approach">Definition of Mass — Newtonian Approach</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d3-1-1-definition-point-particle">D3.1.1 Definition — Point Particle</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mathematical-representation-of-a-point-particle">Mathematical Representation of a Point Particle</a></li>
 </ul>
 </li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d3-1-2-point-mass">D3.1.2 Point Mass</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#from-a-point-particle-to-a-point-mass">From a Point Particle to a Point Mass</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#what-is-mass">What Is Mass?</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#inertial-mass-the-newtonian-perspective">Inertial Mass — The Newtonian Perspective</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#inertial-mass-and-gravitational-mass">Inertial Mass and Gravitational Mass</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d3-1-3-the-point-particle-model-in-mechanics">D3.1.3 The Point-Particle Model in Mechanics</a></li>
 </ul>
   </nav></div>
 
