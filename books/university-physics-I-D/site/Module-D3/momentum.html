@@ -63,7 +63,7 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="D3.3 Impulse — Momentum Change as the Fundamental Quantity" href="impulse.html" />
+    <link rel="next" title="D3.3 Impulse and Momentum Transfer" href="impulse-momentum.html" />
     <link rel="prev" title="D3.1 Point Particle" href="point-particle.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
@@ -210,6 +210,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../Module-D2/unit-conversion.html">D2.2 Units and Conversion</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../Module-D2/scientific-notation.html">D2.3 Scientific Notation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../Module-D2/orders-magnitude-calculations.html">D2.4 Orders of Magnitude Calculations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Module-D2/sig-figs.html">D2.5 Significant Figures</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../Module-D2/statistics.html">D2.6 Basic Statistics for Scientific Measurements</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../Module-D2/problemsD2.html">D2.7 Problems</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../Module-D2/quiz-D2.html">D2.8 Interactive Self-Assessment Quiz</a></li>
@@ -217,22 +218,14 @@
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Module D3 - Impulse-Momentum Framework</span></p>
 <ul class="current nav bd-sidenav">
-<li class="toctree-l1"><a class="reference internal" href="LOC-D3.html">D3.0 Learning Outcomes - Impulse-Momentum Framework</a></li>
+<li class="toctree-l1"><a class="reference internal" href="LOC-D3.html">D3.0 Learning Outcomes – Impulse–Momentum Framework</a></li>
 <li class="toctree-l1"><a class="reference internal" href="point-particle.html">D3.1 Point Particle</a></li>
 <li class="toctree-l1 current active"><a class="current reference internal" href="#">D3.2 Linear Momentum</a></li>
-<li class="toctree-l1"><a class="reference internal" href="impulse.html">D3.3 Impulse — Momentum Change as the Fundamental Quantity</a></li>
-<li class="toctree-l1"><a class="reference internal" href="impulse-momentum.html">D3.4 Impulse from Force Acting Through Time</a></li>
-<li class="toctree-l1"><a class="reference internal" href="conservation-momentum.html">D3.5 Conservation of Momentum</a></li>
-
-
-
-
-
-
-
-<li class="toctree-l1"><a class="reference internal" href="problemsD3.html">D3.6 Problems</a></li>
-<li class="toctree-l1"><a class="reference internal" href="quiz-D3.html">D3.7 Interactive Self-Assessment Quiz</a></li>
-<li class="toctree-l1"><a class="reference internal" href="loc-assessment-D3.html">D3.8 Assessment - Impulse-Momentum</a></li>
+<li class="toctree-l1"><a class="reference internal" href="impulse-momentum.html">D3.3 Impulse and Momentum Transfer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="conservation-momentum.html">D3.4 Conservation of Momentum</a></li>
+<li class="toctree-l1"><a class="reference internal" href="problemsD3.html">D3.5 Problems</a></li>
+<li class="toctree-l1"><a class="reference internal" href="quiz-D3.html">D3.6 Interactive Self-Assessment Quiz</a></li>
+<li class="toctree-l1"><a class="reference internal" href="loc-assessment-D3.html">D3.7 Assessment — Impulse–Momentum Framework</a></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Module D4 - Work-Energy Framework</span></p>
 <ul class="nav bd-sidenav">
@@ -463,10 +456,23 @@ document.write(`
             </div>
             <nav aria-label="Page">
                 <ul class="visible nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#motivation-and-concept-of-motion">Motivation and Concept of Motion</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d3-2-1-reference-frame">D3.2.1 Reference Frame</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d3-2-2-1d-cartesian-system">D3.2.2 1D Cartesian System</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d3-2-3-linear-momentum">D3.2.3 Linear Momentum</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d3-2-1-motivation-what-do-we-mean-by-motion">D3.2.1 Motivation — What Do We Mean by Motion?</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d3-2-2-position-and-velocity-in-one-dimension">D3.2.2 Position and Velocity in One Dimension</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#position-and-displacement">Position and Displacement</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#a-note-on-notation">A Note on Notation</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#interpreting-displacement">Interpreting Displacement</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#difference-form-average-velocity">Difference Form — Average Velocity</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#derivative-form-instantaneous-velocity">Derivative Form — Instantaneous Velocity</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#differential-form-an-infinitesimal-change-in-position">Differential Form — An Infinitesimal Change in Position</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d3-2-3-from-velocity-to-position">D3.2.3 From Velocity to Position</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#integral-form-accumulating-changes-in-position">Integral Form — Accumulating Changes in Position</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#constant-velocity-the-algebraic-result">Constant Velocity — The Algebraic Result</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#summary-four-mathematical-forms">Summary — Four Mathematical Forms</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d3-2-4-linear-momentum">D3.2.4 Linear Momentum</a></li>
 </ul>
             </nav>
         </div>
@@ -480,314 +486,443 @@ document.write(`
                   
   <section class="tex2jax_ignore mathjax_ignore" id="d3-2-linear-momentum">
 <h1>D3.2 Linear Momentum<a class="headerlink" href="#d3-2-linear-momentum" title="Link to this heading">#</a></h1>
-<hr style="height:2px;border-width:0;color:gray;background-color:gray"><section id="motivation-and-concept-of-motion">
-<h2>Motivation and Concept of Motion<a class="headerlink" href="#motivation-and-concept-of-motion" title="Link to this heading">#</a></h2>
+<hr style="height:2px;border-width:0;color:gray;background-color:gray"><section id="d3-2-1-motivation-what-do-we-mean-by-motion">
+<h2>D3.2.1 Motivation — What Do We Mean by Motion?<a class="headerlink" href="#d3-2-1-motivation-what-do-we-mean-by-motion" title="Link to this heading">#</a></h2>
+<p>In 1687, Isaac Newton published the <em>Philosophiæ Naturalis Principia Mathematica</em>, commonly known as the <em>Principia</em>. His laws of motion describe how the state of motion of an object persists or changes as a result of physical interactions. In an inertial reference frame, Newton’s first law states that, unless acted upon by a net force, an object remains at rest or continues moving uniformly along a straight line. His second law connects a change in motion to an impressed force.</p>
+<p>In everyday language, we often use the term <strong>motion</strong> to describe how an object is moving, particularly how fast it is moving. In Newtonian mechanics, however, Newton’s quantity of motion includes both the velocity of an object and its mass. Today, we call this physical quantity <strong>linear momentum</strong>.</p>
+<p>Consider a sedan and a semi-truck traveling at the same speed in the same direction. Do they have the same quantity of motion? Although both are moving equally fast, the more massive truck requires a greater change in momentum to bring it to rest. We will quantify this distinction after developing the mathematical description of velocity.</p>
+<figure style="margin: 1rem auto; max-width: 960px;">
+  <img src="D3.2-fig1.png"
+       alt="A sedan and a semi-truck traveling at the same speed in the same direction, with a longer momentum arrow for the truck."
+       style="display: block; width: 100%; height: auto; margin: 0 auto;">
+  <figcaption>
+    <strong>Figure D3.2-1:</strong> At the same velocity, a more massive object has a greater magnitude of momentum.
+  </figcaption>
+</figure>
+<p>For historical context, see Newton’s <a class="reference external" href="https://pages.jh.edu/rrynasi1/dnl/Newton1846Principia_MotteTranslation.pdf"><em>Principia</em>, Definition II and Laws of Motion</a> (Andrew Motte translation).</p>
+<hr style="height:2px;border-width:0;color:gray;background-color:gray"></section>
+<section id="d3-2-2-position-and-velocity-in-one-dimension">
+<h2>D3.2.2 Position and Velocity in One Dimension<a class="headerlink" href="#d3-2-2-position-and-velocity-in-one-dimension" title="Link to this heading">#</a></h2>
+<section id="position-and-displacement">
+<h3>Position and Displacement<a class="headerlink" href="#position-and-displacement" title="Link to this heading">#</a></h3>
+<p>To describe motion, we choose a reference frame and a coordinate system. In Phase D, we restrict our description to a one-dimensional Cartesian coordinate axis with an origin, <span class="math notranslate nohighlight">\(x=0\)</span>, and a chosen positive direction. The opposite direction is negative.</p>
+<p>The position of a point particle is specified by the signed coordinate <span class="math notranslate nohighlight">\(x\)</span>, measured relative to the origin. As the particle moves, its position generally changes with time, so we describe its location using the position function <span class="math notranslate nohighlight">\(x(t)\)</span>.</p>
+<p>While position describes where a particle is located relative to the origin, <strong>displacement</strong> describes the change in its position.</p>
 <div style="background-color:#e6f0ff; border-left:6px solid #003366; padding:14px; border-radius:4px;">
-<h3 style="margin-top:0; color:#000000;">Newton’s First Law (Law of Inertia)</h3>
-<p>An object continues in its state of motion unless acted upon by an unbalanced interaction.</p>
+<h3 style="margin-top:0;">Displacement — Definition</h3>
+<p>A <strong>displacement</strong> is a directed line segment extending from the initial position of an object to its final position.</p>
+<p>In one dimension, the displacement is quantified by</p>
+<div class="math notranslate nohighlight">
+\[
+\Delta x=x_f-x_i,
+\]</div>
+<p>where</p>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(x_i\)</span> is the initial position,</p></li>
+<li><p><span class="math notranslate nohighlight">\(x_f\)</span> is the final position, and</p></li>
+<li><p><span class="math notranslate nohighlight">\(\Delta x\)</span> is the displacement along the <span class="math notranslate nohighlight">\(x\)</span>-axis.</p></li>
+</ul>
+<p>The magnitude <span class="math notranslate nohighlight">\(|\Delta x|\)</span> represents the length of the directed line segment, while its sign specifies its direction relative to the chosen coordinate axis.</p>
 </div>
-<p>Newton’s First Law is fundamentally a conceptual statement about <strong>motion</strong>.</p>
-<p>It tells us that motion is not something that automatically changes on its own—something must <em>interact</em> with an object in order to change how it moves.</p>
-<p>In everyday language, we often use the word <strong>motion</strong> without worrying about what it actually means. We typically associate motion with <em>speed</em>—how fast something is going. While this intuition feels natural, it turns out to be incomplete from a physics point of view.</p>
-<p>To reveal this limitation, consider the following question:</p>
-<p><strong>Which of the following has more motion: a sedan traveling at 70 mph or a semi-truck traveling at 70 mph?</strong></p>
-<p>Many students initially answer that they have the same motion, since they are moving at the same speed. This response highlights a common assumption: that motion depends only on how fast an object moves.</p>
-<p>Newton’s First Law invites us to think differently. If motion can only change when an unbalanced interaction occurs, then the <em>amount</em> of interaction required to stop an object tells us something meaningful about its motion.</p>
-<p>Now reconsider the scenario from this perspective:</p>
-<p><strong>A sedan and a semi-truck are both traveling at 70 mph. Which one requires a greater interaction to come to a complete stop?</strong></p>
-<p>Without much hesitation, most people correctly answer that the semi-truck requires a greater interaction. This intuitive response points us toward a more precise physical understanding of motion.</p>
-<div style="background-color:#e6f0ff; border-left:6px solid #003366; padding:14px; border-radius:4px;">
-<h3 style="margin-top:0; color:#000000;">Key Insight</h3>
-<p>A more massive object has <strong>more motion</strong> than a less massive object moving at the same speed.<br />
-This shows that motion depends not only on how fast an object is moving, but also on how much matter it contains.</p>
-<p>In physics, motion is therefore linked to both <strong>speed</strong> and <strong>mass</strong>, not speed alone.</p>
-</div>
-<hr style="height:2px;border-width:0;color:gray;background-color:gray">
+<figure style="margin: 1rem auto; max-width: 960px;">
+  <img src="D3.2-fig2.png"
+       alt="Students observing a model car moving along a straight laboratory track. The initial and final positions of the car are projected onto a one-dimensional coordinate axis. Cyan arrows represent positions relative to the origin, while a golden arrow represents the displacement from the initial to the final position."
+       style="display: block; width: 100%; height: auto; margin: 0 auto;">
+  <figcaption>
+    <strong>Figure D3.2-2:</strong> Position and displacement in one dimension.
+    The motion of the car is modeled using a point particle whose
+    position is described by the coordinate $x(t)$. The cyan arrows
+    represent the initial and final positions relative to the origin,
+    while the golden arrow represents the displacement as a directed
+    line segment extending from $x_i$ to $x_f$. Its signed value is
+    given by $d_x=\Delta x=x_f-x_i$.
+  </figcaption>
+</figure>
 </section>
-<section id="d3-2-1-reference-frame">
-<h2>D3.2.1 Reference Frame<a class="headerlink" href="#d3-2-1-reference-frame" title="Link to this heading">#</a></h2>
-<p>Building on our first discussion of motion, we used the example of a sedan and a semi-truck to argue that motion is <strong>more than just speed</strong>—it also depends on the mass of the moving object:</p>
-<p><strong>A sedan and a semi-truck are both traveling at 70 mph. Which one requires a greater interaction to come to a complete stop?</strong></p>
-<p>The natural conclusion was that the semi-truck requires a greater interaction. This told us that motion depends on both <strong>how fast</strong> an object moves and <strong>how much matter</strong> it contains.</p>
-<p>Let us now take this idea one step further.</p>
-<p>Imagine a sailboat moving across Utah Lake with a certain motion. Suppose strong winds begin to act on the boat. Whether the boat speeds up or slows down depends not only on the strength of the interaction, but also on the <strong>relative direction</strong> of the wind and the boat’s motion. A tailwind increases the boat’s speed and motion, while a headwind reduces both.</p>
-<p>This example reveals an important limitation in how we have described motion so far: to fully describe changes in motion, we must also account for <strong>direction</strong>, not just magnitude.</p>
-<p>At this point, it is helpful to distinguish between two closely related ideas. Speed tells us <em>how fast</em> something is moving, but it says nothing about <em>which way</em> it is moving. To include directional information, we introduce a new quantity.</p>
-<div style="background-color:#e6f0ff; border-left:6px solid #003366; padding:14px; border-radius:4px;">
-<h3 style="margin-top:0; color:#000000;">Velocity</h3>
-<p><strong>Velocity</strong> describes how fast an object is moving <strong>and</strong> the direction of its motion.</p>
-<p>In other words, velocity combines <strong>speed</strong> with <strong>direction</strong>.</p>
-</div>
-<p>Mass does not depend on direction, and speed alone does not either (a car’s speedometer, for example, does not tell you which way you are traveling). Directional information enters our description of motion through velocity.</p>
-<p>To describe direction in a clear and consistent way, physics requires the use of a <strong>reference frame</strong>, also called a <strong>coordinate system</strong>. A reference frame provides:</p>
+<section id="a-note-on-notation">
+<h3>A Note on Notation<a class="headerlink" href="#a-note-on-notation" title="Link to this heading">#</a></h3>
+<p>An alternative, and perhaps more descriptive, notation for displacement is</p>
+<div class="math notranslate nohighlight">
+\[
+d_x=x_f-x_i.
+\]</div>
+<p>Here, the symbol <span class="math notranslate nohighlight">\(d\)</span> represents displacement, while the subscript <span class="math notranslate nohighlight">\(x\)</span> identifies its component along the <span class="math notranslate nohighlight">\(x\)</span>-axis. In one dimension, this component contains directional information through its positive or negative sign.</p>
+<p>Throughout Phase D, we will encounter several physical quantities using this notation, including velocity <span class="math notranslate nohighlight">\(v_x\)</span>, momentum <span class="math notranslate nohighlight">\(p_x\)</span>, acceleration <span class="math notranslate nohighlight">\(a_x\)</span>, and force <span class="math notranslate nohighlight">\(F_x\)</span>. This notation will provide a natural transition into our discussion of vectors in Phase C.</p>
+<p>For position and displacement, however, the conventional notation in one-dimensional mechanics is <span class="math notranslate nohighlight">\(x\)</span> and <span class="math notranslate nohighlight">\(\Delta x\)</span>, respectively. We will therefore adopt the convention</p>
+<div class="math notranslate nohighlight">
+\[
+d_x=\Delta x=x_f-x_i.
+\]</div>
+</section>
+<section id="interpreting-displacement">
+<h3>Interpreting Displacement<a class="headerlink" href="#interpreting-displacement" title="Link to this heading">#</a></h3>
+<p>The sign of the displacement determines its direction:</p>
 <ul class="simple">
-<li><p>a chosen direction (positive and negative), and</p></li>
-<li><p>a reference point relative to which positions and motion are described.</p></li>
+<li><p><span class="math notranslate nohighlight">\(\Delta x&gt;0\)</span>: displacement in the positive <span class="math notranslate nohighlight">\(x\)</span>-direction.</p></li>
+<li><p><span class="math notranslate nohighlight">\(\Delta x&lt;0\)</span>: displacement in the negative <span class="math notranslate nohighlight">\(x\)</span>-direction.</p></li>
+<li><p><span class="math notranslate nohighlight">\(\Delta x=0\)</span>: the initial and final positions are identical.</p></li>
 </ul>
-<p>That reference point is called the <strong>origin</strong>.</p>
-<p>In this course, we will encounter several coordinate systems. In <strong>Phase D</strong>, we restrict ourselves to a <strong>one-dimensional Cartesian system</strong>, where direction is represented using positive and negative signs along a single line. Two- and three-dimensional Cartesian systems will be introduced in <strong>Phase C</strong>, and polar coordinates will appear later in <strong>Phase B</strong>.</p>
-<p>While we may think of these reference frames being simple, they are indeed more complex than we may think and relates to the algebra they are formulated in. Fortunately, we do not have to worry about that in this course. I suggest you read the wikipedia page on <a class="reference external" href="https://en.wikipedia.org/wiki/Cartesian_coordinate_system">Cartesian Coordinate System</a></p>
-<hr style="height:2px;border-width:0;color:gray;background-color:gray"></section>
-<section id="d3-2-2-1d-cartesian-system">
-<h2>D3.2.2 1D Cartesian System<a class="headerlink" href="#d3-2-2-1d-cartesian-system" title="Link to this heading">#</a></h2>
-<p>The 1D cartesian system is represented just like a number line in elementary school. The difference here is that the positive and negative numbers now represents a sense of direction to us. For example, in the sketch below, positive numbers will represent objects that directed to the right, whereas negative numbers indicate objects directed to the left.</p>
-<div class="cell tag_hide-input docutils container">
-<details class="admonition hide above-input">
-<summary aria-label="Toggle hidden content">
-<p class="collapsed admonition-title">Show code cell source</p>
-<p class="expanded admonition-title">Hide code cell source</p>
-</summary>
-<div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">%</span><span class="k">reset</span> -f
-
-<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
-
-<span class="c1"># Create a figure and axis</span>
-<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">6</span><span class="p">))</span>
-
-<span class="c1"># Draw the first reference frame</span>
-<span class="n">ax</span><span class="o">.</span><span class="n">quiver</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">angles</span><span class="o">=</span><span class="s1">&#39;xy&#39;</span><span class="p">,</span> <span class="n">scale_units</span><span class="o">=</span><span class="s1">&#39;xy&#39;</span><span class="p">,</span> <span class="n">scale</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">&#39;blue&#39;</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="mf">0.005</span><span class="p">)</span>
-<span class="n">ax</span><span class="o">.</span><span class="n">quiver</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">angles</span><span class="o">=</span><span class="s1">&#39;xy&#39;</span><span class="p">,</span> <span class="n">scale_units</span><span class="o">=</span><span class="s1">&#39;xy&#39;</span><span class="p">,</span> <span class="n">scale</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">&#39;blue&#39;</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="mf">0.005</span><span class="p">)</span>
-
-<span class="c1"># Set axis limits</span>
-<span class="n">ax</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">(</span><span class="o">-</span><span class="mf">1.5</span><span class="p">,</span><span class="mf">1.5</span><span class="p">)</span>
-
-
-<span class="c1"># Add labels</span>
-<span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="o">-</span><span class="mf">0.035</span><span class="p">,</span><span class="o">-</span><span class="mf">0.12</span><span class="p">,</span> <span class="s1">&#39;O&#39;</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">&#39;k&#39;</span><span class="p">)</span>
-
-
-<span class="c1"># Set the grid and aspect ratio</span>
-<span class="c1">#ax.grid(True)</span>
-<span class="n">ax</span><span class="o">.</span><span class="n">set_aspect</span><span class="p">(</span><span class="s1">&#39;equal&#39;</span><span class="p">,</span> <span class="n">adjustable</span><span class="o">=</span><span class="s1">&#39;box&#39;</span><span class="p">)</span>
-
-<span class="c1"># Display the plot</span>
-<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s2">&quot;Reference Frame&quot;</span><span class="p">)</span>
-
-<span class="n">ax</span><span class="o">.</span><span class="n">annotate</span><span class="p">(</span><span class="s1">&#39;$+x$&#39;</span><span class="p">,</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">))</span>
-<span class="n">ax</span><span class="o">.</span><span class="n">annotate</span><span class="p">(</span><span class="s1">&#39;$-x$&#39;</span><span class="p">,</span> <span class="p">(</span><span class="o">-</span><span class="mf">1.1</span><span class="p">,</span><span class="mi">0</span><span class="p">))</span>
-
-<span class="c1"># Turn off the axes</span>
-<span class="n">plt</span><span class="o">.</span><span class="n">axis</span><span class="p">(</span><span class="s1">&#39;off&#39;</span><span class="p">)</span>
-<span class="n">plt</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">&#39;blue&#39;</span><span class="p">)</span>
-
-<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
-</pre></div>
-</div>
-</div>
-</details>
-<div class="cell_output docutils container">
-<img alt="../_images/a2e5dc1ebe5d727e003d303d4174295ffa2b536fe7ccd72dff0f0354a0431dfa.png" src="../_images/a2e5dc1ebe5d727e003d303d4174295ffa2b536fe7ccd72dff0f0354a0431dfa.png" />
-</div>
-</div>
-<p>The 1D system could also be directed in the vertical direction on the page (or screen), and we then often label it <span class="math notranslate nohighlight">\(y\)</span> or <span class="math notranslate nohighlight">\(z\)</span> instead of <span class="math notranslate nohighlight">\(x\)</span>.</p>
-<hr style="height:2px;border-width:0;color:gray;background-color:gray"></section>
-<section id="d3-2-3-linear-momentum">
-<h2>D3.2.3 Linear Momentum<a class="headerlink" href="#d3-2-3-linear-momentum" title="Link to this heading">#</a></h2>
-<p>From our discussion of the sedan and the semi-truck, we were led to the idea that motion depends on both <strong>mass</strong> and <strong>speed</strong>. This motivates an initial definition of momentum—without yet accounting for direction—as</p>
+<p>Unlike distance traveled, displacement includes directional information and depends only on the initial and final positions. An object may therefore travel a considerable distance while experiencing zero net displacement.</p>
+<p>If the particle moves from its initial position at time <span class="math notranslate nohighlight">\(t_i\)</span> to its final position at time <span class="math notranslate nohighlight">\(t_f\)</span>, we define the finite changes in position and time as</p>
 <div class="math notranslate nohighlight">
 \[
-p = mv \tag{1}
+\Delta x=x_f-x_i,
 \]</div>
-<p>where <span class="math notranslate nohighlight">\(m\)</span> is the mass of the particle and <span class="math notranslate nohighlight">\(v\)</span> is its speed.</p>
-<p>However, the sailboat example showed that motion—and therefore momentum—must also account for <strong>direction</strong>. In one dimension, we represent this directional information explicitly by attaching a subscript to the momentum and velocity.</p>
-<div style="background-color:#e6f0ff; border-left:6px solid #003366; padding:14px; border-radius:4px;">
-<h3 style="margin-top:0; color:#000000;">Linear Momentum for a Point Particle (1D)</h3>
+<p>and</p>
 <div class="math notranslate nohighlight">
 \[
-p_x = m v_x \tag{2}
+\Delta t=t_f-t_i.
 \]</div>
+<p>These two quantities provide the foundation for defining velocity.</p>
+</section>
+<section id="difference-form-average-velocity">
+<h3>Difference Form — Average Velocity<a class="headerlink" href="#difference-form-average-velocity" title="Link to this heading">#</a></h3>
+<p>The average velocity describes the net change in position per unit elapsed time. For a finite time interval, it is calculated using the difference quotient:</p>
+<div class="math notranslate nohighlight">
+\[
+\overline{v}_x=\frac{\Delta x}{\Delta t}
+=\frac{x_f-x_i}{t_f-t_i}.
+\]</div>
+<p>Equivalently, <span class="math notranslate nohighlight">\(\Delta x=\overline{v}_x\Delta t\)</span>. This is an exact relationship for any finite time interval, provided that <span class="math notranslate nohighlight">\(\overline{v}_x\)</span> is the average velocity over that interval.</p>
+</section>
+<section id="derivative-form-instantaneous-velocity">
+<h3>Derivative Form — Instantaneous Velocity<a class="headerlink" href="#derivative-form-instantaneous-velocity" title="Link to this heading">#</a></h3>
+<p>Average velocity describes motion over a time interval, but it does not necessarily tell us how the particle is moving at a particular instant. By letting the time interval approach zero, we obtain the instantaneous velocity as a derivative.</p>
+<div style="background-color:#e6f0ff; border-left:6px solid #003366; padding:14px; border-radius:4px; margin-top:16px;">
+<h3 style="margin-top:0;">Definition — Instantaneous Velocity</h3>
+<p>The instantaneous velocity component is the time derivative of the position function:</p>
+<div class="math notranslate nohighlight">
+\[
+v_x(t)=\lim_{\Delta t\to 0}
+\frac{x(t+\Delta t)-x(t)}{\Delta t}
+=\frac{dx}{dt}.
+\]</div>
+<p>The SI unit of velocity is <span class="math notranslate nohighlight">\(\text{m/s}\)</span>. The sign of <span class="math notranslate nohighlight">\(v_x\)</span> indicates the direction of motion, while the speed is its magnitude, <span class="math notranslate nohighlight">\(v=|v_x|\)</span>.</p>
 </div>
-<p>Here, the subscript <span class="math notranslate nohighlight">\(x\)</span> indicates that the momentum and velocity include directional information along a chosen one-dimensional axis. Positive and negative values correspond to motion in opposite directions.</p>
-<p>The quantity defined in Equation (1), which does not include direction, is called the <strong>magnitude</strong> of the momentum.</p>
-<p>We are now ready to explore momentum in one-dimensional motion.</p>
-<hr style="height:2px;border-width:0;color:gray;background-color:gray"><div style="background-color:#e0f7fa; border-left:6px solid #006a80; padding:14px; border-radius:4px;">
-<h3 style="margin-top:0; color:#000000;">Example 1 – Momentum of a Point Particle in 1D</h3>
-<p>A Subaru Outback (modeled as a point particle) has a mass of <span class="math notranslate nohighlight">\(m = 1648\ \text{kg}\)</span> and is traveling with a speed of <span class="math notranslate nohighlight">\(v = 32\ \text{m/s}\)</span> in the <span class="math notranslate nohighlight">\(+x\)</span> direction.</p>
-<p>Determine the momentum of the Subaru.</p>
-<p><strong>Methodology</strong></p>
-<p>We are given the mass, speed, and direction of motion.<br />
-Since direction is specified, the speed can be written as a <strong>velocity</strong> with a sign.<br />
-Once the velocity is known, the momentum is found using the one-dimensional momentum definition,</p>
+<figure style="margin: 1rem auto; max-width: 960px;">
+  <img src="D3.2-fig3.png"
+       alt="Students examining a position-versus-time graph. A yellow secant line connects two points on the position curve, while an orange tangent line illustrates the instantaneous slope at the initial point. The vertical and horizontal separations represent displacement and elapsed time."
+       style="display: block; width: 100%; height: auto; margin: 0 auto;">
+  <figcaption>
+    <strong>Figure D3.2-3:</strong> From average to instantaneous velocity.
+    The slope of the secant line represents the average velocity,
+    $\overline{v}_x=\Delta x/\Delta t$. As the time interval approaches
+    zero, the secant line approaches the tangent line, whose slope
+    represents the instantaneous velocity, $v_x=dx/dt$.
+  </figcaption>
+</figure>
+</section>
+<section id="differential-form-an-infinitesimal-change-in-position">
+<h3>Differential Form — An Infinitesimal Change in Position<a class="headerlink" href="#differential-form-an-infinitesimal-change-in-position" title="Link to this heading">#</a></h3>
+<p>The derivative relationship can also be expressed in differential form. Rather than describing velocity as a ratio, we express how an infinitesimal change in time corresponds to a differential change in position.</p>
+<div style="background-color:#e6f0ff; border-left:6px solid #003366; padding:14px; border-radius:4px; margin-top:16px;">
+<h3 style="margin-top:0;">Differential Form</h3>
 <div class="math notranslate nohighlight">
 \[
-p_x = m v_x.
+dx=v_x(t)\,dt.
 \]</div>
+<p>Here, <span class="math notranslate nohighlight">\(dx\)</span> and <span class="math notranslate nohighlight">\(dt\)</span> are differentials of position and time, respectively. The differential <span class="math notranslate nohighlight">\(dx\)</span> describes the local change in position associated with the time differential <span class="math notranslate nohighlight">\(dt\)</span>.</p>
+</div>
+<p>This notation is especially useful when we want to determine the position from a known velocity function. We must distinguish the differentials <span class="math notranslate nohighlight">\(dx\)</span> and <span class="math notranslate nohighlight">\(dt\)</span> from the finite changes <span class="math notranslate nohighlight">\(\Delta x\)</span> and <span class="math notranslate nohighlight">\(\Delta t\)</span>: for variable velocity, products of instantaneous velocity and a finite time interval generally provide only an approximation.</p>
+<div style="background-color:#e0f2f1; border-left:6px solid #00695c; padding:14px; border-radius:4px; margin-top:16px;">
+<h3 style="margin-top:0;">Example — Finding Velocity from Position</h3>
+<p>A point particle moves along the <span class="math notranslate nohighlight">\(x\)</span>-axis according to</p>
+<div class="math notranslate nohighlight">
+\[
+x(t)=2.0\;\text{m}+(4.0\;\text{m/s})t
+-(1.0\;\text{m/s}^2)t^2.
+\]</div>
+<p>Determine its velocity function and its velocity at <span class="math notranslate nohighlight">\(t=3.0\;\text{s}\)</span>.</p>
 <p><strong>Solution</strong></p>
-<p>The magnitude of the momentum is</p>
+<p>Differentiate the position function:</p>
 <div class="math notranslate nohighlight">
 \[
-p = mv = (1648)(32) = 5.3\times10^4\ \text{kg·m/s}.
+v_x(t)=\frac{dx}{dt}
+=4.0\;\text{m/s}-(2.0\;\text{m/s}^2)t.
 \]</div>
-<p>Because the Subaru is traveling in the <strong>positive</strong> <span class="math notranslate nohighlight">\(x\)</span>-direction, its momentum must also be positive:</p>
-<div class="math notranslate nohighlight">
-\[
-p_x = +5.3\times10^4\ \text{kg·m/s}.
-\]</div>
-</div><hr style="height:2px;border-width:0;color:gray;background-color:gray"><div style="background-color:#e0f7fa; border-left:6px solid #006a80; padding:14px; border-radius:4px;">
-<h3 style="margin-top:0; color:#000000;">Example 2 – Momentum with Negative Direction</h3>
-<p><strong>Problem</strong><br />
-A hockey puck (modeled as a point particle) has a mass of<br />
-<span class="math notranslate nohighlight">\(m = 0.17\ \text{kg}\)</span> and is sliding with a speed of<br />
-<span class="math notranslate nohighlight">\(v = 12\ \text{m/s}\)</span> in the <strong>negative</strong> <span class="math notranslate nohighlight">\(x\)</span>-direction.</p>
-<p>Determine the momentum of the puck.</p>
-<hr class="docutils" />
-<p><strong>Methodology</strong><br />
-We are given the mass, speed, and direction of motion.<br />
-Because the motion is along the negative <span class="math notranslate nohighlight">\(x\)</span>-direction, the velocity must be assigned a negative sign.<br />
-The momentum is then computed using the one-dimensional definition</p>
-<div class="math notranslate nohighlight">
-\[
-p_x = m v_x.
-\]</div>
-<hr class="docutils" />
-<p><strong>Solution</strong><br />
-The magnitude of the momentum is</p>
-<div class="math notranslate nohighlight">
-\[
-p = mv = (0.17)(12) = 2.0\ \text{kg·m/s}.
-\]</div>
-<p>Since the puck is moving in the <strong>negative</strong> <span class="math notranslate nohighlight">\(x\)</span>-direction, its momentum is negative:</p>
-<div class="math notranslate nohighlight">
-\[
-p_x = -2.0\ \text{kg·m/s}.
-\]</div>
-</div><hr style="height:2px;border-width:0;color:gray;background-color:gray"><div style="background-color:#e8f5e9; border-left:5px solid #006633; padding:12px; border-radius:4px;">
-<h3 style="margin-top:0; color:#000000;">Box Activity 1 – Momentum and Direction in One Dimension</h3>
-<p>In this activity, you will work with <strong>momentum as a signed quantity</strong> in one dimension.<br />
-The focus is on understanding how <strong>direction</strong> enters through velocity.</p>
-<p><strong>Task:</strong> Complete the following steps.</p>
-<ol class="arabic">
-<li><p><strong>Choose a reference direction</strong><br />
-Decide which direction you will call the positive <span class="math notranslate nohighlight">\(x\)</span>-direction.</p></li>
-<li><p><strong>Assign signed velocities</strong></p>
-<ul class="simple">
-<li><p>A car moves at 20 m/s in the positive direction.</p></li>
-<li><p>A bicycle moves at 8 m/s in the opposite direction.</p></li>
-</ul>
-<p>Write the signed velocities <span class="math notranslate nohighlight">\(v_x\)</span> for both objects.</p>
-</li>
-<li><p><strong>Compute the momentum</strong><br />
-Use the definition</p>
-<div class="math notranslate nohighlight">
-\[ p_x = m v_x \]</div>
-<ul class="simple">
-<li><p>Object A: <span class="math notranslate nohighlight">\(m = 1.5\ \text{kg}\)</span>, <span class="math notranslate nohighlight">\(v_x = +4.0\ \text{m/s}\)</span></p></li>
-<li><p>Object B: <span class="math notranslate nohighlight">\(m = 1.5\ \text{kg}\)</span>, <span class="math notranslate nohighlight">\(v_x = -4.0\ \text{m/s}\)</span></p></li>
-</ul>
-</li>
-<li><p><strong>Reflect</strong></p>
-<ul class="simple">
-<li><p>How do the magnitudes of the two momenta compare?</p></li>
-<li><p>How do their signs compare?</p></li>
-<li><p>What does the sign of momentum tell you physically?</p></li>
-</ul>
-</li>
-</ol>
-<details>
-<summary style="background-color:#006633; color:white; padding:8px; border-radius:4px; cursor:pointer;">
-A Possible Solution Guide
-</summary>
-<div style="background-color:#e8f5e9; padding:10px; border-radius:4px; margin-top:6px;">
-<p><strong>Signed velocities</strong></p>
-<ul class="simple">
-<li><p>Car: <span class="math notranslate nohighlight">\(v_x = +20\ \text{m/s}\)</span></p></li>
-<li><p>Bicycle: <span class="math notranslate nohighlight">\(v_x = -8\ \text{m/s}\)</span></p></li>
-</ul>
-<p><strong>Momentum calculations</strong></p>
-<ul class="simple">
-<li><p>Object A:</p></li>
-</ul>
-<div class="math notranslate nohighlight">
-\[
-p_x = (1.5)(+4.0) = +6.0\ \text{kg·m/s}
-\]</div>
-<ul class="simple">
-<li><p>Object B:</p></li>
-</ul>
-<div class="math notranslate nohighlight">
-\[
-p_x = (1.5)(-4.0) = -6.0\ \text{kg·m/s}
-\]</div>
-<p><strong>Interpretation</strong></p>
-<ul class="simple">
-<li><p>The momenta have the same magnitude but opposite signs.</p></li>
-<li><p>The sign of momentum indicates the <strong>direction of motion</strong> relative to the chosen reference direction.</p></li>
-<li><p>Reversing direction reverses momentum, even when mass and speed remain the same.</p></li>
-</ul>
+<p>At <span class="math notranslate nohighlight">\(t=3.0\;\text{s}\)</span>, <span class="math notranslate nohighlight">\(v_x=-2.0\;\text{m/s}\)</span>. The particle is moving in the negative <span class="math notranslate nohighlight">\(x\)</span>-direction with a speed of <span class="math notranslate nohighlight">\(2.0\;\text{m/s}\)</span>.</p>
 </div>
-</details>
-</div>
-<div class="cell docutils container">
-<div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># DIY Cell</span>
-</pre></div>
-</div>
-</div>
-</div>
-<hr style="height:2px;border-width:0;color:gray;background-color:gray"><div style="background-color:#e8f5e9; border-left:5px solid #006633; padding:12px; border-radius:4px;">
-<h3 style="margin-top:0; color:#000000;">Box Activity 2 – Solving for Velocity from Momentum Using Python</h3>
-<p>In this activity, you will use Python as a <strong>physics calculator</strong> to determine velocity from known values of momentum and mass.<br />
-The result must be displayed using <strong>scientific notation</strong> with an appropriate number of <strong>significant figures</strong>.</p>
-<p><strong>Task:</strong> In a Python code cell, complete the following steps.</p>
-<ol class="arabic">
-<li><p><strong>Define the known quantities</strong><br />
-A cart has mass</p>
-<div class="math notranslate nohighlight">
-\[ m = 2.50\ \text{kg} \]</div>
-<p>and momentum</p>
-<div class="math notranslate nohighlight">
-\[ p_x = -15.0\ \text{kg·m/s}. \]</div>
-</li>
-<li><p><strong>Solve for the velocity</strong><br />
-Use</p>
-<div class="math notranslate nohighlight">
-\[ v_x = \frac{p_x}{m}. \]</div>
-</li>
-<li><p><strong>Print the velocity using scientific notation</strong><br />
-Format the output using <strong>two significant figures</strong>.</p></li>
-<li><p><strong>Reflect</strong></p>
-<ul class="simple">
-<li><p>Why does the velocity carry a negative sign?</p></li>
-<li><p>Why is two significant figures appropriate here?</p></li>
-</ul>
-</li>
-</ol>
-<details>
-<summary style="background-color:#006633; color:white; padding:8px; border-radius:4px; cursor:pointer;">
-A Possible Solution Guide
-</summary>
-<div style="background-color:#e8f5e9; padding:10px; border-radius:4px; margin-top:6px;">
-<p><strong>Method 1 — Direct calculation with formatted output</strong></p>
-<p><code class="docutils literal notranslate"><span class="pre">m</span> <span class="pre">=</span> <span class="pre">2.50</span></code><br />
-<code class="docutils literal notranslate"><span class="pre">p_x</span> <span class="pre">=</span> <span class="pre">-15.0</span></code></p>
-<p><code class="docutils literal notranslate"><span class="pre">v_x</span> <span class="pre">=</span> <span class="pre">p_x</span> <span class="pre">/</span> <span class="pre">m</span></code></p>
-<p><code class="docutils literal notranslate"><span class="pre">print(f&quot;{v_x:.2e}&quot;)</span></code></p>
-<hr class="docutils" />
-<p><strong>Method 2 — Solving symbolically with SymPy</strong></p>
-<p><code class="docutils literal notranslate"><span class="pre">import</span> <span class="pre">sympy</span> <span class="pre">as</span> <span class="pre">sp</span></code></p>
-<p><code class="docutils literal notranslate"><span class="pre">m,</span> <span class="pre">p_x,</span> <span class="pre">v_x</span> <span class="pre">=</span> <span class="pre">sp.symbols('m</span> <span class="pre">p_x</span> <span class="pre">v_x')</span></code></p>
-<p><code class="docutils literal notranslate"><span class="pre">equation</span> <span class="pre">=</span> <span class="pre">sp.Eq(p_x,</span> <span class="pre">m</span> <span class="pre">*</span> <span class="pre">v_x)</span></code></p>
-<p><code class="docutils literal notranslate"><span class="pre">equation_sub</span> <span class="pre">=</span> <span class="pre">equation.subs({m:</span> <span class="pre">2.50,</span> <span class="pre">p_x:</span> <span class="pre">-15.0})</span></code></p>
-<p><code class="docutils literal notranslate"><span class="pre">solution</span> <span class="pre">=</span> <span class="pre">sp.solve(equation_sub,</span> <span class="pre">v_x)[0]</span></code></p>
-<p><code class="docutils literal notranslate"><span class="pre">print(f&quot;{solution:.2e}&quot;)</span></code></p>
-<hr class="docutils" />
-<p><strong>Interpretation</strong></p>
-<p>The negative sign indicates motion in the <strong>negative <span class="math notranslate nohighlight">\(x\)</span>-direction</strong>.<br />
-The scientific-notation format makes both the <strong>scale</strong> and <strong>precision</strong> of the velocity explicit.</p>
-<p><strong>Key takeaway:</strong><br />
-In one-dimensional motion, <strong>momentum sets both the magnitude and direction of velocity</strong>, and numerical results should always be reported with appropriate <strong>precision and formatting</strong>.</p>
-</div>
-</details>
-</div>
-<div class="cell docutils container">
-<div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># DIY Cell</span>
-</pre></div>
-</div>
-</div>
+<div style="background-color:#ffebee; border-left:6px solid #b71c1c; padding:14px; border-radius:4px; margin-top:16px;">
+<h3 style="margin-top:0;">Position Is Not Velocity</h3>
+<p>The sign of <span class="math notranslate nohighlight">\(x\)</span> specifies which side of the origin the particle occupies, while the sign of <span class="math notranslate nohighlight">\(v_x\)</span> specifies its direction of motion. A particle can therefore have a positive position and a negative velocity, or vice versa.</p>
 </div>
 <hr style="height:2px;border-width:0;color:gray;background-color:gray"></section>
+</section>
+<section id="d3-2-3-from-velocity-to-position">
+<h2>D3.2.3 From Velocity to Position<a class="headerlink" href="#d3-2-3-from-velocity-to-position" title="Link to this heading">#</a></h2>
+<section id="integral-form-accumulating-changes-in-position">
+<h3>Integral Form — Accumulating Changes in Position<a class="headerlink" href="#integral-form-accumulating-changes-in-position" title="Link to this heading">#</a></h3>
+<p>The differential form allows us to reverse the process: instead of differentiating position to determine velocity, we integrate velocity to determine the displacement. Starting from</p>
+<div class="math notranslate nohighlight">
+\[
+dx=v_x(t)\,dt,
+\]</div>
+<p>we integrate from the initial time <span class="math notranslate nohighlight">\(t_i\)</span> to the final time <span class="math notranslate nohighlight">\(t_f\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[
+\int_{x_i}^{x_f}dx'=\int_{t_i}^{t_f}v_x(t')\,dt'.
+\]</div>
+<p>The symbols <span class="math notranslate nohighlight">\(x'\)</span> and <span class="math notranslate nohighlight">\(t'\)</span> are dummy integration variables. Evaluating the left-hand side gives the displacement as the accumulated differential changes in position.</p>
+<div style="background-color:#e6f0ff; border-left:6px solid #003366; padding:14px; border-radius:4px; margin-top:16px;">
+<h3 style="margin-top:0;">Integral Form</h3>
+<div class="math notranslate nohighlight">
+\[
+\Delta x=x_f-x_i=\int_{t_i}^{t_f}v_x(t')\,dt'.
+\]</div>
+<p>Given the initial position, the position function can therefore be reconstructed:</p>
+<div class="math notranslate nohighlight">
+\[
+x(t)=x_i+\int_{t_i}^{t}v_x(t')\,dt'.
+\]</div>
+</div>
+<figure style="margin: 1rem auto; max-width: 960px;">
+  <img src="D3.2-fig4.png"
+       alt="Students examining a velocity-versus-time graph. A narrow golden strip of width dt represents the differential displacement dx, while the entire shaded area between the initial and final times represents the accumulated displacement."
+       style="display: block; width: 100%; height: auto; margin: 0 auto;">
+  <figcaption>
+    <strong>Figure D3.2-4:</strong> From differential to integral.
+    The golden strip represents a differential contribution to
+    displacement, $dx=v_x(t)\,dt$. Integrating these contributions
+    between the initial and final times gives the total displacement,
+    $\Delta x=\int_{t_i}^{t_f}v_x(t)\,dt$, corresponding to the
+    signed area between the velocity function and the time axis.
+  </figcaption>
+</figure>
+</section>
+<section id="constant-velocity-the-algebraic-result">
+<h3>Constant Velocity — The Algebraic Result<a class="headerlink" href="#constant-velocity-the-algebraic-result" title="Link to this heading">#</a></h3>
+<p>If <span class="math notranslate nohighlight">\(v_x\)</span> is constant over the interval, it can be taken outside the integral. We can then evaluate the remaining integral analytically:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{aligned}
+x_f-x_i
+&amp;=\int_{t_i}^{t_f}v_x\,dt'\\
+&amp;=v_x\int_{t_i}^{t_f}dt'\\
+&amp;=v_x(t_f-t_i).
+\end{aligned}
+\end{split}\]</div>
+<p>In this special case, the instantaneous and average velocities are equal. The general calculus relationships reduce to the familiar algebraic equations of constant-velocity motion.</p>
+<div style="background-color:#e6f0ff; border-left:6px solid #003366; padding:14px; border-radius:4px; margin-top:16px;">
+<h3 style="margin-top:0;">Constant Velocity — Difference Form</h3>
+<div class="math notranslate nohighlight">
+\[
+\Delta x=v_x\Delta t.
+\]</div>
+<p>Equivalently, for a constant velocity and initial position <span class="math notranslate nohighlight">\(x_i\)</span> at time <span class="math notranslate nohighlight">\(t_i\)</span>,</p>
+<div class="math notranslate nohighlight">
+\[
+x(t)=x_i+v_x(t-t_i).
+\]</div>
+<p>If <span class="math notranslate nohighlight">\(t_i=0\)</span> and <span class="math notranslate nohighlight">\(x_i=x_0\)</span>, we obtain</p>
+<div class="math notranslate nohighlight">
+\[
+x(t)=x_0+v_xt.
+\]</div>
+</div>
+<figure style="margin: 1rem auto; max-width: 960px;">
+  <img src="D3.2-fig5.png"
+       alt="Students investigating constant-velocity motion using a laboratory cart. Successive positions are equally spaced at equal time intervals. A horizontal velocity-versus-time graph illustrates displacement as a rectangular area, while a linear position-versus-time graph has a slope equal to the constant velocity."
+       style="display: block; width: 100%; height: auto; margin: 0 auto;">
+  <figcaption>
+    <strong>Figure D3.2-5:</strong> Constant velocity — from calculus to algebra.
+    When velocity is constant, equal time intervals produce equal
+    displacements. The integral of the velocity function reduces to
+    the area of a rectangle, $\Delta x=v_x\Delta t$. Consequently, 
+    the position function is linear in time, $x(t)=x_0+v_xt$,
+    with a slope given by the constant velocity $v_x$.
+  </figcaption>
+</figure>
+</section>
+<section id="summary-four-mathematical-forms">
+<h3>Summary — Four Mathematical Forms<a class="headerlink" href="#summary-four-mathematical-forms" title="Link to this heading">#</a></h3>
+<p>All four forms express the relationship between position and velocity. The appropriate form depends on whether we are describing motion locally or over a finite interval, and which physical quantities are known.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Form</p></th>
+<th class="head"><p>Mathematical Relationship</p></th>
+<th class="head"><p>Interpretation</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Difference</p></td>
+<td><p><span class="math notranslate nohighlight">\(\overline{v}_x=\Delta x/\Delta t\)</span></p></td>
+<td><p>Average velocity over a finite interval</p></td>
+</tr>
+<tr class="row-odd"><td><p>Derivative</p></td>
+<td><p><span class="math notranslate nohighlight">\(v_x=dx/dt\)</span></p></td>
+<td><p>Instantaneous velocity from position</p></td>
+</tr>
+<tr class="row-even"><td><p>Differential</p></td>
+<td><p><span class="math notranslate nohighlight">\(dx=v_x\,dt\)</span></p></td>
+<td><p>Local differential change in position</p></td>
+</tr>
+<tr class="row-odd"><td><p>Integral</p></td>
+<td><p><span class="math notranslate nohighlight">\(\Delta x=\displaystyle\int_{t_i}^{t_f}v_x(t')\,dt'\)</span></p></td>
+<td><p>Displacement from velocity</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>For <strong>constant velocity</strong>, the difference form becomes <span class="math notranslate nohighlight">\(\Delta x=v_x\Delta t\)</span>, and the position function becomes linear in time. For variable velocity, we use the average velocity for finite differences or the integral of the instantaneous velocity.</p>
+<div style="background-color:#e0f2f1; border-left:6px solid #00695c; padding:14px; border-radius:4px; margin-top:16px;">
+<h3 style="margin-top:0;">Example — Position with Constant Velocity</h3>
+<p>A cart is initially at <span class="math notranslate nohighlight">\(x_0=+10.0\;\text{m}\)</span> and moves with constant velocity <span class="math notranslate nohighlight">\(v_x=-3.0\;\text{m/s}\)</span>. Determine its position after <span class="math notranslate nohighlight">\(5.0\;\text{s}\)</span>.</p>
+<p><strong>Solution</strong></p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{aligned}
+x(t)&amp;=x_0+v_xt\\
+&amp;=10.0\;\text{m}+(-3.0\;\text{m/s})(5.0\;\text{s})\\
+&amp;=-5\;\text{m}.
+\end{aligned}
+\end{split}\]</div>
+<p>The cart finishes on the negative side of the origin. It has moved in the negative direction throughout the time interval.</p>
+</div>
+<hr style="height:2px;border-width:0;color:gray;background-color:gray"></section>
+</section>
+<section id="d3-2-4-linear-momentum">
+<h2>D3.2.4 Linear Momentum<a class="headerlink" href="#d3-2-4-linear-momentum" title="Link to this heading">#</a></h2>
+<p>Returning to Newton’s notion of quantity of motion, we can now quantify motion by combining the mass from D3.1 with the velocity we just defined. In modern Newtonian mechanics, this quantity is called <strong>linear momentum</strong>, and its direction is determined by the velocity.</p>
+<div style="background-color:#e6f0ff; border-left:6px solid #003366; padding:14px; border-radius:4px; margin-top:16px;">
+<h3 style="margin-top:0;">Linear Momentum in 1D</h3>
+<p>The momentum component of a point particle with mass <span class="math notranslate nohighlight">\(m\)</span> and velocity <span class="math notranslate nohighlight">\(v_x\)</span> is</p>
+<div class="math notranslate nohighlight">
+\[
+p_x=mv_x.
+\]</div>
+<p>Its SI unit is <span class="math notranslate nohighlight">\(\text{kg}\cdot\text{m/s}\)</span>, and its magnitude is</p>
+<div class="math notranslate nohighlight">
+\[
+p=|p_x|=m|v_x|=mv,
+\]</div>
+<p>where <span class="math notranslate nohighlight">\(v\)</span> is the speed and <span class="math notranslate nohighlight">\(v_x\)</span> is the velocity.</p>
+<p>Because mass is positive, momentum and velocity always have the same sign and therefore the same direction.</p>
+</div>
+<p>Combining the definition of momentum with the calculus definition of velocity gives</p>
+<div class="math notranslate nohighlight">
+\[
+p_x(t)=m\frac{dx}{dt}.
+\]</div>
+<p>For a particle of constant mass, constant velocity implies constant momentum. Changing the velocity changes the momentum; we will explore how interactions produce such changes in the following sections.</p>
+<figure style="margin: 1rem auto; max-width: 960px;">
+  <img src="D3.2-fig6.png"
+       alt="Two students discussing the momentum of identical carts moving in opposite directions along a one-dimensional coordinate axis. Cyan arrows represent velocity, while longer golden arrows represent momentum. Both carts have identical momentum magnitudes but opposite signs."
+       style="display: block; width: 100%; height: auto; margin: 0 auto;">
+  <figcaption>
+    <strong>Figure D3.2-6:</strong> Momentum magnitude and direction.
+    Since mass is positive, the velocity component $v_x$ and momentum
+    component $p_x=mv_x$ always have the same sign. The two carts
+    have equal momentum magnitudes, $p=|p_x|$, but their momenta
+    are directed oppositely along the chosen coordinate axis.
+    The velocity and momentum arrows use independent graphical
+    scales because they represent different physical quantities.
+  </figcaption>
+</figure>
+<div style="background-color:#e0f2f1; border-left:6px solid #00695c; padding:14px; border-radius:4px; margin-top:16px;">
+<h3 style="margin-top:0;">Example — Momentum and Direction</h3>
+<p>A Subaru Outback of mass <span class="math notranslate nohighlight">\(1648\;\text{kg}\)</span> travels at a speed of <span class="math notranslate nohighlight">\(32\;\text{m/s}\)</span> in the positive <span class="math notranslate nohighlight">\(x\)</span>-direction. A hockey puck of mass <span class="math notranslate nohighlight">\(0.17\;\text{kg}\)</span> slides at a speed of <span class="math notranslate nohighlight">\(12\;\text{m/s}\)</span> in the negative direction.</p>
+<p><strong>Solution</strong></p>
+<p>First assign each velocity a sign, then calculate the momentum directly:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{aligned}
+p_{x,\text{car}}&amp;=(1648\;\text{kg})(+32\;\text{m/s})\\
+&amp;=+5.3\times10^4\;\text{kg}\cdot\text{m/s},\\[6pt]
+p_{x,\text{puck}}&amp;=(0.17\;\text{kg})(-12\;\text{m/s})\\
+&amp;=-2.0\;\text{kg}\cdot\text{m/s}.
+\end{aligned}
+\end{split}\]</div>
+<p>The signs indicate opposite directions of motion. The magnitude of the car’s momentum is substantially greater than that of the puck.</p>
+</div>
+<hr style="height:2px;border-width:0;color:gray;background-color:gray"><div style="background-color:#e8f5e9; border-left:6px solid #006633; padding:14px; border-radius:4px; margin-top:16px;">
+<h3 style="margin-top:0;">Box Activity — Connecting Position, Velocity, and Momentum</h3>
+<p>A <span class="math notranslate nohighlight">\(2.0\;\text{kg}\)</span> cart moves along a straight track according to</p>
+<div class="math notranslate nohighlight">
+\[
+x(t)=4.0\;\text{m}-(3.0\;\text{m/s})t.
+\]</div>
+<ol class="arabic simple">
+<li><p>Identify the initial position and determine the position at <span class="math notranslate nohighlight">\(t=2.0\;\text{s}\)</span>.</p></li>
+<li><p>Differentiate <span class="math notranslate nohighlight">\(x(t)\)</span> to obtain the velocity component. Is the velocity constant?</p></li>
+<li><p>Write the differential form <span class="math notranslate nohighlight">\(dx=v_x\,dt\)</span> for this cart and integrate it from <span class="math notranslate nohighlight">\(t=0\)</span> to <span class="math notranslate nohighlight">\(t=2.0\;\text{s}\)</span>. Compare the displacement with the result obtained from the difference in position.</p></li>
+<li><p>Determine the momentum component and its magnitude.</p></li>
+<li><p>Explain the physical meaning of the signs of position, velocity, and momentum at <span class="math notranslate nohighlight">\(t=2.0\;\text{s}\)</span>.</p></li>
+</ol>
+<details>
+<summary style="background-color:#006633; color:white; padding:8px; border-radius:4px; cursor:pointer;"><strong>Solution Guide</strong></summary>
+<p>At <span class="math notranslate nohighlight">\(t=0\)</span>, the initial position is <span class="math notranslate nohighlight">\(x_0=+4.0\;\text{m}\)</span>. After <span class="math notranslate nohighlight">\(2.0\;\text{s}\)</span>,</p>
+<div class="math notranslate nohighlight">
+\[
+x(2.0\;\text{s})=4.0\;\text{m}-(3.0\;\text{m/s})(2.0\;\text{s})
+=-2.0\;\text{m}.
+\]</div>
+<p>Differentiating the position function gives</p>
+<div class="math notranslate nohighlight">
+\[
+v_x=\frac{dx}{dt}=-3.0\;\text{m/s}.
+\]</div>
+<p>The velocity is constant, so the differential and integral descriptions give</p>
+<div class="math notranslate nohighlight">
+\[
+dx=(-3.0\;\text{m/s})\,dt,
+\]</div>
+<div class="math notranslate nohighlight">
+\[
+\Delta x=\int_{0}^{2.0\;\text{s}}(-3.0\;\text{m/s})\,dt=-6.0\;\text{m}.
+\]</div>
+<p>This agrees with the finite difference <span class="math notranslate nohighlight">\(x_f-x_i=-2.0\;\text{m}-4.0\;\text{m}=-6.0\;\text{m}\)</span>. The momentum component is</p>
+<div class="math notranslate nohighlight">
+\[
+p_x=mv_x=(2.0\;\text{kg})(-3.0\;\text{m/s})
+=-6.0\;\text{kg}\cdot\text{m/s}.
+\]</div>
+<p>Its magnitude is <span class="math notranslate nohighlight">\(6.0\;\text{kg}\cdot\text{m/s}\)</span>. At <span class="math notranslate nohighlight">\(t=2.0\;\text{s}\)</span>, the cart is on the negative side of the origin and both its velocity and momentum point in the negative direction.</p>
+</details>
+</div>
+<hr style="height:2px;border-width:0;color:gray;background-color:gray"><div style="background-color:#e8f5e9; border-left:6px solid #006633; padding:14px; border-radius:4px; margin-top:16px;">
+<h3 style="margin-top:0;">Box Activity — From Momentum to Position Using Python</h3>
+<p>A cart with constant mass <span class="math notranslate nohighlight">\(m=2.50\;\text{kg}\)</span> has constant momentum <span class="math notranslate nohighlight">\(p_x=-15.0\;\text{kg}\cdot\text{m/s}\)</span>. At <span class="math notranslate nohighlight">\(t=0\)</span>, its position is <span class="math notranslate nohighlight">\(x_0=+1.00\;\text{m}\)</span>.</p>
+<ol class="arabic simple">
+<li><p>Rearrange the momentum equation to solve for <span class="math notranslate nohighlight">\(v_x\)</span>.</p></li>
+<li><p>Calculate the position at <span class="math notranslate nohighlight">\(t=2.00\;\text{s}\)</span> using the constant-velocity equation.</p></li>
+<li><p>Use Python to perform the calculations and print both results in scientific notation with three significant figures and units.</p></li>
+<li><p>Explain the signs of the resulting position and velocity.</p></li>
+</ol>
+<details>
+<summary style="background-color:#006633; color:white; padding:8px; border-radius:4px; cursor:pointer;"><strong>Solution Guide</strong></summary>
+<p>From the definition of momentum,</p>
+<div class="math notranslate nohighlight">
+\[
+v_x=\frac{p_x}{m}=-6.00\;\text{m/s}.
+\]</div>
+<p>Since the velocity is constant,</p>
+<div class="math notranslate nohighlight">
+\[
+x(2.00\;\text{s})=x_0+v_xt
+=1.00\;\text{m}+(-6.00\;\text{m/s})(2.00\;\text{s})
+=-11.0\;\text{m}.
+\]</div>
+<p>Both results are reported with three significant figures. The negative velocity indicates motion in the negative direction, and the negative position indicates that the cart has passed to the negative side of the origin.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Define the known quantities in SI units</span>
+<span class="n">m</span> <span class="o">=</span> <span class="mf">2.50</span>       <span class="c1"># Mass (kg)</span>
+<span class="n">p_x</span> <span class="o">=</span> <span class="o">-</span><span class="mf">15.0</span>    <span class="c1"># Momentum (kg·m/s)</span>
+<span class="n">x_0</span> <span class="o">=</span> <span class="mf">1.00</span>     <span class="c1"># Initial position (m)</span>
+<span class="n">t</span> <span class="o">=</span> <span class="mf">2.00</span>       <span class="c1"># Elapsed time (s)</span>
+
+<span class="c1"># Determine velocity from momentum</span>
+<span class="n">v_x</span> <span class="o">=</span> <span class="n">p_x</span> <span class="o">/</span> <span class="n">m</span>
+
+<span class="c1"># Calculate position for constant velocity</span>
+<span class="n">x</span> <span class="o">=</span> <span class="n">x_0</span> <span class="o">+</span> <span class="n">v_x</span> <span class="o">*</span> <span class="n">t</span>
+
+<span class="c1"># Display numerical results with units</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Velocity: </span><span class="si">{</span><span class="n">v_x</span><span class="si">:</span><span class="s2">.2e</span><span class="si">}</span><span class="s2"> m/s&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Position: </span><span class="si">{</span><span class="n">x</span><span class="si">:</span><span class="s2">.2e</span><span class="si">}</span><span class="s2"> m&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The format specifier <code class="docutils literal notranslate"><span class="pre">.2e</span></code> displays two digits after the decimal point in the mantissa, giving three significant figures.</p>
+</details>
+</div><hr style="height:2px;border-width:0;color:gray;background-color:gray"></section>
 </section>
 
     <script type="text/x-thebe-config">
@@ -830,11 +965,11 @@ In one-dimensional motion, <strong>momentum sets both the magnitude and directio
       </div>
     </a>
     <a class="right-next"
-       href="impulse.html"
+       href="impulse-momentum.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">D3.3 Impulse — Momentum Change as the Fundamental Quantity</p>
+        <p class="prev-next-title">D3.3 Impulse and Momentum Transfer</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -854,10 +989,23 @@ In one-dimensional motion, <strong>momentum sets both the magnitude and directio
   </div>
   <nav class="bd-toc-nav page-toc">
     <ul class="visible nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#motivation-and-concept-of-motion">Motivation and Concept of Motion</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d3-2-1-reference-frame">D3.2.1 Reference Frame</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d3-2-2-1d-cartesian-system">D3.2.2 1D Cartesian System</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d3-2-3-linear-momentum">D3.2.3 Linear Momentum</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d3-2-1-motivation-what-do-we-mean-by-motion">D3.2.1 Motivation — What Do We Mean by Motion?</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d3-2-2-position-and-velocity-in-one-dimension">D3.2.2 Position and Velocity in One Dimension</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#position-and-displacement">Position and Displacement</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#a-note-on-notation">A Note on Notation</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#interpreting-displacement">Interpreting Displacement</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#difference-form-average-velocity">Difference Form — Average Velocity</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#derivative-form-instantaneous-velocity">Derivative Form — Instantaneous Velocity</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#differential-form-an-infinitesimal-change-in-position">Differential Form — An Infinitesimal Change in Position</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d3-2-3-from-velocity-to-position">D3.2.3 From Velocity to Position</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#integral-form-accumulating-changes-in-position">Integral Form — Accumulating Changes in Position</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#constant-velocity-the-algebraic-result">Constant Velocity — The Algebraic Result</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#summary-four-mathematical-forms">Summary — Four Mathematical Forms</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d3-2-4-linear-momentum">D3.2.4 Linear Momentum</a></li>
 </ul>
   </nav></div>
 
